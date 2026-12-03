@@ -18,8 +18,8 @@ def test_candidate_models_initialization():
     expected_names = [
         "Logistic Regression",
         "Random Forest",
+        "Balanced Random Forest",
         "Support Vector Machine",
-        "XGBoost",
         "LightGBM",
         "CatBoost"
     ]

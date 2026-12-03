@@ -2,7 +2,7 @@
     "model_name": "CatBoost",
     "endpoint": "Human Intestinal Absorption (HIA)",
     "dataset_source": "Hou et al. (TDC Benchmark HIA_Hou)",
-    "training_date": "2026-12-03T22:22:41.365989",
+    "training_date": "2026-09-27T21:09:27.554435",
     "random_state": 42,
     "feature_count": 706,
     "target_column": "Y",
@@ -49,16 +49,6 @@
             "Accuracy": 0.9425287356321839
         },
         {
-            "Model": "XGBoost",
-            "Balanced Accuracy": 0.8966666666666667,
-            "F1-Score": 0.9664429530201343,
-            "ROC-AUC": 0.9477777777777777,
-            "PR-AUC": 0.9917089862149812,
-            "Recall (Sensitivity)": 0.96,
-            "Precision": 0.972972972972973,
-            "Accuracy": 0.9425287356321839
-        },
-        {
             "Model": "Random Forest",
             "Balanced Accuracy": 0.855,
             "F1-Score": 0.96,
@@ -67,6 +57,16 @@
             "Recall (Sensitivity)": 0.96,
             "Precision": 0.96,
             "Accuracy": 0.9310344827586207
+        },
+        {
+            "Model": "Balanced Random Forest",
+            "Balanced Accuracy": 0.8416666666666667,
+            "F1-Score": 0.9459459459459459,
+            "ROC-AUC": 0.9422222222222222,
+            "PR-AUC": 0.990434795944608,
+            "Recall (Sensitivity)": 0.9333333333333333,
+            "Precision": 0.958904109589041,
+            "Accuracy": 0.9080459770114943
         },
         {
             "Model": "Logistic Regression",

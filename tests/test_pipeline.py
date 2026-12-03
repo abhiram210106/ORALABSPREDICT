@@ -1,7 +1,7 @@
 """
 test_pipeline.py
 ----------------
-Unit and integration tests for model benchmarking (including XGBoost),
+Unit and integration tests for model benchmarking (6 required algorithms),
 end-to-end training pipeline execution on synthetic data, and global SHAP
 computation / caching.
 """
@@ -20,7 +20,7 @@ from src.train_hia import train_hia_pipeline
 
 
 def test_compare_models_ranks_all_six_algorithms():
-    """Verify compare_models trains and ranks all 6 algorithms including XGBoost."""
+    """Verify compare_models trains and ranks all 6 required algorithms including Balanced Random Forest."""
     rng = np.random.default_rng(42)
     X_train = rng.normal(size=(60, 12)).astype(np.float32)
     y_train = np.array([0] * 15 + [1] * 45)
@@ -34,8 +34,8 @@ def test_compare_models_ranks_all_six_algorithms():
     expected_models = {
         "Logistic Regression",
         "Random Forest",
+        "Balanced Random Forest",
         "Support Vector Machine",
-        "XGBoost",
         "LightGBM",
         "CatBoost",
     }
@@ -76,7 +76,7 @@ def test_load_or_build_feature_matrix_from_cache_and_fallback(tmp_path):
 
 
 def test_compute_endpoint_global_shap_for_saved_models(tmp_path):
-    """Verify global SHAP JSON generation works for both tree (HIA) and linear (HOB) models."""
+    """Verify global SHAP JSON generation works for both HIA and HOB CatBoost models."""
     for tag, endpoint, model_file, feat_file, cache_file, raw_file in [
         (
             "hia",

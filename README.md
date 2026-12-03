@@ -14,7 +14,7 @@
 
 ## 1. Overview
 
-**OralAbsPredict** is an end-to-end, research-grade machine learning and explainable AI framework designed to accelerate early-stage oral drug discovery. Given an arbitrary chemical structure represented as a SMILES string, OralAbsPredict calculates 706 molecular descriptors (RDKit 2D physicochemical properties, Mordred graph-theoretical indices, and Morgan circular fingerprints), predicts both **Human Intestinal Absorption (HIA)** and **Human Oral Bioavailability (HOB)** with High/Low class probabilities, explains predictions using SHAP (`TreeExplainer` and `LinearExplainer`), and maps important Morgan fingerprint bits to exact chemical substructures highlighted directly on the 2D molecule.
+**OralAbsPredict** is an end-to-end, research-grade machine learning and explainable AI framework designed to accelerate early-stage oral drug discovery. Given an arbitrary chemical structure represented as a SMILES string, OralAbsPredict calculates 706 molecular descriptors (RDKit 2D physicochemical properties, Mordred graph-theoretical indices, and 512-bit Morgan circular fingerprints), predicts both **Human Intestinal Absorption (HIA)** and **Human Oral Bioavailability (HOB)** using **CatBoost** classifiers (showing High/Low class probabilities and decision threshold, without heuristic confidence percentage lines), explains predictions using SHAP (`TreeExplainer`), and maps SHAP-ranked active Morgan fingerprint bits to exact chemical substructures highlighted directly on the 2D molecule across its four Streamlit views (`app/views/`).
 
 ---
 
@@ -28,8 +28,8 @@
 
 1. **Chemical Structure Parsing & Validation**: Validate, sanitize, and canonicalize SMILES strings via RDKit with automated salt removal and structure checking.
 2. **Comprehensive Molecular Feature Extraction**: Deterministically compute 706 molecular features per compound, encompassing Lipinski's Rule of 5 parameters, Veber bioavailability criteria, 2D Mordred graph invariants, and 512-bit Morgan circular fingerprints (ECFP4).
-3. **Imbalance-Aware Model Benchmarking**: Systematically benchmark six candidate algorithms (Logistic Regression, Random Forest, Support Vector Machine, XGBoost, LightGBM, and CatBoost) under stratified splits, ranking models strictly by **Balanced Accuracy**, **F1-Score**, and **ROC-AUC** rather than biased raw accuracy.
-4. **Transparent Explainable AI (SHAP) & Substructure Identification**: Compute local and global mean `|SHAP|` attribution via cooperative game theory, and map active Morgan fingerprint bits via RDKit to exact atoms, bonds, fragment SMILES, and highlighted 2D substructures on the input molecule.
+3. **Imbalance-Aware Model Benchmarking**: Systematically benchmark six candidate algorithms (Logistic Regression, Random Forest, Balanced Random Forest, Support Vector Machine, LightGBM, and CatBoost) under stratified splits, ranking models strictly by **Balanced Accuracy**, **F1-Score**, and **ROC-AUC** rather than biased raw accuracy.
+4. **Transparent Explainable AI (SHAP) & Substructure Identification**: Compute local and full-dataset global mean `|SHAP|` attribution via cooperative game theory, and map SHAP-ranked active Morgan fingerprint bits via RDKit to exact atoms, bonds, fragment SMILES, and highlighted 2D substructures on the input molecule (accounting for 512-bit hash folding where a bit can map to more than one fragment).
 5. **Interactive Scientific Visualization**: Generate crisp 2D SVG molecular diagrams alongside key oral drug-likeness indicators (Lipinski Rule of 5, Veber Rule, TPSA, and Wildman-Crippen LogP).
 6. **Full Reproducibility & Deployment Readiness**: Provide a modular, production-ready codebase, complete test suite, automated CLI launcher, and an intuitive Streamlit dashboard.
 
@@ -53,7 +53,7 @@ ML Models
  ┌───────────────────────────────┬───────────────────────────────┐
  ↓                               ↓
 HIA Model                       HOB Model
-(Hou et al., CatBoost)          (Ma et al., Logistic Regression)
+(Hou et al., CatBoost)          (Ma et al., CatBoost)
  ↓                               ↓
 HIA Prediction: High / Low      HOB Prediction: High / Low
  └───────────────────────────────┴───────────────────────────────┘
@@ -81,7 +81,7 @@ HIA Prediction: High / Low      HOB Prediction: High / Low
 3. **Data Splitting & Cross-Validation**:
    - Stratified Train (65%), Validation (15%), and Test (20%) partitioning maintaining minority class ratios.
 4. **Algorithmic Benchmarking**:
-   - Evaluated 6 diverse model architectures with class balancing (`class_weight='balanced'`, `scale_pos_weight`, and `auto_class_weights='Balanced'`).
+   - Evaluated 6 diverse model architectures with class balancing (`class_weight='balanced'`, `BalancedRandomForestClassifier`, and `auto_class_weights='Balanced'`).
 5. **Serialization & Inference**:
    - Serialized winning models, scalers, exact feature orderings, and comprehensive JSON metadata for zero-drift inference.
 
@@ -94,59 +94,61 @@ HIA Prediction: High / Low      HOB Prediction: High / Low
 | **HIA** | Hou et al. (TDC `HIA_Hou`) | 578 | 78 (13.5%) | 500 (86.5%) | ~1 : 6.4 | Human Intestinal Absorption ($\ge 30\%$ absorption = 1) |
 | **HOB** | Ma et al. (TDC `Bioavailability_Ma`) | 640 | 148 (23.1%) | 492 (76.9%) | ~1 : 3.3 | Human Oral Bioavailability ($F \ge 30\% = 1$) |
 
+> *Note*: An auxiliary permeability dataset (`data/raw/caco2_wang.csv`) is present in the repository for reference only and is **not** used in training or evaluating the HIA or HOB models.
+
 ---
 
 ## 7. Machine Learning Models & Evaluation
 
-The six algorithms specified in the project requirements were evaluated on the validation set:
+The six algorithms specified in the project requirements (Logistic Regression, Random Forest, Balanced Random Forest, Support Vector Machine, LightGBM, and CatBoost) were evaluated on the validation set:
 
-### HIA Validation Benchmark Comparison
+### HIA Validation Benchmark Comparison (N=87)
 | Architecture | Balanced Accuracy | F1-Score | ROC-AUC | PR-AUC | Recall | Precision | Accuracy |
 |---|---|---|---|---|---|---|---|
 | **CatBoost (Selected)** | **0.8967** | **0.9664** | **0.9656** | **0.9946** | 0.9600 | 0.9730 | 0.9425 |
-| XGBoost | 0.8967 | 0.9664 | 0.9478 | 0.9917 | 0.9600 | 0.9730 | 0.9425 |
 | Random Forest | 0.8550 | 0.9600 | 0.9600 | 0.9936 | 0.9600 | 0.9600 | 0.9310 |
+| Balanced Random Forest | 0.8417 | 0.9459 | 0.9422 | 0.9904 | 0.9333 | 0.9589 | 0.9080 |
 | Logistic Regression (StandardScaler) | 0.7783 | 0.9542 | 0.9511 | 0.9919 | 0.9733 | 0.9359 | 0.9195 |
 | LightGBM | 0.7650 | 0.9404 | 0.9411 | 0.9907 | 0.9467 | 0.9342 | 0.8966 |
 | Support Vector Machine (RBF) | 0.7017 | 0.9487 | 0.9389 | 0.9895 | 0.9867 | 0.9136 | 0.9080 |
 
-### HOB Validation Benchmark Comparison
+### HOB Validation Benchmark Comparison (N=96)
 | Architecture | Balanced Accuracy | F1-Score | ROC-AUC | PR-AUC | Recall | Precision | Accuracy |
 |---|---|---|---|---|---|---|---|
-| **Logistic Regression (Selected)** | **0.6579** | **0.8085** | **0.7260** | **0.9021** | 0.7703 | 0.8507 | 0.7188 |
-| CatBoost | 0.6370 | 0.8477 | 0.7230 | 0.8841 | 0.8649 | 0.8312 | 0.7604 |
+| **CatBoost (Selected)** | **0.6665** | **0.8609** | 0.6892 | 0.8753 | 0.8784 | 0.8442 | 0.7813 |
+| Logistic Regression (StandardScaler) | 0.6579 | 0.8085 | 0.7285 | 0.9029 | 0.7703 | 0.8507 | 0.7188 |
 | Random Forest | 0.6302 | 0.8400 | 0.7039 | 0.8738 | 0.8514 | 0.8289 | 0.7500 |
 | LightGBM | 0.6210 | 0.8497 | 0.6695 | 0.8582 | 0.8784 | 0.8228 | 0.7604 |
-| XGBoost | 0.5915 | 0.8366 | 0.6726 | 0.8713 | 0.8649 | 0.8101 | 0.7396 |
-| Support Vector Machine (RBF) | 0.5596 | 0.8408 | 0.6701 | 0.8595 | 0.8919 | 0.7952 | 0.7396 |
+| Balanced Random Forest | 0.6192 | 0.8056 | 0.6517 | 0.8539 | 0.7838 | 0.8286 | 0.7083 |
+| Support Vector Machine (RBF) | 0.5663 | 0.8481 | 0.6732 | 0.8606 | 0.9054 | 0.7976 | 0.7500 |
 
 ---
 
 ## 8. Final Test Set Results
 
-The selected models (**CatBoost** for HIA and **Logistic Regression** pipeline for HOB) were trained on combined training and validation sets and evaluated once on the untouched test sets:
+The selected models (**CatBoost** for both HIA and HOB) were trained on combined training and validation sets and evaluated once on the untouched test sets:
 
 | Evaluation Metric | HIA Model (Test Set, N=116) | HOB Model (Test Set, N=128) |
 |---|---|---|
-| **Accuracy** | **93.97%** | **73.44%** |
-| **Balanced Accuracy** | **91.25%** | **60.68%** |
-| **Precision** | **97.94%** | **81.37%** |
-| **Recall (Sensitivity)** | **95.00%** | **84.69%** |
-| **F1-Score** | **0.9645** | **0.8300** |
-| **ROC-AUC** | **0.9844** | **0.7267** |
-| **PR-AUC** | **0.9976** | **0.8739** |
-| **Confusion Matrix** | `[[14, 2], [5, 95]]` | `[[11, 19], [15, 83]]` |
+| **Accuracy** | **93.97%** | **74.22%** |
+| **Balanced Accuracy** | **91.25%** | **57.72%** |
+| **Precision** | **97.94%** | **79.82%** |
+| **Recall (Sensitivity)** | **95.00%** | **88.78%** |
+| **F1-Score** | **0.9645** | **0.8406** |
+| **ROC-AUC** | **0.9844** | **0.7425** |
+| **PR-AUC** | **0.9976** | **0.9052** |
+| **Confusion Matrix** | `[[14, 2], [5, 95]]` | `[[8, 22], [11, 87]]` |
 
-*Note on Biological Context: Intestinal Absorption (HIA) represents passive and carrier-mediated epithelial diffusion, yielding high test ROC-AUC (0.9844). Oral Bioavailability (HOB) involves active hepatic first-pass metabolism, gut-wall CYP3A4 clearance, and biliary elimination, presenting a harder pharmacokinetic endpoint (0.7267 ROC-AUC; note the HOB majority-class baseline accuracy is ~76.9% overall / 76.6% on the test split, so Balanced Accuracy and F1-Score should be evaluated alongside raw accuracy).*
+*Note on Biological Context & HOB Limitation: Intestinal Absorption (HIA) primarily reflects passive and carrier-mediated epithelial permeation, yielding strong test Balanced Accuracy (91.25%) and ROC-AUC (0.9844). Oral Bioavailability (HOB) is substantially harder because it combines gut absorption with first-pass hepatic extraction, CYP3A4 metabolism, and biliary clearance: on the untouched HOB test set (`N=128`), CatBoost reaches only **57.72% Balanced Accuracy** (`0.7425` ROC-AUC, correctly predicting `8/30` Low compounds vs `87/98` High compounds), and its raw accuracy (**74.22%**) falls below the majority-class baseline (**76.56%** on the test split, `98/128` High; **76.88%** across the full 640-compound dataset).*
 
 ---
 
 ## 9. Explainable AI (SHAP) & Molecular Substructure Identification
 
-OralAbsPredict uses `shap.TreeExplainer` (for HIA CatBoost) and `shap.LinearExplainer` (for HOB Logistic Regression) coupled with RDKit circular atom-environment mapping to provide:
+OralAbsPredict uses `shap.TreeExplainer` (for both HIA and HOB CatBoost models) coupled with RDKit circular atom-environment mapping to provide:
 1. **Local Explanations & Substructure Identification**:
    - For every query compound, SHAP computes positive features (pushing toward High absorption/bioavailability) and negative features (pushing toward Low).
-   - Active **Morgan fingerprint bits** (`Morgan_Bit_*`) among top SHAP contributors are mapped via RDKit (`rdFingerprintGenerator.GetMorganGenerator` bit info, `Chem.FindAtomEnvironmentOfRadiusN`, `Chem.MolFragmentToSmiles`, and `Draw.DrawMorganBit`) to exact atoms, bonds, canonical fragment SMILES, and motif labels—rather than showing opaque bit IDs alone.
+   - Active **Morgan fingerprint bits** (`Morgan_Bit_*`) among the SHAP-ranked contributors are mapped via RDKit (`rdFingerprintGenerator.GetMorganGenerator` bit info, `Chem.FindAtomEnvironmentOfRadiusN`, `Chem.MolFragmentToSmiles`, and `Draw.DrawMorganBit`) to exact atoms, bonds, canonical fragment SMILES, and motif labels—rather than showing opaque bit IDs alone. Because 512-bit Morgan fingerprints are folded (modulo 512), a single bit can map to more than one fragment occurrence on a molecule.
    - Identified fragments are highlighted directly on the 2D input molecule (green for positive SHAP contributors, red/rose for negative contributors) alongside isolated fragment diagrams and explanations. Absent motifs (`bit value = 0`) and invalid SMILES are handled gracefully without crashing.
 2. **Global SHAP Feature Importances (Full-Dataset Mean `|SHAP|`)**:
    Computed across the full datasets by [`src/compute_global_shap.py`](src/compute_global_shap.py) and cached in `models/metadata/`:
@@ -157,18 +159,19 @@ OralAbsPredict uses `shap.TreeExplainer` (for HIA CatBoost) and `shap.LinearExpl
      - **Mordred `nO` (Oxygen Count)**: mean `|SHAP|` = `0.3070` (`4.12%`)
      - **Mordred `bpol` (Bond Polarizability)**: mean `|SHAP|` = `0.2597` (`3.49%`)
      - **Wildman-Crippen LogP (`LogP`)**: mean `|SHAP|` = `0.2452` (`3.29%`)
-   - **HOB (`n=640`, Logistic Regression)**:
-     - **Morgan Circular Substructure (`Bit 102`)**: mean `|SHAP|` = `0.4150` (`0.85%`)
-     - **Morgan Circular Substructure (`Bit 33`)**: mean `|SHAP|` = `0.3563` (`0.73%`)
-     - **Morgan Circular Substructure (`Bit 333`)**: mean `|SHAP|` = `0.3557` (`0.73%`)
-     - **Morgan Circular Substructure (`Bit 214`)**: mean `|SHAP|` = `0.3071` (`0.63%`)
-     - **Morgan Circular Substructure (`Bit 255`)**: mean `|SHAP|` = `0.3056` (`0.62%`)
-     - **Lipinski Rule Violations (`Ro5_Violations`)**: mean `|SHAP|` = `0.2932` (`0.60%`)
+   - **HOB (`n=640`, CatBoost)**:
+     - **Morgan Circular Substructure (`Bit 28`)**: mean `|SHAP|` = `0.1059` (`2.30%`)
+     - **Mordred `C1SP3`**: mean `|SHAP|` = `0.1054` (`2.29%`)
+     - **Mordred `nO` (Oxygen Count)**: mean `|SHAP|` = `0.1019` (`2.21%`)
+     - **Molecular Weight (`MolWt`)**: mean `|SHAP|` = `0.0985` (`2.14%`)
+     - **Morgan Circular Substructure (`Bit 275`)**: mean `|SHAP|` = `0.0900` (`1.96%`)
+     - **Mordred `nAtom`**: mean `|SHAP|` = `0.0803` (`1.75%`)
 
 ---
 
 ## 10. Molecular Visualization & Dashboard Screenshots
 
+The Streamlit dashboard (`app/app.py`) launches directly onto the **Molecular Prediction** page with four active navigation views under `app/views/` (`prediction.py`, `performance.py`, `explainability.py`, `about.py`)—streamlined without a separate Home page, 3D conformer viewer, or heuristic confidence-percentage line on prediction cards:
 - **2D Depiction**: High-resolution SVG vector rendering generated dynamically by RDKit with clear bond highlights and atomic colorings.
 - **SHAP Substructure Highlighting**: Color-coded 2D atom/bond highlights overlaid on the input molecule alongside isolated RDKit fragment diagrams for active Morgan fingerprint bits.
 
@@ -286,7 +289,7 @@ ORALABSPREDICT/
 │   ├── hia_feature_names.pkl            # 706 feature names in exact order
 │   ├── hia_model.pkl                    # Trained HIA CatBoost model
 │   ├── hob_feature_names.pkl            # 706 feature names in exact order
-│   ├── hob_model.pkl                    # Trained HOB Logistic Regression pipeline
+│   ├── hob_model.pkl                    # Trained HOB CatBoost model
 │   └── metadata/                        # JSON metadata records
 │       ├── hia_global_shap.json         # Cached full-dataset global SHAP (HIA)
 │       ├── hia_metadata.json            # Metrics, class breakdown, validation table
@@ -338,9 +341,11 @@ ORALABSPREDICT/
 ## 16. Limitations & Future Scope
 
 ### Current Limitations
-1. **Dataset Size**: Benchmark clinical oral bioavailability data is constrained to hundreds of molecules due to the cost and complexity of human clinical trials.
-2. **First-Pass Hepatic Dynamics**: Purely 2D/topological representations cannot fully simulate individual patient liver CYP3A4 enzyme polymorphism or biliary excretion rates.
-3. **Active Transporter Kinetics**: Non-passive influx/efflux (e.g., P-glycoprotein, OATP, PEPT1) may introduce variance for non-small-molecule compounds.
+1. **HOB Generalization & Majority-Class Baseline**: On the untouched HOB test split (`N=128`), CatBoost attains **57.72% Balanced Accuracy** (`ROC-AUC: 0.7425`), and its raw accuracy (**74.22%**) sits below the test majority-class baseline (**76.56%**), reflecting modest specificity (`8/30`) for Low-bioavailability compounds.
+2. **Folded Fingerprint Bit Collisions**: 512-bit Morgan fingerprints hash and fold substructures modulo 512, so a single bit index can occasionally match more than one chemical fragment.
+3. **Dataset Size**: Benchmark clinical oral bioavailability data is constrained to hundreds of molecules due to the cost and complexity of human clinical trials.
+4. **First-Pass Hepatic Dynamics**: Purely 2D/topological representations cannot fully simulate individual patient liver CYP3A4 enzyme polymorphism or biliary excretion rates.
+5. **Active Transporter Kinetics**: Non-passive influx/efflux (e.g., P-glycoprotein, OATP, PEPT1) may introduce variance for non-small-molecule compounds.
 
 ### Future Scope
 1. **Geometric Deep Learning**: Incorporating Directed Message Passing Neural Networks (D-MPNN / Chemprop) for end-to-end molecular representation learning.
@@ -358,5 +363,5 @@ ORALABSPREDICT/
 ## 18. Authors & Acknowledgments
 
 - **Project**: OralAbsPredict — College Project School Specification
-- **Frameworks Used**: RDKit, Scikit-learn, XGBoost, LightGBM, CatBoost, Mordred Community, SHAP, Streamlit, Plotly.
+- **Frameworks Used**: RDKit, Scikit-learn, Balanced Random Forest (`imbalanced-learn`), LightGBM, CatBoost, Mordred Community, SHAP, Streamlit, Plotly.
 - **Datasets**: Therapeutics Data Commons (TDC) benchmarks by Hou et al. (2007) and Ma et al. (2008).

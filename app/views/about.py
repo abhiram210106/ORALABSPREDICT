@@ -16,7 +16,7 @@ def render_about_page():
         "molecular SMILES strings for early-stage *in silico* screening. Poor oral absorption is one of the "
         "primary reasons for drug candidate attrition during preclinical drug discovery. By combining RDKit 2D "
         "physicochemical descriptors, Mordred topological indices, and Morgan circular fingerprints with CatBoost "
-        "and Logistic Regression models and SHAP explainable AI, OralAbsPredict provides rapid ADME classification alongside transparent feature attribution."
+        "classification models and SHAP explainable AI, OralAbsPredict provides rapid ADME classification alongside transparent feature attribution across its four interactive Streamlit pages."
     )
 
     st.markdown("""
@@ -42,8 +42,8 @@ Feature Engineering (706 Dimensions)
 ▼                                              ▼
 HIA Classification Pipeline                   HOB Classification Pipeline
 (Hou et al. Benchmark, N=578)                 (Ma et al. Benchmark, N=640)
-• CatBoost (Selected Winner)                  • Logistic Regression (Selected Winner)
-• Test Acc: 93.97%, Bal Acc: 91.25%           • Test Acc: 73.44%, Bal Acc: 60.68%
+• CatBoost (Selected Winner)                  • CatBoost (Selected Winner)
+• Test Acc: 93.97%, Bal Acc: 91.25%           • Test Acc: 74.22%, Bal Acc: 57.72%
 └──────────────────────┬───────────────────────┘
                        │
                        ▼
@@ -52,12 +52,14 @@ Dual HIA & HOB Prediction
 ┌──────────────────────┴───────────────────────┐
 ▼                                              ▼
 SHAP Explainability Engine             2D Molecular Visualization
-• Tree & Linear SHAP Attribution       • RDKit 2D SVG Depiction
+• TreeExplainer SHAP Attribution       • RDKit 2D SVG Depiction
 • RDKit Substructure Highlighting      • Lipinski & Veber Drug-Likeness Rules
 └──────────────────────┬───────────────────────┘
                        │
                        ▼
-          Interactive Streamlit Dashboard
+  4-Page Streamlit App (app/views/)
+  • prediction.py · performance.py
+  • explainability.py · about.py
 ```
     """)
 
@@ -67,14 +69,18 @@ SHAP Explainability Engine             2D Molecular Visualization
     st.markdown("""
 ### Methodology Overview
 1. **Data Curation & Quality Control**:
-   - Benchmark datasets from Therapeutics Data Commons (TDC) were processed using RDKit for SMILES sanitization, stereochemical standardization, and deduplication with conflicting target resolution.
+   - Benchmark datasets from Therapeutics Data Commons (TDC) — **Hou et al.** (`HIA_Hou`, N=578) and **Ma et al.** (`Bioavailability_Ma`, N=640) — were processed using RDKit for SMILES sanitization, stereochemical standardization, and deduplication with conflicting target resolution.
+   - An auxiliary Caco-2 permeability dataset (`data/raw/caco2_wang.csv`) is stored in the repository for reference only and is **not** used by the HIA or HOB models.
 2. **High-Dimensional Feature Engineering**:
    - Combines classical physicochemical parameters (Lipinski descriptors, Veber parameters) with 2D graph indices (Mordred) and Morgan circular fingerprints (radius=2, 512 bits) to capture both global solubility/permeability properties and local functional groups.
 3. **Imbalance-Aware Model Benchmarking**:
-   - Evaluated six diverse algorithms: Logistic Regression, Random Forest, Support Vector Machine, XGBoost, LightGBM, and CatBoost.
-   - Selected final models based on **Balanced Accuracy**, **F1-Score**, and **ROC-AUC** to prevent majority-class bias.
+   - Evaluated six diverse algorithms: **Logistic Regression**, **Random Forest**, **Balanced Random Forest**, **Support Vector Machine**, **LightGBM**, and **CatBoost**.
+   - Selected final **CatBoost** models for both HIA and HOB based on **Balanced Accuracy**, **F1-Score**, and **ROC-AUC** to prevent majority-class bias.
 4. **Explainability & Substructure Attribution**:
-   - Implemented SHAP (`TreeExplainer` for tree models and `LinearExplainer` for scaled linear models) for both local compound attribution and precomputed global mean `|SHAP|` rankings (`n=578` HIA, `n=640` HOB), and mapped important Morgan circular fingerprint bits via RDKit to exact atoms, bonds, fragment SMILES, and color-coded 2D substructure highlights directly on the input molecule.
+   - Implemented SHAP (`TreeExplainer` for both the HIA and HOB CatBoost models) for local compound attribution and precomputed full-dataset global importance as **mean `|SHAP|`** (`n=578` HIA, `n=640` HOB).
+   - Mapped SHAP-ranked active Morgan circular fingerprint bits via RDKit to exact atoms, bonds, fragment SMILES, and color-coded 2D substructure highlights directly on the input molecule. Because 512-bit Morgan fingerprints are folded (modulo 512), a single bit can map to more than one fragment occurrence.
+5. **Streamlined Four-Page Interface (`app/views/`)**:
+   - Active views are `prediction.py` (default landing page), `performance.py`, `explainability.py`, and `about.py`, with 2D RDKit rendering and four oral drug-likeness cards (no separate Home page, no 3D conformer viewer, and no heuristic prediction-card confidence percentage line).
     """)
 
     st.markdown("---")
@@ -98,6 +104,8 @@ SHAP Explainability Engine             2D Molecular Visualization
     with col_lim:
         st.markdown("""
 #### Limitations
+- **HOB Generalization & Majority-Class Baseline**: On the untouched HOB test set (`N=128`), CatBoost achieves **57.72% Balanced Accuracy** (`ROC-AUC: 0.7425`), and its raw accuracy (**74.22%**) sits below the test majority-class baseline (**76.56%**, 98/128 High; ~76.9% across all 640 compounds), reflecting limited minority-class discrimination (`8/30` Low-class compounds correctly identified).
+- **Folded Fingerprint Bit Collisions**: 512-bit Morgan circular fingerprints hash and fold substructures modulo 512, so a single active bit can occasionally correspond to multiple chemical fragments in the same molecule.
 - **Dataset Size**: Public clinical oral bioavailability datasets are constrained to hundreds of molecules due to the cost of human pharmacokinetic trials.
 - **Metabolic Complexity**: First-pass hepatic extraction involves complex polymorphic CYP450 enzyme kinetics and biliary excretion that purely 2D structural models cannot fully capture.
 - **Carrier-Mediated Transport**: Active uptake transporters (PEPT1, OATP) and efflux pumps (P-gp, BCRP) can cause deviations from passive diffusion predictions.
