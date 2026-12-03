@@ -2,8 +2,8 @@
 prediction.py
 -------------
 Molecular prediction dashboard page for OralAbsPredict.
-Validates SMILES, runs dual HIA/HOB inference, renders 2D/3D structures,
-displays physicochemical descriptors, and provides SHAP explanations.
+Validates SMILES, runs dual HIA/HOB inference, renders 2D structures,
+displays oral drug-likeness rules, and provides SHAP explanations.
 """
 
 from typing import Dict, Any
@@ -108,7 +108,7 @@ def render_prediction_page(predictor: OralAbsPredictor, hia_explainer=None, hob_
             else:
                 st.warning("HOB model not loaded or inference failed.")
 
-        # Middle Section: 2D/3D Molecule Viewer and Descriptors Table
+        # Middle Section: 2D Molecule Viewer and Oral Drug-Likeness Cards
         col_mol, col_desc = st.columns([1, 1])
 
         with col_mol:
@@ -129,7 +129,8 @@ def render_prediction_page(predictor: OralAbsPredictor, hia_explainer=None, hob_
                     feature_names=predictor.hia_features,
                     feature_vector=hia_res["feature_vector"],
                     endpoint_name="Human Intestinal Absorption (HIA)",
-                    explainer=hia_explainer
+                    explainer=hia_explainer,
+                    smiles=result.get("canonical_smiles"),
                 )
 
             with shap_tabs[1]:
@@ -139,5 +140,6 @@ def render_prediction_page(predictor: OralAbsPredictor, hia_explainer=None, hob_
                         feature_names=predictor.hob_features,
                         feature_vector=hob_res["feature_vector"],
                         endpoint_name="Human Oral Bioavailability (HOB)",
-                        explainer=hob_explainer
+                        explainer=hob_explainer,
+                        smiles=result.get("canonical_smiles"),
                     )

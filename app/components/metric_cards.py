@@ -1,7 +1,7 @@
 """
 metric_cards.py
 ---------------
-Reusable UI components for displaying ADME prediction KPI cards, confidence badges,
+Reusable UI components for displaying ADME prediction KPI cards
 and probability meters in OralAbsPredict.
 """
 
@@ -19,7 +19,6 @@ def render_prediction_badge(prediction_data: Dict[str, Any], endpoint_name: str)
     full_label = prediction_data.get("label", "")
     prob_high = prediction_data.get("probability_high", 0.5)
     prob_low = prediction_data.get("probability_low", 0.5)
-    confidence = prediction_data.get("confidence_percent", "0%")
     model_name = prediction_data.get("model_name", "CatBoost")
 
     # Theming
@@ -61,7 +60,6 @@ def render_prediction_badge(prediction_data: Dict[str, Any], endpoint_name: str)
         f'</div>'
         f'<div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: #64748b; margin-top: 4px;">'
         f'<span>Low: {pct_low}%</span>'
-        f'<span>Confidence: {confidence}</span>'
         f'</div>'
         f'</div>'
         f'<div style="display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.75rem; color: #64748b;">'

@@ -24,18 +24,17 @@ if "app" in sys.modules and not hasattr(sys.modules["app"], "__path__"):
     sys.modules["app"].__path__ = [str(app_dir)]
 
 import streamlit as st
-import shap
+import numpy as np
 
 from src.predictor import OralAbsPredictor
+from src.explainability import create_shap_explainer
 
 try:
-    from app.views.home import render_home_page
     from app.views.prediction import render_prediction_page
     from app.views.performance import render_performance_page
     from app.views.explainability import render_explainability_page
     from app.views.about import render_about_page
 except (ModuleNotFoundError, ImportError):
-    from views.home import render_home_page
     from views.prediction import render_prediction_page
     from views.performance import render_performance_page
     from views.explainability import render_explainability_page
@@ -132,16 +131,34 @@ def load_predictor_cached() -> OralAbsPredictor:
 @st.cache_resource(show_spinner=False)
 def load_explainers_cached(_predictor: OralAbsPredictor):
     """
-    Cached TreeExplainers for instantaneous SHAP computation.
+    Cached SHAP explainers (TreeExplainer or LinearExplainer) for fast attribution.
     """
     hia_exp = None
     hob_exp = None
+
+    def _load_bg(cache_rel_path: str):
+        p = project_root / cache_rel_path
+        if p.exists():
+            try:
+                data = np.load(p)
+                if "X" in data:
+                    return data["X"]
+            except Exception:
+                return None
+        return None
+
     if _predictor.is_loaded:
         try:
             if _predictor.hia_model is not None:
-                hia_exp = shap.TreeExplainer(_predictor.hia_model)
+                hia_exp = create_shap_explainer(
+                    _predictor.hia_model,
+                    background_X=_load_bg("data/processed/hia_features.npz"),
+                )
             if _predictor.hob_model is not None:
-                hob_exp = shap.TreeExplainer(_predictor.hob_model)
+                hob_exp = create_shap_explainer(
+                    _predictor.hob_model,
+                    background_X=_load_bg("data/processed/hob_features.npz"),
+                )
         except Exception:
             pass
     return hia_exp, hob_exp
@@ -175,7 +192,6 @@ def main():
         navigation = st.radio(
             "Select Page:",
             options=[
-                "🏠 Home",
                 "💊 Molecular Prediction",
                 "📊 Model Performance",
                 "🔍 Explainable AI (SHAP)",
@@ -193,10 +209,12 @@ def main():
             st.markdown("<p style='font-size: 0.75rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;'>SYSTEM STATUS</p>", unsafe_allow_html=True)
 
         if predictor.is_loaded:
+            hia_algo = predictor.hia_metadata.get("model_name", "Model") if predictor.hia_metadata else "Model"
+            hob_algo = predictor.hob_metadata.get("model_name", "Model") if predictor.hob_metadata else "Model"
             status_html = (
                 '<div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 10px; margin-bottom: 12px;">'
                 '<div style="color: #10b981; font-weight: 700; font-size: 0.8rem;">● Models Ready (Online)</div>'
-                '<div style="color: #94a3b8; font-size: 0.72rem; margin-top: 4px;">HIA & HOB CatBoost Classifiers</div>'
+                f'<div style="color: #94a3b8; font-size: 0.72rem; margin-top: 4px;">HIA: {hia_algo} · HOB: {hob_algo}</div>'
                 '<div style="color: #64748b; font-size: 0.7rem;">706 Features (RDKit + Mordred + ECFP4)</div>'
                 '</div>'
             )
@@ -220,9 +238,7 @@ def main():
         st.caption("College Project School Specification")
 
     # Route Page
-    if navigation == "🏠 Home":
-        render_home_page()
-    elif navigation == "💊 Molecular Prediction":
+    if navigation == "💊 Molecular Prediction":
         render_prediction_page(predictor, hia_explainer=hia_explainer, hob_explainer=hob_explainer)
     elif navigation == "📊 Model Performance":
         render_performance_page()

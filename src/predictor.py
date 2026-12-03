@@ -19,7 +19,7 @@ from src.descriptors import (
     generate_features,
     get_descriptor_table_df
 )
-from src.visualization import mol_to_2d_svg, generate_3d_conformer, get_3dmol_html
+from src.visualization import mol_to_2d_svg
 
 
 class OralAbsPredictor:
@@ -154,7 +154,7 @@ class OralAbsPredictor:
 
     def predict_all(self, smiles: str) -> Dict[str, Any]:
         """
-        Performs full chemical analysis: structure validation, 2D/3D visualization,
+        Performs full chemical analysis: structure validation, 2D visualization,
         descriptor calculation, and dual HIA/HOB prediction.
         """
         is_valid, can_smiles, mol = validate_smiles(smiles)
@@ -170,10 +170,8 @@ class OralAbsPredictor:
         descriptors = calculate_rdkit_descriptors(mol)
         desc_table = get_descriptor_table_df(descriptors)
 
-        # Visualizations
+        # 2D Visualization
         svg_2d = mol_to_2d_svg(mol, width=420, height=320)
-        has_3d, mol_block_3d, _ = generate_3d_conformer(mol)
-        html_3d = get_3dmol_html(mol_block_3d) if has_3d else None
 
         result: Dict[str, Any] = {
             "success": True,
@@ -183,9 +181,6 @@ class OralAbsPredictor:
             "descriptors": descriptors,
             "descriptor_table": desc_table,
             "svg_2d": svg_2d,
-            "has_3d": has_3d,
-            "mol_block_3d": mol_block_3d,
-            "html_3d": html_3d,
             "hia": None,
             "hob": None,
         }

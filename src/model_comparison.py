@@ -18,12 +18,15 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
-from imblearn.ensemble import BalancedRandomForestClassifier
+from xgboost import XGBClassifier
 from lightgbm import LGBMClassifier
 from catboost import CatBoostClassifier
 
 
-def get_candidate_models(random_state: int = 42) -> Dict[str, Any]:
+def get_candidate_models(
+    random_state: int = 42,
+    scale_pos_weight: float = 1.0
+) -> Dict[str, Any]:
     """
     Initializes the 6 project-specified classification models with appropriate
     class balancing and preprocessing pipelines.
@@ -45,13 +48,6 @@ def get_candidate_models(random_state: int = 42) -> Dict[str, Any]:
             random_state=random_state,
             n_jobs=-1
         ),
-        "Balanced Random Forest": BalancedRandomForestClassifier(
-            n_estimators=200,
-            max_depth=12,
-            min_samples_split=4,
-            random_state=random_state,
-            n_jobs=-1
-        ),
         "Support Vector Machine": Pipeline([
             ("scaler", StandardScaler()),
             ("classifier", SVC(
@@ -62,6 +58,17 @@ def get_candidate_models(random_state: int = 42) -> Dict[str, Any]:
                 random_state=random_state
             ))
         ]),
+        "XGBoost": XGBClassifier(
+            n_estimators=150,
+            learning_rate=0.05,
+            max_depth=6,
+            subsample=0.85,
+            colsample_bytree=0.85,
+            scale_pos_weight=scale_pos_weight,
+            eval_metric="logloss",
+            random_state=random_state,
+            n_jobs=-1
+        ),
         "LightGBM": LGBMClassifier(
             n_estimators=150,
             learning_rate=0.05,
@@ -131,7 +138,10 @@ def compare_models(
     Tuple[pd.DataFrame, Dict[str, Any], str]
         (comparison_df, all_evaluations_dict, best_model_name)
     """
-    models = get_candidate_models(random_state=random_state)
+    n_neg = int(np.sum(y_train == 0))
+    n_pos = int(np.sum(y_train == 1))
+    scale_pos_weight = (n_neg / n_pos) if n_pos > 0 else 1.0
+    models = get_candidate_models(random_state=random_state, scale_pos_weight=scale_pos_weight)
     comparison_rows = []
     evaluations: Dict[str, Any] = {}
 
@@ -178,10 +188,10 @@ def compare_models(
             })
 
     comparison_df = pd.DataFrame(comparison_rows)
-    # Sort primarily by Balanced Accuracy, then F1-Score
+    # Sort primarily by Balanced Accuracy, then F1-Score, then ROC-AUC
     comparison_df = comparison_df.sort_values(
-        by=["Balanced Accuracy", "F1-Score"],
-        ascending=[False, False]
+        by=["Balanced Accuracy", "F1-Score", "ROC-AUC"],
+        ascending=[False, False, False]
     ).reset_index(drop=True)
 
     best_model_name = comparison_df.iloc[0]["Model"]

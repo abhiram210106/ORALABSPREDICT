@@ -11,9 +11,12 @@ import streamlit as st
 def render_about_page():
     st.markdown("## About OralAbsPredict")
     st.markdown(
-        "**OralAbsPredict: A Data-Driven Framework to Predict Human Intestinal Absorption (HIA) "
-        "and Human Oral Bioavailability (HOB) from Chemical Structures** is an academic AI cheminformatics "
-        "framework designed for early-stage in silico pharmacokinetic screening."
+        "**OralAbsPredict** is a data-driven AI cheminformatics framework designed to predict "
+        "**Human Intestinal Absorption (HIA)** and **Human Oral Bioavailability (HOB)** directly from "
+        "molecular SMILES strings for early-stage *in silico* screening. Poor oral absorption is one of the "
+        "primary reasons for drug candidate attrition during preclinical drug discovery. By combining RDKit 2D "
+        "physicochemical descriptors, Mordred topological indices, and Morgan circular fingerprints with CatBoost "
+        "and Logistic Regression models and SHAP explainable AI, OralAbsPredict provides rapid ADME classification alongside transparent feature attribution."
     )
 
     st.markdown("""
@@ -39,18 +42,18 @@ Feature Engineering (706 Dimensions)
 ▼                                              ▼
 HIA Classification Pipeline                   HOB Classification Pipeline
 (Hou et al. Benchmark, N=578)                 (Ma et al. Benchmark, N=640)
-• CatBoost (Selected Winner)                  • CatBoost (Selected Winner)
-• Test Acc: 93.97%, Bal Acc: 91.25%           • Test Acc: 74.22%, AUC: 0.7425
+• CatBoost (Selected Winner)                  • Logistic Regression (Selected Winner)
+• Test Acc: 93.97%, Bal Acc: 91.25%           • Test Acc: 73.44%, Bal Acc: 60.68%
 └──────────────────────┬───────────────────────┘
                        │
                        ▼
-Dual Prediction & Confidence Quantification
+Dual HIA & HOB Prediction
                        │
 ┌──────────────────────┴───────────────────────┐
 ▼                                              ▼
-SHAP Explainability Engine             2D/3D Molecular Visualization
-• TreeExplainer Local Contributions    • RDKit 2D SVG Depiction
-• Global Pharmacophoric Drivers        • 3Dmol.js Conformer Optimization
+SHAP Explainability Engine             2D Molecular Visualization
+• Tree & Linear SHAP Attribution       • RDKit 2D SVG Depiction
+• RDKit Substructure Highlighting      • Lipinski & Veber Drug-Likeness Rules
 └──────────────────────┬───────────────────────┘
                        │
                        ▼
@@ -68,10 +71,10 @@ SHAP Explainability Engine             2D/3D Molecular Visualization
 2. **High-Dimensional Feature Engineering**:
    - Combines classical physicochemical parameters (Lipinski descriptors, Veber parameters) with 2D graph indices (Mordred) and Morgan circular fingerprints (radius=2, 512 bits) to capture both global solubility/permeability properties and local functional groups.
 3. **Imbalance-Aware Model Benchmarking**:
-   - Evaluated six diverse algorithms: Logistic Regression, Random Forest, Balanced Random Forest, Support Vector Machine, LightGBM, and CatBoost.
-   - Selected final models based on **Balanced Accuracy** and **F1-Score** to prevent majority-class bias.
-4. **Explainability & Mechanistic Transparency**:
-   - Implemented SHAP (SHapley Additive exPlanations) to isolate exactly which chemical fragments and physical properties promote or impede absorption.
+   - Evaluated six diverse algorithms: Logistic Regression, Random Forest, Support Vector Machine, XGBoost, LightGBM, and CatBoost.
+   - Selected final models based on **Balanced Accuracy**, **F1-Score**, and **ROC-AUC** to prevent majority-class bias.
+4. **Explainability & Substructure Attribution**:
+   - Implemented SHAP (`TreeExplainer` for tree models and `LinearExplainer` for scaled linear models) for both local compound attribution and precomputed global mean `|SHAP|` rankings (`n=578` HIA, `n=640` HOB), and mapped important Morgan circular fingerprint bits via RDKit to exact atoms, bonds, fragment SMILES, and color-coded 2D substructure highlights directly on the input molecule.
     """)
 
     st.markdown("---")
@@ -105,7 +108,7 @@ SHAP Explainability Engine             2D/3D Molecular Visualization
 #### Future Scope
 - **Graph Neural Networks (GNNs)**: Integrating directed message passing neural networks (D-MPNN / Chemprop) for end-to-end representation learning.
 - **Conformal Prediction**: Implementing valid confidence intervals to guarantee calibration at fixed significance levels.
-- **Multi-task ADMET Learning**: Co-training HIA, Caco-2 permeability, HOB, and clearance simultaneously to leverage shared ADME representations.
+- **Multi-task ADMET Learning**: Co-training HIA, HOB, plasma protein binding, and clearance simultaneously to leverage shared ADME representations.
         """)
 
     st.markdown("---")

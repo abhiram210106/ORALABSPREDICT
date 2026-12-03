@@ -1,38 +1,31 @@
 """
 descriptor_table.py
 -------------------
-Streamlit component for rendering molecular physicochemical descriptors,
-Lipinski's Rule of 5, and Veber oral bioavailability rules.
+Streamlit component for rendering key oral drug-likeness cards:
+Lipinski's Rule of 5, Veber Rule, TPSA, and Wildman-Crippen LogP.
 """
 
 from typing import Dict, Any
-import textwrap
 import streamlit as st
-import pandas as pd
 
 
 def render_descriptor_table(result: Dict[str, Any]):
     """
-    Renders Lipinski & Veber drug-likeness rules alongside the full descriptor table.
+    Renders the four oral drug-likeness summary cards (Lipinski, Veber, TPSA, LogP).
     """
     descriptors = result.get("descriptors", {})
-    desc_df = result.get("descriptor_table", pd.DataFrame())
 
     if not descriptors:
         st.info("No descriptors calculated.")
         return
 
     # Extract Key Oral Bioavailability Rules
-    mw = descriptors.get("MolWt", 0.0)
     logp = descriptors.get("LogP", 0.0)
     tpsa = descriptors.get("TPSA", 0.0)
-    hbd = int(descriptors.get("NumHDonors", 0))
-    hba = int(descriptors.get("NumHAcceptors", 0))
-    rot_bonds = int(descriptors.get("NumRotatableBonds", 0))
     ro5_violations = int(descriptors.get("Ro5_Violations", 0))
     veber_ok = bool(descriptors.get("Veber_Compliant", 1.0))
 
-    st.markdown("### Molecular Descriptors & Oral Drug-Likeness")
+    st.markdown("### Oral Drug-Likeness")
 
     # Drug-likeness summary badges
     col1, col2, col3, col4 = st.columns(4)
@@ -69,7 +62,7 @@ def render_descriptor_table(result: Dict[str, Any]):
         tpsa_color = "#10b981" if tpsa <= 140.0 else "#f43f5e"
         c3_html = (
             f'<div style="background: rgba(30, 41, 59, 0.7); border: 1px solid #334155; border-radius: 10px; padding: 12px; text-align: center;">'
-            f'<div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">TPSA (Permeability)</div>'
+            f'<div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">TPSA</div>'
             f'<div style="font-size: 1.1rem; font-weight: 800; color: {tpsa_color}; margin-top: 4px;">{tpsa:.1f} Å²</div>'
             f'</div>'
         )
@@ -90,22 +83,3 @@ def render_descriptor_table(result: Dict[str, Any]):
             st.html(c4_html)
         else:
             st.markdown(c4_html, unsafe_allow_html=True)
-
-    if hasattr(st, "html"):
-        st.html("<div style='height: 12px;'></div>")
-    else:
-        st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
-
-    # Detailed Table
-    if not desc_df.empty:
-        st.dataframe(
-            desc_df,
-            use_container_width=True,
-            hide_index=True,
-            column_config={
-                "Property": st.column_config.TextColumn("Molecular Property", width="medium"),
-                "Value": st.column_config.TextColumn("Calculated Value", width="small"),
-                "Unit": st.column_config.TextColumn("Unit", width="small"),
-                "Description": st.column_config.TextColumn("Pharmacological Relevance", width="large")
-            }
-        )

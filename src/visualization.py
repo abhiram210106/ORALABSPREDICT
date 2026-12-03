@@ -5,7 +5,7 @@ visualization.py
 for OralAbsPredict.
 """
 
-from typing import Optional, Tuple
+from typing import Optional, Tuple, List, Dict, Any, Union
 import base64
 from io import BytesIO
 from PIL import Image
@@ -28,10 +28,13 @@ def mol_to_2d_svg(
     mol: Chem.Mol,
     width: int = 400,
     height: int = 300,
-    highlight_atoms: Optional[list] = None
+    highlight_atoms: Optional[list] = None,
+    highlight_bonds: Optional[list] = None,
+    highlight_atom_colors: Optional[Dict[int, Tuple[float, float, float]]] = None,
+    highlight_bond_colors: Optional[Dict[int, Tuple[float, float, float]]] = None,
 ) -> str:
     """
-    Renders an RDKit Mol to a clean, scalable SVG string.
+    Renders an RDKit Mol to a clean, scalable SVG string with optional atom and bond highlighting.
     Gracefully falls back to SVG formula representation if graphics libraries are missing.
 
     Parameters
@@ -75,8 +78,16 @@ def mol_to_2d_svg(
         if not mol.GetNumConformers():
             AllChem.Compute2DCoords(mol)
 
-        if highlight_atoms:
-            drawer.DrawMolecule(mol, highlightAtoms=highlight_atoms)
+        if highlight_atoms or highlight_bonds:
+            draw_kwargs: Dict[str, Any] = {
+                "highlightAtoms": list(highlight_atoms) if highlight_atoms else [],
+                "highlightBonds": list(highlight_bonds) if highlight_bonds else [],
+            }
+            if highlight_atom_colors:
+                draw_kwargs["highlightAtomColors"] = highlight_atom_colors
+            if highlight_bond_colors:
+                draw_kwargs["highlightBondColors"] = highlight_bond_colors
+            drawer.DrawMolecule(mol, **draw_kwargs)
         else:
             drawer.DrawMolecule(mol)
 
@@ -90,6 +101,87 @@ def mol_to_2d_svg(
             f'<text x="50%" y="50%" text-anchor="middle" fill="#888">2D Structure Error: {str(e)}</text>'
             f'</svg>'
         )
+
+
+def draw_morgan_bit_svg(
+    mol: Chem.Mol,
+    bit_id: int,
+    bit_info: Dict[int, List[Tuple[int, int]]],
+) -> Optional[str]:
+    """
+    Renders the isolated chemical substructure corresponding to a Morgan fingerprint bit as SVG.
+    Returns None if the bit is absent or drawing is unavailable.
+    """
+    if not HAS_DRAW or Draw is None or mol is None or bit_id not in bit_info:
+        return None
+    try:
+        svg = Draw.DrawMorganBit(mol, int(bit_id), bit_info, useSVG=True)
+        return str(svg) if svg else None
+    except Exception:
+        return None
+
+
+def highlight_substructures_svg(
+    mol_or_smiles: Union[str, Chem.Mol],
+    substructures: List[Dict[str, Any]],
+    width: int = 420,
+    height: int = 320,
+) -> Optional[str]:
+    """
+    Highlights one or more mapped substructures directly on the input molecule SVG.
+    Positive SHAP contributors are highlighted in green; negative contributors in rose/red.
+    """
+    if isinstance(mol_or_smiles, str):
+        from src.preprocessing import validate_smiles
+        is_valid, _, mol = validate_smiles(mol_or_smiles)
+        if not is_valid or mol is None:
+            return None
+    else:
+        mol = mol_or_smiles
+
+    if mol is None:
+        return None
+
+    pos_color = (0.20, 0.83, 0.55)
+    neg_color = (0.96, 0.36, 0.46)
+    neutral_color = (0.38, 0.74, 0.98)
+
+    atom_colors: Dict[int, Tuple[float, float, float]] = {}
+    atom_priority: Dict[int, float] = {}
+    bond_colors: Dict[int, Tuple[float, float, float]] = {}
+    bond_priority: Dict[int, float] = {}
+
+    for sub in substructures:
+        if not sub.get("mapped"):
+            continue
+        shap_val = sub.get("shap_value")
+        magnitude = abs(float(shap_val)) if shap_val is not None else 0.0
+        if shap_val is None:
+            color = neutral_color
+        elif float(shap_val) >= 0:
+            color = pos_color
+        else:
+            color = neg_color
+
+        for a_idx in sub.get("atoms", []):
+            if a_idx not in atom_priority or magnitude >= atom_priority[a_idx]:
+                atom_colors[a_idx] = color
+                atom_priority[a_idx] = magnitude
+
+        for b_idx in sub.get("bonds", []):
+            if b_idx not in bond_priority or magnitude >= bond_priority[b_idx]:
+                bond_colors[b_idx] = color
+                bond_priority[b_idx] = magnitude
+
+    return mol_to_2d_svg(
+        mol,
+        width=width,
+        height=height,
+        highlight_atoms=sorted(atom_colors.keys()),
+        highlight_bonds=sorted(bond_colors.keys()),
+        highlight_atom_colors=atom_colors,
+        highlight_bond_colors=bond_colors,
+    )
 
 
 def mol_to_2d_png(

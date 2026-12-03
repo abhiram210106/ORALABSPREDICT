@@ -14,7 +14,6 @@ from pathlib import Path
 
 import numpy as np
 import joblib
-import shap
 
 # Ensure project root is importable when invoked as a script
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -23,7 +22,7 @@ if str(_PROJECT_ROOT) not in sys.path:
 
 from src.data_loader import load_dataset
 from src.descriptors import generate_features
-from src.explainability import clean_feature_name
+from src.explainability import clean_feature_name, compute_shap_values
 
 
 ENDPOINTS: Dict[str, Dict[str, str]] = {
@@ -96,9 +95,11 @@ def compute_endpoint_global_shap(config: Dict[str, str]) -> Dict[str, Any]:
         feature_names=feature_names,
     )
 
-    explainer = shap.TreeExplainer(model)
-    raw_shap = explainer.shap_values(X)
-    shap_values = _extract_positive_class_shap(raw_shap)
+    shap_values, _ = compute_shap_values(
+        model=model,
+        X=X,
+        background_X=X,
+    )
 
     mean_abs_shap = np.mean(np.abs(shap_values), axis=0)
     total_mean_abs = float(np.sum(mean_abs_shap))
