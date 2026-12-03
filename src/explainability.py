@@ -148,7 +148,12 @@ def explain_morgan_substructures(
 
         frag_smiles = mapping["fragment_smiles"]
         desc = mapping["description"]
-        motif_only = desc.split(" (")[0] if " (" in desc else desc
+        if " [" in desc:
+            motif_only = desc.split(" [")[0]
+        elif " (" in desc:
+            motif_only = desc.split(" (")[0]
+        else:
+            motif_only = desc
         short_frag = frag_smiles if len(frag_smiles) <= 18 else frag_smiles[:15] + "..."
         bit_labels[raw_name] = f"{motif_only} [{short_frag}] (Bit {bit_id})"
         bit_contexts[raw_name] = f"Mapped substructure: {desc}"
@@ -163,6 +168,9 @@ def explain_morgan_substructures(
                 "bit_id": bit_id,
                 "bit_label": bit_labels[raw_name],
                 "fragment_smiles": frag_smiles,
+                "fragment_variants": mapping.get("fragment_variants", [frag_smiles]),
+                "collision": bool(mapping.get("collision", False)),
+                "motif_name": motif_only,
                 "description": desc,
                 "atoms": mapping["atoms"],
                 "bonds": mapping["bonds"],

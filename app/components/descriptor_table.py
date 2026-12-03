@@ -1,85 +1,81 @@
 """
 descriptor_table.py
 -------------------
-Streamlit component for rendering key oral drug-likeness cards:
-Lipinski's Rule of 5, Veber Rule, TPSA, and Wildman-Crippen LogP.
+Clean aligned definition-list view of key oral drug-likeness parameters
+(Lipinski Rule of 5, Veber Rule, TPSA, Wildman-Crippen LogP) plus formula
+and canonical SMILES for the Properties tab.
 """
 
 from typing import Dict, Any
+import html
 import streamlit as st
 
+try:
+    from app.components.theme import PALETTE, render_html_block
+except (ModuleNotFoundError, ImportError):
+    from components.theme import PALETTE, render_html_block
 
-def render_descriptor_table(result: Dict[str, Any]):
+
+def render_descriptor_table(result: Dict[str, Any]) -> None:
     """
-    Renders the four oral drug-likeness summary cards (Lipinski, Veber, TPSA, LogP).
+    Renders the four oral drug-likeness criteria and structure identifiers
+    as an aligned hairline definition list (no cards).
     """
     descriptors = result.get("descriptors", {})
-
     if not descriptors:
-        st.info("No descriptors calculated.")
+        st.caption("No molecular descriptors calculated.")
         return
 
-    # Extract Key Oral Bioavailability Rules
-    logp = descriptors.get("LogP", 0.0)
-    tpsa = descriptors.get("TPSA", 0.0)
+    logp = float(descriptors.get("LogP", 0.0))
+    tpsa = float(descriptors.get("TPSA", 0.0))
     ro5_violations = int(descriptors.get("Ro5_Violations", 0))
     veber_ok = bool(descriptors.get("Veber_Compliant", 1.0))
 
-    st.markdown("### Oral Drug-Likeness")
+    ro5_color = PALETTE["high"] if ro5_violations <= 1 else PALETTE["low"]
+    ro5_text = "Compliant (0 violations)" if ro5_violations == 0 else f"{ro5_violations} Violation(s)"
 
-    # Drug-likeness summary badges
-    col1, col2, col3, col4 = st.columns(4)
+    veber_color = PALETTE["high"] if veber_ok else PALETTE["low"]
+    veber_text = "Compliant" if veber_ok else "Violated"
 
-    with col1:
-        ro5_color = "#10b981" if ro5_violations <= 1 else "#f43f5e"
-        ro5_status = "Compliant" if ro5_violations == 0 else f"{ro5_violations} Violation(s)"
-        c1_html = (
-            f'<div style="background: rgba(30, 41, 59, 0.7); border: 1px solid #334155; border-radius: 10px; padding: 12px; text-align: center;">'
-            f'<div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">Lipinski Rule of 5</div>'
-            f'<div style="font-size: 1.1rem; font-weight: 800; color: {ro5_color}; margin-top: 4px;">{ro5_status}</div>'
-            f'</div>'
-        )
-        if hasattr(st, "html"):
-            st.html(c1_html)
-        else:
-            st.markdown(c1_html, unsafe_allow_html=True)
+    tpsa_color = PALETTE["high"] if tpsa <= 140.0 else PALETTE["low"]
+    tpsa_note = "Within Veber limit (<= 140 Å²)" if tpsa <= 140.0 else "Exceeds Veber limit (> 140 Å²)"
 
-    with col2:
-        veber_color = "#10b981" if veber_ok else "#f43f5e"
-        veber_status = "Compliant" if veber_ok else "Violated"
-        c2_html = (
-            f'<div style="background: rgba(30, 41, 59, 0.7); border: 1px solid #334155; border-radius: 10px; padding: 12px; text-align: center;">'
-            f'<div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">Veber Rule</div>'
-            f'<div style="font-size: 1.1rem; font-weight: 800; color: {veber_color}; margin-top: 4px;">{veber_status}</div>'
-            f'</div>'
-        )
-        if hasattr(st, "html"):
-            st.html(c2_html)
-        else:
-            st.markdown(c2_html, unsafe_allow_html=True)
+    logp_color = PALETTE["high"] if (-0.4 <= logp <= 5.0) else PALETTE["low"]
+    logp_note = "Within typical oral window (-0.4 to 5.0)" if (-0.4 <= logp <= 5.0) else "Outside typical oral window (-0.4 to 5.0)"
 
-    with col3:
-        tpsa_color = "#10b981" if tpsa <= 140.0 else "#f43f5e"
-        c3_html = (
-            f'<div style="background: rgba(30, 41, 59, 0.7); border: 1px solid #334155; border-radius: 10px; padding: 12px; text-align: center;">'
-            f'<div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">TPSA</div>'
-            f'<div style="font-size: 1.1rem; font-weight: 800; color: {tpsa_color}; margin-top: 4px;">{tpsa:.1f} Å²</div>'
-            f'</div>'
-        )
-        if hasattr(st, "html"):
-            st.html(c3_html)
-        else:
-            st.markdown(c3_html, unsafe_allow_html=True)
+    formula = html.escape(str(result.get("molecular_formula", "N/A")))
+    can_smiles = html.escape(str(result.get("canonical_smiles", "N/A")))
 
-    with col4:
-        logp_color = "#10b981" if (-0.4 <= logp <= 5.0) else "#f43f5e"
-        c4_html = (
-            f'<div style="background: rgba(30, 41, 59, 0.7); border: 1px solid #334155; border-radius: 10px; padding: 12px; text-align: center;">'
-            f'<div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">Wildman-Crippen LogP</div>'
-            f'<div style="font-size: 1.1rem; font-weight: 800; color: {logp_color}; margin-top: 4px;">{logp:.2f}</div>'
-            f'</div>'
-        )
-        if hasattr(st, "html"):
-            st.html(c4_html)
-        else:
-            st.markdown(c4_html, unsafe_allow_html=True)
+    deflist_html = (
+        '<div class="oap-deflist">'
+        '<div class="oap-defrow">'
+        '<div class="oap-defkey">Lipinski Rule of 5</div>'
+        f'<div class="oap-defval"><strong style="color: {ro5_color};">{ro5_text}</strong>'
+        f' <span style="color: {PALETTE["muted"]}; font-size: 0.85rem;">(MW &le; 500, LogP &le; 5, HBD &le; 5, HBA &le; 10)</span></div>'
+        '</div>'
+        '<div class="oap-defrow">'
+        '<div class="oap-defkey">Veber Rule</div>'
+        f'<div class="oap-defval"><strong style="color: {veber_color};">{veber_text}</strong>'
+        f' <span style="color: {PALETTE["muted"]}; font-size: 0.85rem;">(TPSA &le; 140 &Aring;&sup2;, Rotatable bonds &le; 10)</span></div>'
+        '</div>'
+        '<div class="oap-defrow">'
+        '<div class="oap-defkey">TPSA</div>'
+        f'<div class="oap-defval"><span class="oap-num" style="font-weight: 600; color: {tpsa_color};">{tpsa:.1f} &Aring;&sup2;</span>'
+        f' <span style="color: {PALETTE["muted"]}; font-size: 0.85rem;">&middot; {tpsa_note}</span></div>'
+        '</div>'
+        '<div class="oap-defrow">'
+        '<div class="oap-defkey">Wildman-Crippen LogP</div>'
+        f'<div class="oap-defval"><span class="oap-num" style="font-weight: 600; color: {logp_color};">{logp:.2f}</span>'
+        f' <span style="color: {PALETTE["muted"]}; font-size: 0.85rem;">&middot; {logp_note}</span></div>'
+        '</div>'
+        '<div class="oap-defrow">'
+        '<div class="oap-defkey">Molecular Formula</div>'
+        f'<div class="oap-defval oap-mono">{formula}</div>'
+        '</div>'
+        '<div class="oap-defrow">'
+        '<div class="oap-defkey">Canonical SMILES</div>'
+        f'<div class="oap-defval oap-mono">{can_smiles}</div>'
+        '</div>'
+        '</div>'
+    )
+    render_html_block(deflist_html)

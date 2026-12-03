@@ -1,136 +1,198 @@
 """
 about.py
 --------
-About Project, Methodology, Scientific References, and Disclaimer page for OralAbsPredict.
+About & Methodology page for OralAbsPredict rendered as a clean scientific
+document layout reading dataset counts and test metrics from models/metadata/*.json.
 """
 
-import textwrap
+from typing import Any, Dict, Optional
+import json
+import os
 import streamlit as st
 
+try:
+    from app.components.theme import PALETTE, render_html_block, render_scientific_table
+except (ModuleNotFoundError, ImportError):
+    from components.theme import PALETTE, render_html_block, render_scientific_table
 
-def render_about_page():
-    st.markdown("## About OralAbsPredict")
+
+@st.cache_data(show_spinner=False)
+def _load_meta(filepath: str) -> Dict[str, Any]:
+    if os.path.exists(filepath):
+        with open(filepath, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+def render_about_page() -> None:
+    """Renders the About & Methodology scientific document page."""
+    hia_meta = _load_meta("models/metadata/hia_metadata.json")
+    hob_meta = _load_meta("models/metadata/hob_metadata.json")
+
+    hia_n = int(hia_meta.get("dataset_size", 578))
+    hia_dist = hia_meta.get("class_distribution_raw", {"0": 78, "1": 500})
+    hia_test = hia_meta.get("test_metrics", {})
+    hia_test_n = int(hia_meta.get("test_samples", 116))
+    hia_model = str(hia_meta.get("model_name", "CatBoost"))
+
+    hob_n = int(hob_meta.get("dataset_size", 640))
+    hob_dist = hob_meta.get("class_distribution_raw", {"0": 148, "1": 492})
+    hob_test = hob_meta.get("test_metrics", {})
+    hob_test_n = int(hob_meta.get("test_samples", 128))
+    hob_model = str(hob_meta.get("model_name", "CatBoost"))
+    hob_cm = hob_test.get("confusion_matrix") or [[8, 22], [11, 87]]
+    hob_tn, hob_fp = int(hob_cm[0][0]), int(hob_cm[0][1])
+    hob_test_high = int(hob_cm[1][0] + hob_cm[1][1])
+    hob_test_base = (hob_test_high / hob_test_n * 100.0) if hob_test_n else 76.56
+
+    feature_count = int(hia_meta.get("feature_count") or hob_meta.get("feature_count") or 706)
+    val_models = [r.get("Model") for r in hia_meta.get("validation_comparison", []) if r.get("Model")]
+
+    st.markdown("## About & Methodology")
     st.markdown(
-        "**OralAbsPredict** is a data-driven AI cheminformatics framework designed to predict "
-        "**Human Intestinal Absorption (HIA)** and **Human Oral Bioavailability (HOB)** directly from "
-        "molecular SMILES strings for early-stage *in silico* screening. Poor oral absorption is one of the "
-        "primary reasons for drug candidate attrition during preclinical drug discovery. By combining RDKit 2D "
-        "physicochemical descriptors, Mordred topological indices, and Morgan circular fingerprints with CatBoost "
-        "classification models and SHAP explainable AI, OralAbsPredict provides rapid ADME classification alongside transparent feature attribution across its four interactive Streamlit pages."
+        "**OralAbsPredict** predicts Human Intestinal Absorption (HIA) and Human Oral Bioavailability "
+        "(HOB) directly from SMILES strings for early-stage in silico screening. Combining 18 RDKit "
+        "2D physicochemical descriptors, 176 Mordred topological indices, and 512-bit Morgan circular "
+        "fingerprints with CatBoost classifiers and TreeExplainer SHAP attribution, it pairs oral "
+        "absorption predictions with fragment-level substructure explanations across five pages "
+        "(Overview, Predict, Model Performance, Explainable AI, and About & Methodology)."
     )
 
-    st.markdown("""
-### System Architecture & Pipeline
-```
-Chemical Structure (SMILES)
-           │
-           ▼
-Molecular Validation & Sanitization (RDKit)
-           │
-           ▼
-Feature Engineering (706 Dimensions)
-┌──────────────────────────────────────────────┐
-│ • 18 RDKit Physicochemical Descriptors       │
-│ • 176 Mordred 2D Graph/Topological Indices   │
-│ • 512-bit Morgan Circular Fingerprints (ECFP4)│
-└──────────────────────┬───────────────────────┘
-                       │
-                       ▼
-      Stratified Train / Val / Test Split
-                       │
-┌──────────────────────┴───────────────────────┐
-▼                                              ▼
-HIA Classification Pipeline                   HOB Classification Pipeline
-(Hou et al. Benchmark, N=578)                 (Ma et al. Benchmark, N=640)
-• CatBoost (Selected Winner)                  • CatBoost (Selected Winner)
-• Test Acc: 93.97%, Bal Acc: 91.25%           • Test Acc: 74.22%, Bal Acc: 57.72%
-└──────────────────────┬───────────────────────┘
-                       │
-                       ▼
-Dual HIA & HOB Prediction
-                       │
-┌──────────────────────┴───────────────────────┐
-▼                                              ▼
-SHAP Explainability Engine             2D Molecular Visualization
-• TreeExplainer SHAP Attribution       • RDKit 2D SVG Depiction
-• RDKit Substructure Highlighting      • Lipinski & Veber Drug-Likeness Rules
-└──────────────────────┬───────────────────────┘
-                       │
-                       ▼
-  4-Page Streamlit App (app/views/)
-  • prediction.py · performance.py
-  • explainability.py · about.py
-```
-    """)
-
-    st.markdown("---")
-
-    # Methodology Section
-    st.markdown("""
-### Methodology Overview
-1. **Data Curation & Quality Control**:
-   - Benchmark datasets from Therapeutics Data Commons (TDC) — **Hou et al.** (`HIA_Hou`, N=578) and **Ma et al.** (`Bioavailability_Ma`, N=640) — were processed using RDKit for SMILES sanitization, stereochemical standardization, and deduplication with conflicting target resolution.
-   - An auxiliary Caco-2 permeability dataset (`data/raw/caco2_wang.csv`) is stored in the repository for reference only and is **not** used by the HIA or HOB models.
-2. **High-Dimensional Feature Engineering**:
-   - Combines classical physicochemical parameters (Lipinski descriptors, Veber parameters) with 2D graph indices (Mordred) and Morgan circular fingerprints (radius=2, 512 bits) to capture both global solubility/permeability properties and local functional groups.
-3. **Imbalance-Aware Model Benchmarking**:
-   - Evaluated six diverse algorithms: **Logistic Regression**, **Random Forest**, **Balanced Random Forest**, **Support Vector Machine**, **LightGBM**, and **CatBoost**.
-   - Selected final **CatBoost** models for both HIA and HOB based on **Balanced Accuracy**, **F1-Score**, and **ROC-AUC** to prevent majority-class bias.
-4. **Explainability & Substructure Attribution**:
-   - Implemented SHAP (`TreeExplainer` for both the HIA and HOB CatBoost models) for local compound attribution and precomputed full-dataset global importance as **mean `|SHAP|`** (`n=578` HIA, `n=640` HOB).
-   - Mapped SHAP-ranked active Morgan circular fingerprint bits via RDKit to exact atoms, bonds, fragment SMILES, and color-coded 2D substructure highlights directly on the input molecule. Because 512-bit Morgan fingerprints are folded (modulo 512), a single bit can map to more than one fragment occurrence.
-5. **Streamlined Four-Page Interface (`app/views/`)**:
-   - Active views are `prediction.py` (default landing page), `performance.py`, `explainability.py`, and `about.py`, with 2D RDKit rendering and four oral drug-likeness cards (no separate Home page, no 3D conformer viewer, and no heuristic prediction-card confidence percentage line).
-    """)
-
-    st.markdown("---")
-
-    # Scientific References
-    st.markdown("""
-### Key Scientific Literature References
-1. **Hou, T. J., Wang, J. M., Shen, J. Y., Zhang, W., & Xu, X. J. (2007)**. *ADME evaluation in drug discovery. 4. Prediction of oral absorption in humans based on molecular properties*. Journal of Chemical Information and Modeling, 47(2), 460-463.
-2. **Ma, C. Y., et al. (2008 / 2020)**. *Evaluation of machine learning methods for predicting human oral bioavailability*. Journal of Chemical Information and Modeling.
-3. **Lipinski, C. A., Lombardo, F., Dominy, B. W., & Feeney, P. J. (2001)**. *Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings*. Advanced Drug Delivery Reviews, 46(1-3), 3-26.
-4. **Veber, D. F., et al. (2002)**. *Molecular properties that influence the oral bioavailability of drug candidates*. Journal of Medicinal Chemistry, 45(12), 2615-2623.
-5. **Lundberg, S. M., & Lee, S. I. (2017)**. *A unified approach to interpreting model predictions*. Advances in Neural Information Processing Systems (NeurIPS), 30.
-6. **Prokhorenkova, L., et al. (2018)**. *CatBoost: unbiased boosting with categorical features*. Advances in Neural Information Processing Systems (NeurIPS), 31.
-    """)
-
-    st.markdown("---")
-
-    # Limitations & Future Scope
-    col_lim, col_scope = st.columns(2)
-
-    with col_lim:
-        st.markdown("""
-#### Limitations
-- **HOB Generalization & Majority-Class Baseline**: On the untouched HOB test set (`N=128`), CatBoost achieves **57.72% Balanced Accuracy** (`ROC-AUC: 0.7425`), and its raw accuracy (**74.22%**) sits below the test majority-class baseline (**76.56%**, 98/128 High; ~76.9% across all 640 compounds), reflecting limited minority-class discrimination (`8/30` Low-class compounds correctly identified).
-- **Folded Fingerprint Bit Collisions**: 512-bit Morgan circular fingerprints hash and fold substructures modulo 512, so a single active bit can occasionally correspond to multiple chemical fragments in the same molecule.
-- **Dataset Size**: Public clinical oral bioavailability datasets are constrained to hundreds of molecules due to the cost of human pharmacokinetic trials.
-- **Metabolic Complexity**: First-pass hepatic extraction involves complex polymorphic CYP450 enzyme kinetics and biliary excretion that purely 2D structural models cannot fully capture.
-- **Carrier-Mediated Transport**: Active uptake transporters (PEPT1, OATP) and efflux pumps (P-gp, BCRP) can cause deviations from passive diffusion predictions.
-        """)
-
-    with col_scope:
-        st.markdown("""
-#### Future Scope
-- **Graph Neural Networks (GNNs)**: Integrating directed message passing neural networks (D-MPNN / Chemprop) for end-to-end representation learning.
-- **Conformal Prediction**: Implementing valid confidence intervals to guarantee calibration at fixed significance levels.
-- **Multi-task ADMET Learning**: Co-training HIA, HOB, plasma protein binding, and clearance simultaneously to leverage shared ADME representations.
-        """)
-
-    st.markdown("---")
-
-    # Non-Clinical Disclaimer
-    disclaimer_html = (
-        '<div style="background: rgba(234, 179, 8, 0.08); border: 1px solid rgba(234, 179, 8, 0.3); '
-        'border-left: 4px solid #eab308; border-radius: 12px; padding: 16px 20px;">'
-        '<strong style="color: #fde047;">Non-Clinical Research Disclaimer:</strong><br>'
-        'OralAbsPredict is developed exclusively for computational screening, cheminformatics education, and academic research. '
-        'Predictions generated by this tool do not guarantee pharmacokinetic behavior in vivo and must never be utilized as clinical or prescribing advice.'
+    st.markdown("### Problem Statement")
+    render_html_block(
+        '<div class="oap-note">'
+        'Poor oral absorption is a primary cause of candidate attrition in drug discovery, while '
+        'experimental HIA and HOB assays remain slow and costly. OralAbsPredict addresses small '
+        'datasets, class imbalance, and model opacity by benchmarking six imbalance-aware classifiers '
+        'on 706 descriptors, ranking models on Balanced Accuracy and F1-Score, and explaining outputs '
+        'with global mean |SHAP|, local SHAP, and RDKit substructure mapping.'
         '</div>'
     )
-    if hasattr(st, "html"):
-        st.html(disclaimer_html)
-    else:
-        st.markdown(disclaimer_html, unsafe_allow_html=True)
+
+    # Horizontal 4-step HTML/CSS pipeline diagram
+    st.markdown("### Pipeline Architecture")
+    render_html_block(
+        '<div class="oap-steps-row">'
+        '<div class="oap-step-item">'
+        '<div class="oap-step-num">STEP 01</div>'
+        '<div class="oap-step-title">Structure Hygiene</div>'
+        '<p class="oap-step-desc">RDKit SMILES validation, salt stripping, canonicalization, and conflict deduplication.</p>'
+        '</div>'
+        '<div class="oap-step-item">'
+        '<div class="oap-step-num">STEP 02</div>'
+        '<div class="oap-step-title">Feature Matrix</div>'
+        f'<p class="oap-step-desc">{feature_count} features: 18 RDKit, 176 Mordred 2D indices, and 512-bit ECFP4 vectors.</p>'
+        '</div>'
+        '<div class="oap-step-item">'
+        '<div class="oap-step-num">STEP 03</div>'
+        '<div class="oap-step-title">CatBoost Classifiers</div>'
+        f'<p class="oap-step-desc">Stratified train/val/test split; {hia_model} (HIA) and {hob_model} (HOB) retrained on train+val.</p>'
+        '</div>'
+        '<div class="oap-step-item">'
+        '<div class="oap-step-num">STEP 04</div>'
+        '<div class="oap-step-title">SHAP &amp; Substructures</div>'
+        '<p class="oap-step-desc">TreeExplainer attribution, precomputed global mean |SHAP|, and RDKit bit-to-atom highlights.</p>'
+        '</div>'
+        '</div>'
+    )
+
+    st.markdown("### Benchmark Datasets")
+    dataset_rows = [
+        {
+            "dataset": "HIA (Hou et al.)",
+            "source": "TDC HIA_Hou",
+            "total": str(hia_n),
+            "low": str(hia_dist.get("0", 78)),
+            "high": str(hia_dist.get("1", 500)),
+            "definition": "Absorption >= 30% = High",
+        },
+        {
+            "dataset": "HOB (Ma et al.)",
+            "source": "TDC Bioavailability_Ma",
+            "total": str(hob_n),
+            "low": str(hob_dist.get("0", 148)),
+            "high": str(hob_dist.get("1", 492)),
+            "definition": "Bioavailability F >= 30% = High",
+        },
+    ]
+    dataset_cols = [
+        {"key": "dataset", "label": "Dataset", "width": "22%", "align": "left", "fmt": "text"},
+        {"key": "source", "label": "Source", "width": "24%", "align": "left", "fmt": "mono"},
+        {"key": "total", "label": "Total", "width": "10%", "align": "right", "fmt": "mono"},
+        {"key": "low", "label": "Low (0)", "width": "11%", "align": "right", "fmt": "mono"},
+        {"key": "high", "label": "High (1)", "width": "11%", "align": "right", "fmt": "mono"},
+        {"key": "definition", "label": "Target Label", "width": "22%", "align": "left", "fmt": "text"},
+    ]
+    render_scientific_table(dataset_rows, dataset_cols)
+    st.caption(
+        "Auxiliary file data/raw/caco2_wang.csv is stored in the repository for reference and is not used by the HIA or HOB models."
+    )
+
+    st.markdown("### Candidate Models & Untouched Test Results")
+    models_text = ", ".join(val_models) if val_models else (
+        "Logistic Regression, Random Forest, Balanced Random Forest, Support Vector Machine, LightGBM, CatBoost"
+    )
+    st.markdown(f"Six benchmark algorithms evaluated on stratified validation splits: **{models_text}**.")
+
+    test_summary_rows = [
+        {
+            "endpoint": f"HIA (N={hia_test_n})",
+            "model": hia_model,
+            "acc": hia_test.get("accuracy", 0.0) * 100.0,
+            "bal_acc": hia_test.get("balanced_accuracy", 0.0) * 100.0,
+            "f1": hia_test.get("f1", 0.0),
+            "roc_auc": hia_test.get("roc_auc", 0.0),
+            "pr_auc": hia_test.get("pr_auc", 0.0),
+        },
+        {
+            "endpoint": f"HOB (N={hob_test_n})",
+            "model": hob_model,
+            "acc": hob_test.get("accuracy", 0.0) * 100.0,
+            "bal_acc": hob_test.get("balanced_accuracy", 0.0) * 100.0,
+            "f1": hob_test.get("f1", 0.0),
+            "roc_auc": hob_test.get("roc_auc", 0.0),
+            "pr_auc": hob_test.get("pr_auc", 0.0),
+        },
+    ]
+    summary_cols = [
+        {"key": "endpoint", "label": "Endpoint", "width": "22%", "align": "left", "fmt": "text"},
+        {"key": "model", "label": "Selected Model", "width": "18%", "align": "left", "fmt": "text"},
+        {"key": "acc", "label": "Test Acc.", "width": "12%", "align": "right", "fmt": "pct2"},
+        {"key": "bal_acc", "label": "Bal. Acc.", "width": "12%", "align": "right", "fmt": "pct2"},
+        {"key": "f1", "label": "F1-Score", "width": "12%", "align": "right", "fmt": "score4"},
+        {"key": "roc_auc", "label": "ROC-AUC", "width": "12%", "align": "right", "fmt": "score4"},
+        {"key": "pr_auc", "label": "PR-AUC", "width": "12%", "align": "right", "fmt": "score4"},
+    ]
+    render_scientific_table(test_summary_rows, summary_cols)
+
+    st.markdown("---")
+    st.markdown("### Honest Limitations")
+    st.markdown(
+        f"- **Weak HOB Generalization vs Majority Baseline**: On the untouched HOB test split (N={hob_test_n}), "
+        f"CatBoost achieves **{hob_test.get('balanced_accuracy', 0.0) * 100:.2f}%** Balanced Accuracy "
+        f"(ROC-AUC **{hob_test.get('roc_auc', 0.0):.4f}**), rejecting only **{hob_tn} of {hob_tn + hob_fp}** "
+        f"Low-bioavailability compounds. Its raw test accuracy (**{hob_test.get('accuracy', 0.0) * 100:.2f}%**) falls "
+        f"below the test majority-class baseline (**{hob_test_base:.2f}%**, {hob_test_high}/{hob_test_n} High).\n"
+        "- **Folded 512-bit Fingerprints**: Morgan fingerprints are folded to 512 bits, so an active bit index can map to more than one chemical fragment (indicated in the Predict Substructures table).\n"
+        "- **Small Clinical Dataset Scale**: Public human oral pharmacokinetic datasets contain only hundreds of compounds.\n"
+        "- **In Vivo Metabolic & Transporter Complexity**: First-pass gut-wall and hepatic CYP3A4 metabolism as well as active efflux/uptake transporters (P-gp, OATP, PEPT1) are not directly encoded in 2D molecular graphs."
+    )
+
+    st.markdown("---")
+    st.markdown("### Scientific References")
+    st.markdown(
+        "1. Hou, T. J., Wang, J. M., Shen, J. Y., Zhang, W., & Xu, X. J. (2007). ADME evaluation in drug discovery. 4. Prediction of oral absorption in humans based on molecular properties. *Journal of Chemical Information and Modeling*, 47(2), 460-463.\n"
+        "2. Ma, C. Y., et al. (2008). Prediction models of human plasma protein binding rate and oral bioavailability based on support vector machines. *Journal of Chemical Information and Modeling*.\n"
+        "3. Lipinski, C. A., Lombardo, F., Dominy, B. W., & Feeney, P. J. (2001). Experimental and computational approaches to estimate solubility and permeability. *Advanced Drug Delivery Reviews*, 46(1-3), 3-26.\n"
+        "4. Veber, D. F., et al. (2002). Molecular properties that influence the oral bioavailability of drug candidates. *Journal of Medicinal Chemistry*, 45(12), 2615-2623.\n"
+        "5. Lundberg, S. M., & Lee, S. I. (2017). A unified approach to interpreting model predictions. *NeurIPS*, 30.\n"
+        "6. Prokhorenkova, L., et al. (2018). CatBoost: unbiased boosting with categorical features. *NeurIPS*, 31."
+    )
+
+    render_html_block(
+        '<div class="oap-note" style="margin-top: 20px;">'
+        '<span class="oap-note-title">Non-Clinical Research Disclaimer:</span>'
+        'OralAbsPredict is developed solely for computational screening, cheminformatics research, and academic demonstration. '
+        'Predictions do not establish clinical pharmacokinetics or therapeutic safety and must not guide medical decisions.'
+        '</div>'
+    )

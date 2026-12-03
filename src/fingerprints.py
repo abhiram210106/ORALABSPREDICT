@@ -377,13 +377,21 @@ def map_morgan_bit_to_substructure(
         }
 
     primary = occurrences[0]
-    description = _describe_fragment(
-        mol=mol,
-        atom_indices=primary["atoms"],
-        bond_indices=primary["bonds"],
-        radius=primary["radius"],
-        fragment_smiles=primary["fragment_smiles"],
-    )
+    distinct_frags = list(dict.fromkeys(occ["fragment_smiles"] for occ in occurrences if occ.get("fragment_smiles")))
+    distinct_envs = list(dict.fromkeys((occ.get("fragment_smiles"), occ.get("radius")) for occ in occurrences))
+    has_collision = len(distinct_envs) > 1
+
+    if has_collision:
+        joined = ", ".join(distinct_frags) if distinct_frags else str(primary["fragment_smiles"])
+        description = f"atom-environment bit (may include collisions) [{joined}]"
+    else:
+        description = _describe_fragment(
+            mol=mol,
+            atom_indices=primary["atoms"],
+            bond_indices=primary["bonds"],
+            radius=primary["radius"],
+            fragment_smiles=primary["fragment_smiles"],
+        )
 
     return {
         "bit_id": bit_idx,
@@ -394,5 +402,7 @@ def map_morgan_bit_to_substructure(
         "center_atoms": sorted(center_atoms),
         "occurrences": occurrences,
         "fragment_smiles": primary["fragment_smiles"],
+        "fragment_variants": distinct_frags,
+        "collision": has_collision,
         "description": description,
     }

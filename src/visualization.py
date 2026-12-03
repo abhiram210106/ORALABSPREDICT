@@ -61,17 +61,17 @@ def mol_to_2d_svg(
             formula = "Molecule"
             num_atoms = 0
         return (
-            f'<svg width="{width}" height="{height}" xmlns="http://www.w3.org/2000/svg" style="background: rgba(30, 41, 59, 0.4); border-radius: 8px;">'
+            f'<svg width="{width}" height="{height}" xmlns="http://www.w3.org/2000/svg" style="background: transparent;">'
             f'<rect width="100%" height="100%" fill="none"/>'
-            f'<text x="50%" y="45%" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="18" font-weight="bold">{formula}</text>'
-            f'<text x="50%" y="60%" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12">{num_atoms} Atoms | 2D Depiction</text>'
+            f'<text x="50%" y="45%" text-anchor="middle" fill="#0F5C5C" font-family="IBM Plex Sans, sans-serif" font-size="18" font-weight="600">{formula}</text>'
+            f'<text x="50%" y="60%" text-anchor="middle" fill="#5E6670" font-family="IBM Plex Sans, sans-serif" font-size="12">{num_atoms} Atoms | 2D Depiction</text>'
             f'</svg>'
         )
 
     try:
         drawer = rdMolDraw2D.MolDraw2DSVG(width, height)
         opts = drawer.drawOptions()
-        opts.clearBackground = True
+        opts.clearBackground = False
         opts.bondLineWidth = 2
 
         # Compute 2D coordinates if not already present
@@ -142,9 +142,9 @@ def highlight_substructures_svg(
     if mol is None:
         return None
 
-    pos_color = (0.20, 0.83, 0.55)
-    neg_color = (0.96, 0.36, 0.46)
-    neutral_color = (0.38, 0.74, 0.98)
+    pos_color = (0.62, 0.84, 0.72)
+    neg_color = (0.95, 0.72, 0.67)
+    neutral_color = (0.65, 0.83, 0.83)
 
     atom_colors: Dict[int, Tuple[float, float, float]] = {}
     atom_priority: Dict[int, float] = {}
@@ -287,60 +287,149 @@ def generate_3d_conformer(
         return False, None, None
 
 
-def get_3dmol_html(mol_block: Optional[str], width: str = "100%", height: int = 350) -> str:
+def get_3dmol_html(
+    mol_block: Optional[str],
+    width: str = "100%",
+    height: int = 340,
+    fallback_svg: Optional[str] = None,
+) -> str:
     """
     Generates standalone HTML with 3Dmol.js to render an interactive 3D molecule
-    with rotate, zoom, and stick/cartoon representations.
-
-    Parameters
-    ----------
-    mol_block : Optional[str]
-        V2000 MolBlock string.
-    width : str
-        CSS width.
-    height : int
-        Height in pixels.
-
-    Returns
-    -------
-    str
-        HTML string with embedded 3Dmol.js viewer.
+    with stick + small spheres on a transparent paper background, slow auto-rotation
+    (respecting prefers-reduced-motion and stopping on drag/hover), and graceful
+    fallback to the 2D RDKit SVG drawing if 3Dmol.js or conformer generation fails.
     """
+    fallback_markup = fallback_svg or (
+        '<div style="color: #5E6670; font-family: IBM Plex Sans, sans-serif; font-size: 14px; text-align: center;">'
+        '2D structure preview unavailable</div>'
+    )
+
     if not mol_block:
         return (
-            f'<div style="width: {width}; height: {height}px; background: #0f172a; '
+            f'<div style="width: {width}; height: {height}px; background: transparent; '
             f'display: flex; align-items: center; justify-content: center; '
-            f'border-radius: 12px; color: #94a3b8; border: 1px dashed #334155;">'
-            f'<span>3D Conformer not available for this structure</span></div>'
+            f'border: 1px solid #D9D5CC; border-radius: 4px; padding: 12px; box-sizing: border-box;">'
+            f'{fallback_markup}</div>'
         )
 
-    # Clean mol_block for JS string literal
     escaped_block = mol_block.replace("\\", "\\\\").replace("`", "\\`").replace("$", "\\$")
 
     html = f"""
-    <div id="container-3dmol" style="width: {width}; height: {height}px; position: relative; border-radius: 12px; overflow: hidden; background: #0b1120; border: 1px solid #1e293b;">
-        <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
-        <div id="mol-viewer" style="width: 100%; height: 100%;"></div>
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            html, body {{
+                margin: 0;
+                padding: 0;
+                background: #F6F4EF;
+                overflow: hidden;
+            }}
+            #container-3dmol {{
+                width: {width};
+                height: {height}px;
+                position: relative;
+                border-radius: 4px;
+                overflow: hidden;
+                background: transparent;
+                border: 1px solid #D9D5CC;
+                box-sizing: border-box;
+            }}
+            #mol-viewer, #mol-fallback-2d {{
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                box-sizing: border-box;
+            }}
+            #mol-fallback-2d {{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 12px;
+                z-index: 1;
+                background: #F6F4EF;
+            }}
+            #mol-viewer {{
+                z-index: 2;
+                visibility: hidden;
+            }}
+        </style>
+    </head>
+    <body>
+    <div id="container-3dmol">
+        <div id="mol-fallback-2d">
+            {fallback_markup}
+        </div>
+        <div id="mol-viewer"></div>
         <script>
-            (function() {{
+            function showFallback2D() {{
+                var vEl = document.getElementById('mol-viewer');
+                var fEl = document.getElementById('mol-fallback-2d');
+                if (vEl) {{ vEl.style.display = 'none'; vEl.style.visibility = 'hidden'; }}
+                if (fEl) fEl.style.display = 'flex';
+            }}
+            function hasWebGL() {{
                 try {{
-                    let element = document.getElementById('mol-viewer');
-                    let config = {{ backgroundColor: '#0b1120' }};
-                    let viewer = $3Dmol.createViewer(element, config);
-                    let molData = `{escaped_block}`;
+                    var c = document.createElement('canvas');
+                    return Boolean(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl')));
+                }} catch (_) {{
+                    return false;
+                }}
+            }}
+            function init3DMolViewer() {{
+                try {{
+                    if (typeof $3Dmol === 'undefined' || !hasWebGL()) {{
+                        showFallback2D();
+                        return;
+                    }}
+                    var element = document.getElementById('mol-viewer');
+                    var fEl = document.getElementById('mol-fallback-2d');
+                    var viewer = $3Dmol.createViewer(element, {{
+                        backgroundColor: '#F6F4EF',
+                        backgroundAlpha: 0
+                    }});
+                    if (!viewer) {{
+                        showFallback2D();
+                        return;
+                    }}
+                    var molData = `{escaped_block}`;
                     viewer.addModel(molData, "mol");
                     viewer.setStyle({{}}, {{
-                        stick: {{ radius: 0.15, colorscheme: 'Jmol' }},
-                        sphere: {{ scale: 0.25, colorscheme: 'Jmol' }}
+                        stick: {{ radius: 0.14, colorscheme: 'Jmol' }},
+                        sphere: {{ scale: 0.24, colorscheme: 'Jmol' }}
                     }});
                     viewer.zoomTo();
                     viewer.render();
-                    viewer.spin(true);
+
+                    var canvas = element.querySelector('canvas');
+                    if (!canvas || canvas.width === 0 || canvas.height === 0) {{
+                        showFallback2D();
+                        return;
+                    }}
+                    element.style.visibility = 'visible';
+                    if (fEl) fEl.style.display = 'none';
+
+                    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    if (!reduceMotion) {{
+                        viewer.spin('y', 0.35);
+                    }}
+                    var stopSpin = function() {{
+                        try {{ viewer.spin(false); }} catch (_) {{}}
+                    }};
+                    ['mouseenter', 'mousedown', 'pointerdown', 'touchstart', 'wheel'].forEach(function(evt) {{
+                        element.addEventListener(evt, stopSpin, {{ passive: true }});
+                    }});
                 }} catch (e) {{
-                    console.error("3Dmol render error:", e);
+                    showFallback2D();
                 }}
-            }})();
+            }}
         </script>
+        <script src="https://3Dmol.org/build/3Dmol-min.js" onload="init3DMolViewer()" onerror="showFallback2D()"></script>
     </div>
+    </body>
+    </html>
     """
     return html

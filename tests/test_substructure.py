@@ -135,8 +135,10 @@ def test_draw_morgan_bit_svg_handles_unmapped():
 
 
 def test_app_pages_render_without_errors():
-    """All four active Streamlit pages render cleanly without Home, 3Dmol, or Confidence."""
+    """All five active Streamlit pages render cleanly without Home legacy page or Confidence line."""
     import app.app as main_app
+    import app.components.theme as th
+    import app.views.overview as ov_v
     import app.views.prediction as pred_v
     import app.views.performance as perf_v
     import app.views.explainability as exp_v
@@ -148,10 +150,13 @@ def test_app_pages_render_without_errors():
 
     mock_st = MagicMock()
     mock_st.sidebar = MagicMock()
-    mock_st.columns = lambda n: [MagicMock() for _ in (range(n) if isinstance(n, int) else n)]
+    mock_st.columns = lambda n, **kw: [MagicMock() for _ in (range(n) if isinstance(n, int) else n)]
     mock_st.tabs = lambda names: [MagicMock() for _ in names]
     mock_st.expander = lambda *a, **kw: MagicMock()
     mock_st.spinner = lambda *a, **kw: MagicMock()
+    mock_st.form = lambda *a, **kw: MagicMock()
+    mock_st.button.return_value = False
+    mock_st.form_submit_button.return_value = True
 
     html_outputs = []
     mock_st.html = lambda h: html_outputs.append(h)
@@ -159,6 +164,8 @@ def test_app_pages_render_without_errors():
     predictor = OralAbsPredictor(models_dir="models")
 
     with (
+        patch.object(th, "st", mock_st),
+        patch.object(ov_v, "st", mock_st),
         patch.object(pred_v, "st", mock_st),
         patch.object(perf_v, "st", mock_st),
         patch.object(exp_v, "st", mock_st),
@@ -168,11 +175,13 @@ def test_app_pages_render_without_errors():
         patch.object(mv, "components", MagicMock()),
         patch.object(dt, "st", mock_st),
         patch.object(sp, "st", mock_st),
-        patch.object(sp, "components", MagicMock()),
     ):
-        # 1. Molecular Prediction (valid and invalid SMILES)
-        mock_st.selectbox.return_value = "Select an example molecule..."
-        mock_st.button.return_value = True
+        # 1. Overview
+        mock_st.segmented_control.return_value = "Paracetamol"
+        ov_v.render_overview_page()
+
+        # 2. Predict (valid and invalid SMILES, both HIA and HOB tabs)
+        mock_st.segmented_control.return_value = "Human Intestinal Absorption (HIA)"
         mock_st.text_input.return_value = "CC(=O)Nc1ccc(O)cc1"
         sp.st.selectbox.return_value = 0
         pred_v.render_prediction_page(predictor)
@@ -180,17 +189,19 @@ def test_app_pages_render_without_errors():
         mock_st.text_input.return_value = "InvalidSMILES!!!"
         pred_v.render_prediction_page(predictor)
 
-        # 2. Model Performance (HIA & HOB)
+        # 3. Model Performance (HIA & HOB)
         for ep in ["Human Intestinal Absorption (HIA)", "Human Oral Bioavailability (HOB)"]:
+            mock_st.segmented_control.return_value = ep
             mock_st.radio.return_value = ep
             perf_v.render_performance_page()
 
-        # 3. Explainable AI (HIA & HOB)
+        # 4. Explainable AI (HIA & HOB)
         for ep in ["Human Intestinal Absorption (HIA)", "Human Oral Bioavailability (HOB)"]:
+            mock_st.segmented_control.return_value = ep
             mock_st.radio.return_value = ep
             exp_v.render_explainability_page()
 
-        # 4. About & Methodology
+        # 5. About & Methodology
         about_v.render_about_page()
 
     assert not any("Confidence:" in h for h in html_outputs)

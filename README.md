@@ -14,7 +14,7 @@
 
 ## 1. Overview
 
-**OralAbsPredict** is an end-to-end, research-grade machine learning and explainable AI framework designed to accelerate early-stage oral drug discovery. Given an arbitrary chemical structure represented as a SMILES string, OralAbsPredict calculates 706 molecular descriptors (RDKit 2D physicochemical properties, Mordred graph-theoretical indices, and 512-bit Morgan circular fingerprints), predicts both **Human Intestinal Absorption (HIA)** and **Human Oral Bioavailability (HOB)** using **CatBoost** classifiers (showing High/Low class probabilities and decision threshold, without heuristic confidence percentage lines), explains predictions using SHAP (`TreeExplainer`), and maps SHAP-ranked active Morgan fingerprint bits to exact chemical substructures highlighted directly on the 2D molecule across its four Streamlit views (`app/views/`).
+**OralAbsPredict** is an end-to-end machine learning and explainable AI framework for oral drug absorption prediction. Given a SMILES string, OralAbsPredict computes 706 molecular descriptors (RDKit 2D physicochemical properties, Mordred graph-theoretical indices, and 512-bit Morgan circular fingerprints), predicts **Human Intestinal Absorption (HIA)** and **Human Oral Bioavailability (HOB)** using **CatBoost** classifiers (displaying High/Low class probabilities and decision threshold), explains predictions using SHAP (`TreeExplainer`), and maps SHAP-ranked active Morgan fingerprint bits to exact chemical substructures highlighted directly on the 2D molecule across its five Streamlit pages (`Overview`, `Predict`, `Model Performance`, `Explainable AI (SHAP)`, and `About & Methodology`).
 
 ---
 
@@ -171,11 +171,15 @@ OralAbsPredict uses `shap.TreeExplainer` (for both HIA and HOB CatBoost models) 
 
 ## 10. Molecular Visualization & Dashboard Screenshots
 
-The Streamlit dashboard (`app/app.py`) launches directly onto the **Molecular Prediction** page with four active navigation views under `app/views/` (`prediction.py`, `performance.py`, `explainability.py`, `about.py`)—streamlined without a separate Home page, 3D conformer viewer, or heuristic confidence-percentage line on prediction cards:
-- **2D Depiction**: High-resolution SVG vector rendering generated dynamically by RDKit with clear bond highlights and atomic colorings.
-- **SHAP Substructure Highlighting**: Color-coded 2D atom/bond highlights overlaid on the input molecule alongside isolated RDKit fragment diagrams for active Morgan fingerprint bits.
+The Streamlit dashboard (`app/app.py`) uses a light paper theme ([`.streamlit/config.toml`](.streamlit/config.toml) + [`app/components/theme.py`](app/components/theme.py)) with top navigation (`st.navigation(..., position="top")`) across five pages under `app/views/` (`overview.py`, `prediction.py`, `performance.py`, `explainability.py`, `about.py`):
+- **Interactive 3D Preview**: ETKDG + MMFF conformer generation rendered via 3Dmol.js on the Overview page with automatic 2D RDKit SVG fallback.
+- **2D Depiction**: Crisp RDKit SVG depiction on transparent paper ground without background box framing.
+- **SHAP Substructure Highlighting**: Color-coded 2D atom/bond highlights for the top 3 active Morgan fingerprint fragments overlaid on the input molecule, alongside isolated RDKit fragment diagrams and an aligned attribution table.
 
-### Molecular Prediction & Oral Drug-Likeness
+### Overview & 3D Conformer Preview
+![Overview Page](docs/screenshots/00_overview_page.png)
+
+### Molecular Prediction & Results
 ![Molecular Prediction Page](docs/screenshots/01_prediction_page.png)
 
 ### RDKit + SHAP Molecular Substructure Attribution
@@ -261,18 +265,23 @@ pytest tests/ -v
 ```
 ORALABSPREDICT/
 │
+├── .streamlit/
+│   └── config.toml                      # Light paper theme & minimal toolbar config
+│
 ├── app/                                 # Streamlit Web Application
-│   ├── app.py                           # Main application entrypoint
+│   ├── app.py                           # Main top-navigation entrypoint (5 pages)
 │   ├── components/                      # Reusable UI components
 │   │   ├── __init__.py
-│   │   ├── descriptor_table.py          # Key drug-likeness cards (Lipinski, Veber, TPSA, LogP)
-│   │   ├── metric_cards.py              # Glassmorphic KPI prediction cards
-│   │   ├── molecular_viewer.py          # 2D SVG molecular viewer
-│   │   └── shap_plots.py                # SHAP charts & RDKit substructure attribution
+│   │   ├── descriptor_table.py          # Drug-likeness definition list & SMILES
+│   │   ├── metric_cards.py              # Paper-styled HIA/HOB prediction cards
+│   │   ├── molecular_viewer.py          # 3Dmol.js conformer + transparent 2D SVG viewer
+│   │   ├── shap_plots.py                # Local SHAP charts & RDKit substructure attribution
+│   │   └── theme.py                     # Centralized paper CSS, Plotly & table helpers
 │   └── views/                           # Application views
 │       ├── __init__.py
-│       ├── about.py                     # Project specifications & references
+│       ├── about.py                     # Methodology, datasets & limitations document
 │       ├── explainability.py            # Global SHAP feature analysis
+│       ├── overview.py                  # Landing overview with interactive 3D viewer
 │       ├── performance.py               # 6-Model benchmarking & confusion matrices
 │       └── prediction.py                # Dual HIA/HOB inference dashboard
 │
@@ -297,7 +306,7 @@ ORALABSPREDICT/
 │       └── hob_metadata.json            # Metrics, class breakdown, validation table
 │
 ├── docs/                                # Project documentation & UI screenshots
-│   └── screenshots/                     # Real screenshots of all 4 Streamlit views
+│   └── screenshots/                     # Real screenshots of all 5 Streamlit pages
 │
 ├── notebooks/                           # Research Jupyter Notebooks
 │   ├── 01_data_exploration.ipynb        # Exploratory Data Analysis (EDA)
