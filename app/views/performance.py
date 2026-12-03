@@ -48,8 +48,19 @@ def render_performance_page():
 
     # Section 1: Final Test Set Evaluation KPI Cards
     test_metrics = meta.get("test_metrics", {})
-    st.markdown(f"### Final Test Set Evaluation ({meta.get('model_name', 'CatBoost')})")
-    st.caption(f"Evaluated on {meta.get('test_samples', 0)} previously unseen test compounds.")
+    test_samples = meta.get("test_samples", 0)
+    val_samples = meta.get("val_samples", 0)
+    raw_dist = meta.get("class_distribution_raw", {})
+    pos_count = raw_dist.get("1", 0)
+    neg_count = raw_dist.get("0", 0)
+    total_raw = pos_count + neg_count
+    high_pct = (pos_count / total_raw * 100) if total_raw else 0.0
+
+    st.markdown(f"### Final Test Set Evaluation (N={test_samples} compounds)")
+    st.caption(
+        f"Selected model: **{meta.get('model_name', 'CatBoost')}** · "
+        f"Evaluated on {test_samples} previously unseen test compounds."
+    )
 
     kpi1, kpi2, kpi3, kpi4 = st.columns(4)
     with kpi1:
@@ -71,14 +82,27 @@ def render_performance_page():
     with kpi8:
         st.metric("Input Features", f"{meta.get('feature_count', 0)}")
 
+    st.caption("Final models were retrained on train + validation data and evaluated once on the untouched test set.")
+    if tag == "HOB":
+        st.info(
+            f"HOB Class Balance Note: {pos_count} of {total_raw} compounds "
+            f"({high_pct:.1f}%, about {round(high_pct)}% High) belong to the High class, "
+            f"so a majority-class baseline achieves ~{high_pct:.1f}% raw accuracy. "
+            "Compare raw accuracy against Balanced Accuracy and F1-Score."
+        )
+
     if hasattr(st, "html"):
         st.html("<div style='height: 16px;'></div>")
     else:
         st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
 
-    # Section 2: Validation Comparison Across All 6 Candidate Models
-    st.markdown("### Comparative Evaluation Across 6 Machine Learning Architectures")
+    # Section 2: Validation Set Benchmark Across Candidate Models
     val_records = meta.get("validation_comparison", [])
+    st.markdown("### Validation Set Benchmark (used for model selection)")
+    st.caption(
+        f"Comparison of {len(val_records)} candidate machine learning architectures on the validation set "
+        f"(N={val_samples} compounds) prior to final retraining."
+    )
     if val_records:
         df_comp = pd.DataFrame(val_records)
 
@@ -100,7 +124,7 @@ def render_performance_page():
         )
 
         # Comparative Bar Chart
-        st.markdown("#### Balanced Accuracy vs F1-Score Comparison")
+        st.markdown("#### Validation Set Benchmark (used for model selection): Balanced Accuracy vs F1-Score")
         fig_comp = go.Figure()
         fig_comp.add_trace(go.Bar(
             name="Balanced Accuracy",
@@ -132,6 +156,7 @@ def render_performance_page():
 
     with col_cm:
         st.markdown("#### Test Set Confusion Matrix")
+        st.caption(f"Evaluated on the held-out Test Set (N={test_samples} compounds).")
         cm = test_metrics.get("confusion_matrix")
         if cm:
             z = np.array(cm)

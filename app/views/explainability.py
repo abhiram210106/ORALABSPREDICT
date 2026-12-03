@@ -9,12 +9,17 @@ pharmacological mechanisms behind intestinal permeability and oral bioavailabili
 from typing import Dict, Any, Optional
 import os
 import json
-import textwrap
 import streamlit as st
 import pandas as pd
-import joblib
+import plotly.graph_objects as go
 
-from src.explainability import get_global_feature_importance
+
+def load_global_shap(filepath: str) -> Optional[Dict[str, Any]]:
+    """Loads precomputed global SHAP feature importance data from JSON."""
+    if os.path.exists(filepath):
+        with open(filepath, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return None
 
 
 def render_explainability_page():
@@ -31,17 +36,62 @@ def render_explainability_page():
         horizontal=True
     )
 
-    model_file = "models/hia_model.pkl" if "Intestinal" in endpoint_choice else "models/hob_model.pkl"
-    feat_file = "models/hia_feature_names.pkl" if "Intestinal" in endpoint_choice else "models/hob_feature_names.pkl"
+    shap_file = (
+        "models/metadata/hia_global_shap.json"
+        if "Intestinal" in endpoint_choice
+        else "models/metadata/hob_global_shap.json"
+    )
+    shap_data = load_global_shap(shap_file)
 
-    if not (os.path.exists(model_file) and os.path.exists(feat_file)):
-        st.warning("Trained models not found. Please train models first.")
+    if shap_data is None or not shap_data.get("features"):
+        st.warning("Global SHAP data not found. Please run `python -m src.compute_global_shap` first.")
         return
 
-    with st.spinner("Extracting global feature importance..."):
-        model = joblib.load(model_file)
-        feature_names = joblib.load(feat_file)
-        df_imp, fig_global = get_global_feature_importance(model, feature_names, top_n=15)
+    n_samples = shap_data.get("n_samples", 0)
+    df_all = pd.DataFrame(shap_data["features"]).sort_values(
+        by="mean_abs_shap", ascending=False
+    ).reset_index(drop=True)
+
+    plot_df = df_all.head(15).sort_values(by="mean_abs_shap", ascending=True)
+    max_val = float(plot_df["mean_abs_shap"].max()) if not plot_df.empty else 0.0
+
+    fig_global = go.Figure()
+    fig_global.add_trace(go.Bar(
+        x=plot_df["mean_abs_shap"],
+        y=plot_df["clean_name"],
+        orientation="h",
+        marker=dict(
+            color=plot_df["mean_abs_shap"],
+            colorscale="Viridis",
+            line=dict(width=1, color="#334155")
+        ),
+        text=[f"{v:.4f}" for v in plot_df["mean_abs_shap"]],
+        textposition="outside",
+        hovertemplate="<b>%{y}</b><br>Mean |SHAP|: %{x:.4f}<extra></extra>"
+    ))
+
+    xaxis_cfg: Dict[str, Any] = dict(
+        title="Mean |SHAP value|",
+        gridcolor="#1e293b",
+        tickfont=dict(color="#94a3b8")
+    )
+    if max_val > 0:
+        xaxis_cfg["range"] = [0, max_val * 1.15]
+
+    fig_global.update_layout(
+        title=dict(
+            text=f"Global SHAP Importance (mean |SHAP value|, n={n_samples})",
+            font=dict(size=16, color="#f8fafc")
+        ),
+        xaxis=xaxis_cfg,
+        yaxis=dict(
+            tickfont=dict(size=11, color="#e2e8f0")
+        ),
+        paper_bgcolor="#0b1120",
+        plot_bgcolor="#0b1120",
+        margin=dict(l=220, r=60, t=50, b=50),
+        height=450
+    )
 
     st.markdown("### Top Global Feature Importances")
     st.plotly_chart(fig_global, use_container_width=True)
@@ -108,12 +158,12 @@ def render_explainability_page():
 
     with st.expander("View Full Global Feature Importance Table"):
         st.dataframe(
-            df_imp,
+            df_all[["clean_name", "mean_abs_shap", "relative_pct"]],
             use_container_width=True,
             hide_index=True,
             column_config={
                 "clean_name": st.column_config.TextColumn("Feature", width="large"),
-                "importance": st.column_config.NumberColumn("Raw Score", format="%.4f"),
+                "mean_abs_shap": st.column_config.NumberColumn("Mean |SHAP|", format="%.4f"),
                 "relative_pct": st.column_config.NumberColumn("Relative Share (%)", format="%.2f%%"),
             }
         )

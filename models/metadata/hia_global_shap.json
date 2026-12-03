@@ -1,0 +1,4244 @@
+{
+    "endpoint": "Human Intestinal Absorption (HIA)",
+    "model_file": "hia_model.pkl",
+    "n_samples": 578,
+    "n_features": 706,
+    "features": [
+        {
+            "raw_name": "TPSA",
+            "clean_name": "Topological Polar Surface Area (TPSA)",
+            "mean_abs_shap": 1.3290360994317751,
+            "relative_pct": 17.83862106183548
+        },
+        {
+            "raw_name": "FormalCharge",
+            "clean_name": "Formal Charge (FormalCharge)",
+            "mean_abs_shap": 1.2537047596006126,
+            "relative_pct": 16.82750689728946
+        },
+        {
+            "raw_name": "NumHDonors",
+            "clean_name": "H-Bond Donors (NumHDonors)",
+            "mean_abs_shap": 0.40719086944124255,
+            "relative_pct": 5.465407315051285
+        },
+        {
+            "raw_name": "Mordred_nO",
+            "clean_name": "Mordred: nO",
+            "mean_abs_shap": 0.3070365476196419,
+            "relative_pct": 4.1211135103574055
+        },
+        {
+            "raw_name": "Mordred_bpol",
+            "clean_name": "Mordred: bpol",
+            "mean_abs_shap": 0.2596788682340175,
+            "relative_pct": 3.485468099905995
+        },
+        {
+            "raw_name": "LogP",
+            "clean_name": "Wildman-Crippen LogP (LogP)",
+            "mean_abs_shap": 0.24522710561999353,
+            "relative_pct": 3.2914932958676437
+        },
+        {
+            "raw_name": "Mordred_nHetero",
+            "clean_name": "Mordred: nHetero",
+            "mean_abs_shap": 0.1726169014985913,
+            "relative_pct": 2.3169028260542155
+        },
+        {
+            "raw_name": "Veber_Compliant",
+            "clean_name": "Veber Rule Compliant (Veber_Compliant)",
+            "mean_abs_shap": 0.17056864651007353,
+            "relative_pct": 2.289410687508239
+        },
+        {
+            "raw_name": "Mordred_nHBDon",
+            "clean_name": "Mordred: nHBDon",
+            "mean_abs_shap": 0.16547651878988281,
+            "relative_pct": 2.221063005426626
+        },
+        {
+            "raw_name": "MolMR",
+            "clean_name": "Molar Refractivity (MolMR)",
+            "mean_abs_shap": 0.08865063183158699,
+            "relative_pct": 1.189888693626979
+        },
+        {
+            "raw_name": "LabuteASA",
+            "clean_name": "Labute ASA (LabuteASA)",
+            "mean_abs_shap": 0.08562258649207337,
+            "relative_pct": 1.1492455889041389
+        },
+        {
+            "raw_name": "Mordred_naHRing",
+            "clean_name": "Mordred: naHRing",
+            "mean_abs_shap": 0.08431927210026191,
+            "relative_pct": 1.1317522103797322
+        },
+        {
+            "raw_name": "Ro5_Violations",
+            "clean_name": "Lipinski Rule Violations (Ro5_Violations)",
+            "mean_abs_shap": 0.08006266946785953,
+            "relative_pct": 1.074619133706569
+        },
+        {
+            "raw_name": "NumHeteroatoms",
+            "clean_name": "Heteroatom Count (NumHeteroatoms)",
+            "mean_abs_shap": 0.07262597963057017,
+            "relative_pct": 0.9748022122410599
+        },
+        {
+            "raw_name": "Mordred_nX",
+            "clean_name": "Mordred: nX",
+            "mean_abs_shap": 0.06653701333584161,
+            "relative_pct": 0.8930747388967385
+        },
+        {
+            "raw_name": "Morgan_Bit_202",
+            "clean_name": "Morgan Circular Substructure (Bit 202)",
+            "mean_abs_shap": 0.06555160895302285,
+            "relative_pct": 0.879848419923694
+        },
+        {
+            "raw_name": "Morgan_Bit_208",
+            "clean_name": "Morgan Circular Substructure (Bit 208)",
+            "mean_abs_shap": 0.06535886884998118,
+            "relative_pct": 0.8772614189663464
+        },
+        {
+            "raw_name": "Mordred_C1SP2",
+            "clean_name": "Mordred: C1SP2",
+            "mean_abs_shap": 0.06127688089992583,
+            "relative_pct": 0.8224720597825373
+        },
+        {
+            "raw_name": "Mordred_n6Ring",
+            "clean_name": "Mordred: n6Ring",
+            "mean_abs_shap": 0.0565933557140106,
+            "relative_pct": 0.7596087326984763
+        },
+        {
+            "raw_name": "Morgan_Bit_389",
+            "clean_name": "Morgan Circular Substructure (Bit 389)",
+            "mean_abs_shap": 0.05154821225331097,
+            "relative_pct": 0.6918916839016104
+        },
+        {
+            "raw_name": "Morgan_Bit_378",
+            "clean_name": "Morgan Circular Substructure (Bit 378)",
+            "mean_abs_shap": 0.049181545347162466,
+            "relative_pct": 0.6601257490737904
+        },
+        {
+            "raw_name": "Morgan_Bit_338",
+            "clean_name": "Morgan Circular Substructure (Bit 338)",
+            "mean_abs_shap": 0.0477159201360947,
+            "relative_pct": 0.6404537982741931
+        },
+        {
+            "raw_name": "Mordred_nHeavyAtom",
+            "clean_name": "Mordred: nHeavyAtom",
+            "mean_abs_shap": 0.04759996799237222,
+            "relative_pct": 0.6388974625553536
+        },
+        {
+            "raw_name": "NumRotatableBonds",
+            "clean_name": "Rotatable Bonds (NumRotatableBonds)",
+            "mean_abs_shap": 0.04642815100128449,
+            "relative_pct": 0.6231690716811167
+        },
+        {
+            "raw_name": "Mordred_nHBAcc",
+            "clean_name": "Mordred: nHBAcc",
+            "mean_abs_shap": 0.042550034210744124,
+            "relative_pct": 0.571116116994958
+        },
+        {
+            "raw_name": "MolWt",
+            "clean_name": "Molecular Weight (MolWt)",
+            "mean_abs_shap": 0.04245293726821562,
+            "relative_pct": 0.5698128600219012
+        },
+        {
+            "raw_name": "Morgan_Bit_317",
+            "clean_name": "Morgan Circular Substructure (Bit 317)",
+            "mean_abs_shap": 0.03841132369567218,
+            "relative_pct": 0.5155654148021676
+        },
+        {
+            "raw_name": "Morgan_Bit_337",
+            "clean_name": "Morgan Circular Substructure (Bit 337)",
+            "mean_abs_shap": 0.037592007322232925,
+            "relative_pct": 0.5045683663985998
+        },
+        {
+            "raw_name": "Morgan_Bit_237",
+            "clean_name": "Morgan Circular Substructure (Bit 237)",
+            "mean_abs_shap": 0.03684742276577586,
+            "relative_pct": 0.49457438522923103
+        },
+        {
+            "raw_name": "NumRings",
+            "clean_name": "Total Rings (NumRings)",
+            "mean_abs_shap": 0.03488416181796396,
+            "relative_pct": 0.4682230557894289
+        },
+        {
+            "raw_name": "NumHAcceptors",
+            "clean_name": "H-Bond Acceptors (NumHAcceptors)",
+            "mean_abs_shap": 0.03438030924562477,
+            "relative_pct": 0.46146023338540787
+        },
+        {
+            "raw_name": "Mordred_n5aRing",
+            "clean_name": "Mordred: n5aRing",
+            "mean_abs_shap": 0.03133040393642768,
+            "relative_pct": 0.4205237192391719
+        },
+        {
+            "raw_name": "Morgan_Bit_214",
+            "clean_name": "Morgan Circular Substructure (Bit 214)",
+            "mean_abs_shap": 0.03090006145699254,
+            "relative_pct": 0.4147475658143431
+        },
+        {
+            "raw_name": "Morgan_Bit_294",
+            "clean_name": "Morgan Circular Substructure (Bit 294)",
+            "mean_abs_shap": 0.0293525214816415,
+            "relative_pct": 0.39397613664839914
+        },
+        {
+            "raw_name": "Mordred_n5aHRing",
+            "clean_name": "Mordred: n5aHRing",
+            "mean_abs_shap": 0.02807766342649105,
+            "relative_pct": 0.3768647054666724
+        },
+        {
+            "raw_name": "Mordred_C3SP2",
+            "clean_name": "Mordred: C3SP2",
+            "mean_abs_shap": 0.027409435534133907,
+            "relative_pct": 0.36789560059449883
+        },
+        {
+            "raw_name": "Morgan_Bit_426",
+            "clean_name": "Morgan Circular Substructure (Bit 426)",
+            "mean_abs_shap": 0.027397091864445375,
+            "relative_pct": 0.3677299210872376
+        },
+        {
+            "raw_name": "Mordred_nRing",
+            "clean_name": "Mordred: nRing",
+            "mean_abs_shap": 0.027077179274711333,
+            "relative_pct": 0.36343598244733466
+        },
+        {
+            "raw_name": "Morgan_Bit_116",
+            "clean_name": "Morgan Circular Substructure (Bit 116)",
+            "mean_abs_shap": 0.02649145064897602,
+            "relative_pct": 0.3555742012631899
+        },
+        {
+            "raw_name": "Morgan_Bit_71",
+            "clean_name": "Morgan Circular Substructure (Bit 71)",
+            "mean_abs_shap": 0.02606300965470009,
+            "relative_pct": 0.3498235699992897
+        },
+        {
+            "raw_name": "Morgan_Bit_143",
+            "clean_name": "Morgan Circular Substructure (Bit 143)",
+            "mean_abs_shap": 0.026042363529741933,
+            "relative_pct": 0.3495464530724573
+        },
+        {
+            "raw_name": "Mordred_FCSP3",
+            "clean_name": "Mordred: FCSP3",
+            "mean_abs_shap": 0.025855484713779294,
+            "relative_pct": 0.34703812362687836
+        },
+        {
+            "raw_name": "Mordred_TopoShapeIndex",
+            "clean_name": "Mordred: TopoShapeIndex",
+            "mean_abs_shap": 0.025236172291438066,
+            "relative_pct": 0.33872557318091534
+        },
+        {
+            "raw_name": "Morgan_Bit_90",
+            "clean_name": "Morgan Circular Substructure (Bit 90)",
+            "mean_abs_shap": 0.024563265737167116,
+            "relative_pct": 0.3296936702575884
+        },
+        {
+            "raw_name": "Mordred_nFaRing",
+            "clean_name": "Mordred: nFaRing",
+            "mean_abs_shap": 0.024104649514986393,
+            "relative_pct": 0.3235380203066275
+        },
+        {
+            "raw_name": "Mordred_n6aRing",
+            "clean_name": "Mordred: n6aRing",
+            "mean_abs_shap": 0.023705629229545472,
+            "relative_pct": 0.31818228040534924
+        },
+        {
+            "raw_name": "Mordred_nCl",
+            "clean_name": "Mordred: nCl",
+            "mean_abs_shap": 0.02324412200341265,
+            "relative_pct": 0.31198782674995035
+        },
+        {
+            "raw_name": "Mordred_naRing",
+            "clean_name": "Mordred: naRing",
+            "mean_abs_shap": 0.02205343355411666,
+            "relative_pct": 0.29600613892463323
+        },
+        {
+            "raw_name": "Mordred_nS",
+            "clean_name": "Mordred: nS",
+            "mean_abs_shap": 0.02200384024534839,
+            "relative_pct": 0.2953404863944289
+        },
+        {
+            "raw_name": "Mordred_nFaHRing",
+            "clean_name": "Mordred: nFaHRing",
+            "mean_abs_shap": 0.02196938221738889,
+            "relative_pct": 0.2948779830030082
+        },
+        {
+            "raw_name": "Mordred_HybRatio",
+            "clean_name": "Mordred: HybRatio",
+            "mean_abs_shap": 0.021539387935316418,
+            "relative_pct": 0.28910650316139497
+        },
+        {
+            "raw_name": "Morgan_Bit_404",
+            "clean_name": "Morgan Circular Substructure (Bit 404)",
+            "mean_abs_shap": 0.020254330388666204,
+            "relative_pct": 0.27185817211369345
+        },
+        {
+            "raw_name": "Morgan_Bit_245",
+            "clean_name": "Morgan Circular Substructure (Bit 245)",
+            "mean_abs_shap": 0.019590326757232088,
+            "relative_pct": 0.2629457662205051
+        },
+        {
+            "raw_name": "Mordred_C4SP3",
+            "clean_name": "Mordred: C4SP3",
+            "mean_abs_shap": 0.019349821925414824,
+            "relative_pct": 0.2597176563443603
+        },
+        {
+            "raw_name": "Morgan_Bit_356",
+            "clean_name": "Morgan Circular Substructure (Bit 356)",
+            "mean_abs_shap": 0.019260140466873656,
+            "relative_pct": 0.2585139316630875
+        },
+        {
+            "raw_name": "Mordred_n4HRing",
+            "clean_name": "Mordred: n4HRing",
+            "mean_abs_shap": 0.018949605795409868,
+            "relative_pct": 0.2543458655487265
+        },
+        {
+            "raw_name": "NumAromaticRings",
+            "clean_name": "Aromatic Rings (NumAromaticRings)",
+            "mean_abs_shap": 0.018556174205330567,
+            "relative_pct": 0.2490651383719548
+        },
+        {
+            "raw_name": "Morgan_Bit_111",
+            "clean_name": "Morgan Circular Substructure (Bit 111)",
+            "mean_abs_shap": 0.01767631838079341,
+            "relative_pct": 0.2372555158570527
+        },
+        {
+            "raw_name": "Mordred_n6AHRing",
+            "clean_name": "Mordred: n6AHRing",
+            "mean_abs_shap": 0.017489198356739795,
+            "relative_pct": 0.23474394886229527
+        },
+        {
+            "raw_name": "Mordred_nFHRing",
+            "clean_name": "Mordred: nFHRing",
+            "mean_abs_shap": 0.017332811249870086,
+            "relative_pct": 0.232644885985374
+        },
+        {
+            "raw_name": "Mordred_C2SP3",
+            "clean_name": "Mordred: C2SP3",
+            "mean_abs_shap": 0.017200460160395784,
+            "relative_pct": 0.2308684399330338
+        },
+        {
+            "raw_name": "Morgan_Bit_462",
+            "clean_name": "Morgan Circular Substructure (Bit 462)",
+            "mean_abs_shap": 0.01691937732891189,
+            "relative_pct": 0.22709568303051422
+        },
+        {
+            "raw_name": "Morgan_Bit_94",
+            "clean_name": "Morgan Circular Substructure (Bit 94)",
+            "mean_abs_shap": 0.01674003592579514,
+            "relative_pct": 0.2246885224332472
+        },
+        {
+            "raw_name": "Morgan_Bit_163",
+            "clean_name": "Morgan Circular Substructure (Bit 163)",
+            "mean_abs_shap": 0.016442377706375706,
+            "relative_pct": 0.2206932869506037
+        },
+        {
+            "raw_name": "HeavyAtomCount",
+            "clean_name": "Heavy Atom Count (HeavyAtomCount)",
+            "mean_abs_shap": 0.01593565226773278,
+            "relative_pct": 0.21389190428973523
+        },
+        {
+            "raw_name": "FractionCSP3",
+            "clean_name": "Fraction Csp3 (FractionCSP3)",
+            "mean_abs_shap": 0.015872755937502297,
+            "relative_pct": 0.21304769561726855
+        },
+        {
+            "raw_name": "Mordred_n9FaHRing",
+            "clean_name": "Mordred: n9FaHRing",
+            "mean_abs_shap": 0.015331312047182367,
+            "relative_pct": 0.2057803140993453
+        },
+        {
+            "raw_name": "Mordred_C1SP3",
+            "clean_name": "Mordred: C1SP3",
+            "mean_abs_shap": 0.014710644900611133,
+            "relative_pct": 0.19744958024046164
+        },
+        {
+            "raw_name": "Mordred_PetitjeanIndex",
+            "clean_name": "Mordred: PetitjeanIndex",
+            "mean_abs_shap": 0.014655799661013989,
+            "relative_pct": 0.19671343511495507
+        },
+        {
+            "raw_name": "Mordred_Radius",
+            "clean_name": "Mordred: Radius",
+            "mean_abs_shap": 0.014261916015761506,
+            "relative_pct": 0.19142664035210583
+        },
+        {
+            "raw_name": "Morgan_Bit_492",
+            "clean_name": "Morgan Circular Substructure (Bit 492)",
+            "mean_abs_shap": 0.013988888717850593,
+            "relative_pct": 0.1877620066306802
+        },
+        {
+            "raw_name": "Mordred_apol",
+            "clean_name": "Mordred: apol",
+            "mean_abs_shap": 0.01386000480915468,
+            "relative_pct": 0.18603209785756442
+        },
+        {
+            "raw_name": "Morgan_Bit_42",
+            "clean_name": "Morgan Circular Substructure (Bit 42)",
+            "mean_abs_shap": 0.01377691994299697,
+            "relative_pct": 0.18491691412102457
+        },
+        {
+            "raw_name": "Mordred_n5Ring",
+            "clean_name": "Mordred: n5Ring",
+            "mean_abs_shap": 0.01350662768799457,
+            "relative_pct": 0.18128899075987712
+        },
+        {
+            "raw_name": "Mordred_n5HRing",
+            "clean_name": "Mordred: n5HRing",
+            "mean_abs_shap": 0.012566983090051227,
+            "relative_pct": 0.1686768698982402
+        },
+        {
+            "raw_name": "Mordred_nH",
+            "clean_name": "Mordred: nH",
+            "mean_abs_shap": 0.01240306300276141,
+            "relative_pct": 0.1664766976660215
+        },
+        {
+            "raw_name": "Morgan_Bit_53",
+            "clean_name": "Morgan Circular Substructure (Bit 53)",
+            "mean_abs_shap": 0.012387561651177817,
+            "relative_pct": 0.16626863504306924
+        },
+        {
+            "raw_name": "Morgan_Bit_183",
+            "clean_name": "Morgan Circular Substructure (Bit 183)",
+            "mean_abs_shap": 0.012328231203059429,
+            "relative_pct": 0.16547228844129874
+        },
+        {
+            "raw_name": "Mordred_nC",
+            "clean_name": "Mordred: nC",
+            "mean_abs_shap": 0.012115920826579552,
+            "relative_pct": 0.1626226108778831
+        },
+        {
+            "raw_name": "Morgan_Bit_452",
+            "clean_name": "Morgan Circular Substructure (Bit 452)",
+            "mean_abs_shap": 0.01190772546133544,
+            "relative_pct": 0.15982816591960997
+        },
+        {
+            "raw_name": "Morgan_Bit_139",
+            "clean_name": "Morgan Circular Substructure (Bit 139)",
+            "mean_abs_shap": 0.011802263188509132,
+            "relative_pct": 0.1584126276042303
+        },
+        {
+            "raw_name": "Morgan_Bit_412",
+            "clean_name": "Morgan Circular Substructure (Bit 412)",
+            "mean_abs_shap": 0.011717196323476568,
+            "relative_pct": 0.15727084103358482
+        },
+        {
+            "raw_name": "BertzCT",
+            "clean_name": "Bertz Complexity (BertzCT)",
+            "mean_abs_shap": 0.011506439125976702,
+            "relative_pct": 0.15444201058732238
+        },
+        {
+            "raw_name": "Morgan_Bit_429",
+            "clean_name": "Morgan Circular Substructure (Bit 429)",
+            "mean_abs_shap": 0.010976320725723843,
+            "relative_pct": 0.1473266423410721
+        },
+        {
+            "raw_name": "Mordred_nARing",
+            "clean_name": "Mordred: nARing",
+            "mean_abs_shap": 0.010751915494830167,
+            "relative_pct": 0.144314624924903
+        },
+        {
+            "raw_name": "Mordred_nP",
+            "clean_name": "Mordred: nP",
+            "mean_abs_shap": 0.010743645953649952,
+            "relative_pct": 0.14420362928563316
+        },
+        {
+            "raw_name": "Morgan_Bit_69",
+            "clean_name": "Morgan Circular Substructure (Bit 69)",
+            "mean_abs_shap": 0.010613748161187753,
+            "relative_pct": 0.14246011193686223
+        },
+        {
+            "raw_name": "Morgan_Bit_219",
+            "clean_name": "Morgan Circular Substructure (Bit 219)",
+            "mean_abs_shap": 0.010382344810949599,
+            "relative_pct": 0.13935416419089622
+        },
+        {
+            "raw_name": "Mordred_n4ARing",
+            "clean_name": "Mordred: n4ARing",
+            "mean_abs_shap": 0.010298350830455915,
+            "relative_pct": 0.1382267781175287
+        },
+        {
+            "raw_name": "Mordred_n7ARing",
+            "clean_name": "Mordred: n7ARing",
+            "mean_abs_shap": 0.010039379850057572,
+            "relative_pct": 0.13475081144716272
+        },
+        {
+            "raw_name": "Morgan_Bit_307",
+            "clean_name": "Morgan Circular Substructure (Bit 307)",
+            "mean_abs_shap": 0.010033440338437939,
+            "relative_pct": 0.13467108998803884
+        },
+        {
+            "raw_name": "Morgan_Bit_375",
+            "clean_name": "Morgan Circular Substructure (Bit 375)",
+            "mean_abs_shap": 0.009695035650494517,
+            "relative_pct": 0.13012894625217467
+        },
+        {
+            "raw_name": "Mordred_nAtom",
+            "clean_name": "Mordred: nAtom",
+            "mean_abs_shap": 0.009648249424722217,
+            "relative_pct": 0.1295009710204843
+        },
+        {
+            "raw_name": "Mordred_nF",
+            "clean_name": "Mordred: nF",
+            "mean_abs_shap": 0.00958615848568981,
+            "relative_pct": 0.1286675724895895
+        },
+        {
+            "raw_name": "Morgan_Bit_392",
+            "clean_name": "Morgan Circular Substructure (Bit 392)",
+            "mean_abs_shap": 0.009442876374845487,
+            "relative_pct": 0.12674440781303586
+        },
+        {
+            "raw_name": "Morgan_Bit_304",
+            "clean_name": "Morgan Circular Substructure (Bit 304)",
+            "mean_abs_shap": 0.009333470657582789,
+            "relative_pct": 0.1252759397006332
+        },
+        {
+            "raw_name": "Mordred_n10FARing",
+            "clean_name": "Mordred: n10FARing",
+            "mean_abs_shap": 0.009316569179621051,
+            "relative_pct": 0.12504908426692954
+        },
+        {
+            "raw_name": "Mordred_C3SP3",
+            "clean_name": "Mordred: C3SP3",
+            "mean_abs_shap": 0.009176847272480877,
+            "relative_pct": 0.12317370544420517
+        },
+        {
+            "raw_name": "Morgan_Bit_239",
+            "clean_name": "Morgan Circular Substructure (Bit 239)",
+            "mean_abs_shap": 0.009139459046125991,
+            "relative_pct": 0.12267187227172469
+        },
+        {
+            "raw_name": "Morgan_Bit_314",
+            "clean_name": "Morgan Circular Substructure (Bit 314)",
+            "mean_abs_shap": 0.009073195063904088,
+            "relative_pct": 0.12178246221776895
+        },
+        {
+            "raw_name": "Morgan_Bit_179",
+            "clean_name": "Morgan Circular Substructure (Bit 179)",
+            "mean_abs_shap": 0.009054599569886438,
+            "relative_pct": 0.12153286932004384
+        },
+        {
+            "raw_name": "Morgan_Bit_319",
+            "clean_name": "Morgan Circular Substructure (Bit 319)",
+            "mean_abs_shap": 0.008852089288412147,
+            "relative_pct": 0.11881473083314341
+        },
+        {
+            "raw_name": "Morgan_Bit_241",
+            "clean_name": "Morgan Circular Substructure (Bit 241)",
+            "mean_abs_shap": 0.008740012877043086,
+            "relative_pct": 0.1173104160645394
+        },
+        {
+            "raw_name": "Mordred_nAromBond",
+            "clean_name": "Mordred: nAromBond",
+            "mean_abs_shap": 0.008679350286403771,
+            "relative_pct": 0.11649618914661998
+        },
+        {
+            "raw_name": "Morgan_Bit_0",
+            "clean_name": "Morgan Circular Substructure (Bit 0)",
+            "mean_abs_shap": 0.008656358977155892,
+            "relative_pct": 0.11618759462946299
+        },
+        {
+            "raw_name": "Mordred_n5AHRing",
+            "clean_name": "Mordred: n5AHRing",
+            "mean_abs_shap": 0.008447091314698672,
+            "relative_pct": 0.1133787570571303
+        },
+        {
+            "raw_name": "Morgan_Bit_15",
+            "clean_name": "Morgan Circular Substructure (Bit 15)",
+            "mean_abs_shap": 0.008362579123326937,
+            "relative_pct": 0.11224441544095429
+        },
+        {
+            "raw_name": "Morgan_Bit_84",
+            "clean_name": "Morgan Circular Substructure (Bit 84)",
+            "mean_abs_shap": 0.00835795661730226,
+            "relative_pct": 0.11218237112675881
+        },
+        {
+            "raw_name": "Morgan_Bit_328",
+            "clean_name": "Morgan Circular Substructure (Bit 328)",
+            "mean_abs_shap": 0.008142215955025957,
+            "relative_pct": 0.10928665149685425
+        },
+        {
+            "raw_name": "Mordred_nN",
+            "clean_name": "Mordred: nN",
+            "mean_abs_shap": 0.008114138404328272,
+            "relative_pct": 0.10890978830445892
+        },
+        {
+            "raw_name": "Morgan_Bit_490",
+            "clean_name": "Morgan Circular Substructure (Bit 490)",
+            "mean_abs_shap": 0.007640599987977014,
+            "relative_pct": 0.10255384931143732
+        },
+        {
+            "raw_name": "Morgan_Bit_370",
+            "clean_name": "Morgan Circular Substructure (Bit 370)",
+            "mean_abs_shap": 0.0074488856179659975,
+            "relative_pct": 0.09998061597323288
+        },
+        {
+            "raw_name": "Morgan_Bit_302",
+            "clean_name": "Morgan Circular Substructure (Bit 302)",
+            "mean_abs_shap": 0.007342005066171975,
+            "relative_pct": 0.09854604119896708
+        },
+        {
+            "raw_name": "Morgan_Bit_187",
+            "clean_name": "Morgan Circular Substructure (Bit 187)",
+            "mean_abs_shap": 0.007326653436424868,
+            "relative_pct": 0.09833998817613547
+        },
+        {
+            "raw_name": "Mordred_n5ARing",
+            "clean_name": "Mordred: n5ARing",
+            "mean_abs_shap": 0.0073169062461995405,
+            "relative_pct": 0.09820915919946463
+        },
+        {
+            "raw_name": "Morgan_Bit_289",
+            "clean_name": "Morgan Circular Substructure (Bit 289)",
+            "mean_abs_shap": 0.007281642842335919,
+            "relative_pct": 0.09773584587175099
+        },
+        {
+            "raw_name": "Morgan_Bit_57",
+            "clean_name": "Morgan Circular Substructure (Bit 57)",
+            "mean_abs_shap": 0.007251538743379083,
+            "relative_pct": 0.09733178189340715
+        },
+        {
+            "raw_name": "Morgan_Bit_329",
+            "clean_name": "Morgan Circular Substructure (Bit 329)",
+            "mean_abs_shap": 0.0071628038155092996,
+            "relative_pct": 0.09614076175942046
+        },
+        {
+            "raw_name": "Morgan_Bit_66",
+            "clean_name": "Morgan Circular Substructure (Bit 66)",
+            "mean_abs_shap": 0.007156853618469536,
+            "relative_pct": 0.09606089687818738
+        },
+        {
+            "raw_name": "Mordred_n6HRing",
+            "clean_name": "Mordred: n6HRing",
+            "mean_abs_shap": 0.007144623678470477,
+            "relative_pct": 0.09589674387636488
+        },
+        {
+            "raw_name": "Morgan_Bit_50",
+            "clean_name": "Morgan Circular Substructure (Bit 50)",
+            "mean_abs_shap": 0.007001142608027774,
+            "relative_pct": 0.09397090871939043
+        },
+        {
+            "raw_name": "Mordred_Diameter",
+            "clean_name": "Mordred: Diameter",
+            "mean_abs_shap": 0.00691960305398358,
+            "relative_pct": 0.09287646650915451
+        },
+        {
+            "raw_name": "Mordred_nAromAtom",
+            "clean_name": "Mordred: nAromAtom",
+            "mean_abs_shap": 0.006721335261955019,
+            "relative_pct": 0.09021527166856555
+        },
+        {
+            "raw_name": "Morgan_Bit_313",
+            "clean_name": "Morgan Circular Substructure (Bit 313)",
+            "mean_abs_shap": 0.006721264600936166,
+            "relative_pct": 0.09021432324049825
+        },
+        {
+            "raw_name": "Mordred_n6ARing",
+            "clean_name": "Mordred: n6ARing",
+            "mean_abs_shap": 0.006709293183497373,
+            "relative_pct": 0.09005364018655038
+        },
+        {
+            "raw_name": "Morgan_Bit_486",
+            "clean_name": "Morgan Circular Substructure (Bit 486)",
+            "mean_abs_shap": 0.006641599359116801,
+            "relative_pct": 0.08914503846996212
+        },
+        {
+            "raw_name": "Morgan_Bit_280",
+            "clean_name": "Morgan Circular Substructure (Bit 280)",
+            "mean_abs_shap": 0.0065603407496991235,
+            "relative_pct": 0.08805436716161061
+        },
+        {
+            "raw_name": "Morgan_Bit_310",
+            "clean_name": "Morgan Circular Substructure (Bit 310)",
+            "mean_abs_shap": 0.00652892513717565,
+            "relative_pct": 0.0876326997535761
+        },
+        {
+            "raw_name": "Mordred_nFRing",
+            "clean_name": "Mordred: nFRing",
+            "mean_abs_shap": 0.0065167032666904896,
+            "relative_pct": 0.08746865506258175
+        },
+        {
+            "raw_name": "NumAliphaticRings",
+            "clean_name": "Aliphatic Rings (NumAliphaticRings)",
+            "mean_abs_shap": 0.006506749803558021,
+            "relative_pct": 0.08733505744461716
+        },
+        {
+            "raw_name": "Morgan_Bit_260",
+            "clean_name": "Morgan Circular Substructure (Bit 260)",
+            "mean_abs_shap": 0.006411007167876529,
+            "relative_pct": 0.08604997828227257
+        },
+        {
+            "raw_name": "Morgan_Bit_10",
+            "clean_name": "Morgan Circular Substructure (Bit 10)",
+            "mean_abs_shap": 0.006369824836561314,
+            "relative_pct": 0.0854972197807622
+        },
+        {
+            "raw_name": "Morgan_Bit_38",
+            "clean_name": "Morgan Circular Substructure (Bit 38)",
+            "mean_abs_shap": 0.006298035165376673,
+            "relative_pct": 0.08453364268833852
+        },
+        {
+            "raw_name": "Mordred_n9FaRing",
+            "clean_name": "Mordred: n9FaRing",
+            "mean_abs_shap": 0.00629729877820788,
+            "relative_pct": 0.08452375873434773
+        },
+        {
+            "raw_name": "Morgan_Bit_340",
+            "clean_name": "Morgan Circular Substructure (Bit 340)",
+            "mean_abs_shap": 0.006292530030860794,
+            "relative_pct": 0.08445975153627337
+        },
+        {
+            "raw_name": "Mordred_nHRing",
+            "clean_name": "Mordred: nHRing",
+            "mean_abs_shap": 0.006193035852582341,
+            "relative_pct": 0.08312431832650062
+        },
+        {
+            "raw_name": "Morgan_Bit_326",
+            "clean_name": "Morgan Circular Substructure (Bit 326)",
+            "mean_abs_shap": 0.006175699461003267,
+            "relative_pct": 0.08289162538453243
+        },
+        {
+            "raw_name": "Morgan_Bit_191",
+            "clean_name": "Morgan Circular Substructure (Bit 191)",
+            "mean_abs_shap": 0.0060954620868350394,
+            "relative_pct": 0.0818146613250944
+        },
+        {
+            "raw_name": "Morgan_Bit_441",
+            "clean_name": "Morgan Circular Substructure (Bit 441)",
+            "mean_abs_shap": 0.006058429347181102,
+            "relative_pct": 0.0813175995749654
+        },
+        {
+            "raw_name": "Morgan_Bit_78",
+            "clean_name": "Morgan Circular Substructure (Bit 78)",
+            "mean_abs_shap": 0.005983213840138689,
+            "relative_pct": 0.08030804014412896
+        },
+        {
+            "raw_name": "Morgan_Bit_361",
+            "clean_name": "Morgan Circular Substructure (Bit 361)",
+            "mean_abs_shap": 0.005938210046032983,
+            "relative_pct": 0.07970398911064704
+        },
+        {
+            "raw_name": "Morgan_Bit_386",
+            "clean_name": "Morgan Circular Substructure (Bit 386)",
+            "mean_abs_shap": 0.005895704204781509,
+            "relative_pct": 0.07913346616147827
+        },
+        {
+            "raw_name": "Morgan_Bit_79",
+            "clean_name": "Morgan Circular Substructure (Bit 79)",
+            "mean_abs_shap": 0.0057241643763414245,
+            "relative_pct": 0.07683102005195329
+        },
+        {
+            "raw_name": "Morgan_Bit_59",
+            "clean_name": "Morgan Circular Substructure (Bit 59)",
+            "mean_abs_shap": 0.005592847430707713,
+            "relative_pct": 0.0750684545105365
+        },
+        {
+            "raw_name": "Morgan_Bit_502",
+            "clean_name": "Morgan Circular Substructure (Bit 502)",
+            "mean_abs_shap": 0.005539008886531253,
+            "relative_pct": 0.07434582147709566
+        },
+        {
+            "raw_name": "Morgan_Bit_397",
+            "clean_name": "Morgan Circular Substructure (Bit 397)",
+            "mean_abs_shap": 0.005519853900153288,
+            "relative_pct": 0.07408871894723418
+        },
+        {
+            "raw_name": "Morgan_Bit_393",
+            "clean_name": "Morgan Circular Substructure (Bit 393)",
+            "mean_abs_shap": 0.0055194902005995475,
+            "relative_pct": 0.07408383729012771
+        },
+        {
+            "raw_name": "Morgan_Bit_233",
+            "clean_name": "Morgan Circular Substructure (Bit 233)",
+            "mean_abs_shap": 0.005390577467363788,
+            "relative_pct": 0.07235354162756341
+        },
+        {
+            "raw_name": "Morgan_Bit_369",
+            "clean_name": "Morgan Circular Substructure (Bit 369)",
+            "mean_abs_shap": 0.005358236668912238,
+            "relative_pct": 0.07191945616618199
+        },
+        {
+            "raw_name": "Mordred_n8FRing",
+            "clean_name": "Mordred: n8FRing",
+            "mean_abs_shap": 0.005137717915334856,
+            "relative_pct": 0.06895960392155367
+        },
+        {
+            "raw_name": "Morgan_Bit_269",
+            "clean_name": "Morgan Circular Substructure (Bit 269)",
+            "mean_abs_shap": 0.005027757178423592,
+            "relative_pct": 0.06748368621075644
+        },
+        {
+            "raw_name": "Morgan_Bit_147",
+            "clean_name": "Morgan Circular Substructure (Bit 147)",
+            "mean_abs_shap": 0.004950045687089546,
+            "relative_pct": 0.06644062511809626
+        },
+        {
+            "raw_name": "Morgan_Bit_505",
+            "clean_name": "Morgan Circular Substructure (Bit 505)",
+            "mean_abs_shap": 0.0049248751545312225,
+            "relative_pct": 0.06610278057615754
+        },
+        {
+            "raw_name": "Morgan_Bit_403",
+            "clean_name": "Morgan Circular Substructure (Bit 403)",
+            "mean_abs_shap": 0.004776523008875809,
+            "relative_pct": 0.06411156475351089
+        },
+        {
+            "raw_name": "Mordred_nFAHRing",
+            "clean_name": "Mordred: nFAHRing",
+            "mean_abs_shap": 0.004729536351991009,
+            "relative_pct": 0.06348089929040662
+        },
+        {
+            "raw_name": "Morgan_Bit_145",
+            "clean_name": "Morgan Circular Substructure (Bit 145)",
+            "mean_abs_shap": 0.004725479160186612,
+            "relative_pct": 0.06342644275065967
+        },
+        {
+            "raw_name": "Mordred_nAHRing",
+            "clean_name": "Mordred: nAHRing",
+            "mean_abs_shap": 0.004718808137723603,
+            "relative_pct": 0.06333690278868011
+        },
+        {
+            "raw_name": "Mordred_n7FHRing",
+            "clean_name": "Mordred: n7FHRing",
+            "mean_abs_shap": 0.004634535613524224,
+            "relative_pct": 0.06220577803912679
+        },
+        {
+            "raw_name": "Morgan_Bit_267",
+            "clean_name": "Morgan Circular Substructure (Bit 267)",
+            "mean_abs_shap": 0.004623330095490146,
+            "relative_pct": 0.06205537505902946
+        },
+        {
+            "raw_name": "Morgan_Bit_415",
+            "clean_name": "Morgan Circular Substructure (Bit 415)",
+            "mean_abs_shap": 0.004553950732272318,
+            "relative_pct": 0.06112414966155271
+        },
+        {
+            "raw_name": "Morgan_Bit_218",
+            "clean_name": "Morgan Circular Substructure (Bit 218)",
+            "mean_abs_shap": 0.0044918127305944786,
+            "relative_pct": 0.06029011944525943
+        },
+        {
+            "raw_name": "Mordred_nFARing",
+            "clean_name": "Mordred: nFARing",
+            "mean_abs_shap": 0.004344359088854888,
+            "relative_pct": 0.05831096354399775
+        },
+        {
+            "raw_name": "Mordred_n4Ring",
+            "clean_name": "Mordred: n4Ring",
+            "mean_abs_shap": 0.004262579273704576,
+            "relative_pct": 0.05721329649522677
+        },
+        {
+            "raw_name": "Morgan_Bit_325",
+            "clean_name": "Morgan Circular Substructure (Bit 325)",
+            "mean_abs_shap": 0.0042609385154467995,
+            "relative_pct": 0.05719127386933492
+        },
+        {
+            "raw_name": "Morgan_Bit_290",
+            "clean_name": "Morgan Circular Substructure (Bit 290)",
+            "mean_abs_shap": 0.004192875729660564,
+            "relative_pct": 0.05627771986988175
+        },
+        {
+            "raw_name": "Mordred_C2SP2",
+            "clean_name": "Mordred: C2SP2",
+            "mean_abs_shap": 0.004172526276850942,
+            "relative_pct": 0.05600458494326707
+        },
+        {
+            "raw_name": "Morgan_Bit_136",
+            "clean_name": "Morgan Circular Substructure (Bit 136)",
+            "mean_abs_shap": 0.004172347615019505,
+            "relative_pct": 0.056002186904033545
+        },
+        {
+            "raw_name": "Morgan_Bit_74",
+            "clean_name": "Morgan Circular Substructure (Bit 74)",
+            "mean_abs_shap": 0.0041308267867832,
+            "relative_pct": 0.05544488502081331
+        },
+        {
+            "raw_name": "Morgan_Bit_359",
+            "clean_name": "Morgan Circular Substructure (Bit 359)",
+            "mean_abs_shap": 0.004129376395472232,
+            "relative_pct": 0.05542541754284277
+        },
+        {
+            "raw_name": "Morgan_Bit_75",
+            "clean_name": "Morgan Circular Substructure (Bit 75)",
+            "mean_abs_shap": 0.00410307972604033,
+            "relative_pct": 0.05507245773882796
+        },
+        {
+            "raw_name": "Morgan_Bit_420",
+            "clean_name": "Morgan Circular Substructure (Bit 420)",
+            "mean_abs_shap": 0.004089477890671708,
+            "relative_pct": 0.05488989084919262
+        },
+        {
+            "raw_name": "Morgan_Bit_434",
+            "clean_name": "Morgan Circular Substructure (Bit 434)",
+            "mean_abs_shap": 0.004070968075508954,
+            "relative_pct": 0.05464144795230356
+        },
+        {
+            "raw_name": "Morgan_Bit_251",
+            "clean_name": "Morgan Circular Substructure (Bit 251)",
+            "mean_abs_shap": 0.004015308540790292,
+            "relative_pct": 0.05389437317476457
+        },
+        {
+            "raw_name": "Morgan_Bit_5",
+            "clean_name": "Morgan Circular Substructure (Bit 5)",
+            "mean_abs_shap": 0.003969658703974048,
+            "relative_pct": 0.053281650810904205
+        },
+        {
+            "raw_name": "Morgan_Bit_318",
+            "clean_name": "Morgan Circular Substructure (Bit 318)",
+            "mean_abs_shap": 0.003958556585450867,
+            "relative_pct": 0.053132635682268274
+        },
+        {
+            "raw_name": "Morgan_Bit_330",
+            "clean_name": "Morgan Circular Substructure (Bit 330)",
+            "mean_abs_shap": 0.003935558098697289,
+            "relative_pct": 0.05282394482701751
+        },
+        {
+            "raw_name": "Morgan_Bit_390",
+            "clean_name": "Morgan Circular Substructure (Bit 390)",
+            "mean_abs_shap": 0.003869113341243939,
+            "relative_pct": 0.0519321083672986
+        },
+        {
+            "raw_name": "Morgan_Bit_186",
+            "clean_name": "Morgan Circular Substructure (Bit 186)",
+            "mean_abs_shap": 0.003817799579239942,
+            "relative_pct": 0.05124336352730676
+        },
+        {
+            "raw_name": "Mordred_n10FRing",
+            "clean_name": "Mordred: n10FRing",
+            "mean_abs_shap": 0.003784983396006005,
+            "relative_pct": 0.05080289734459265
+        },
+        {
+            "raw_name": "Mordred_n8FARing",
+            "clean_name": "Mordred: n8FARing",
+            "mean_abs_shap": 0.0037776513758061105,
+            "relative_pct": 0.05070448532251172
+        },
+        {
+            "raw_name": "Morgan_Bit_468",
+            "clean_name": "Morgan Circular Substructure (Bit 468)",
+            "mean_abs_shap": 0.003737102343830087,
+            "relative_pct": 0.05016022710698711
+        },
+        {
+            "raw_name": "Morgan_Bit_383",
+            "clean_name": "Morgan Circular Substructure (Bit 383)",
+            "mean_abs_shap": 0.003668145393115325,
+            "relative_pct": 0.049234671425011096
+        },
+        {
+            "raw_name": "Morgan_Bit_424",
+            "clean_name": "Morgan Circular Substructure (Bit 424)",
+            "mean_abs_shap": 0.0036532755190053735,
+            "relative_pct": 0.04903508463455595
+        },
+        {
+            "raw_name": "Morgan_Bit_88",
+            "clean_name": "Morgan Circular Substructure (Bit 88)",
+            "mean_abs_shap": 0.0036020337968976994,
+            "relative_pct": 0.048347306730234546
+        },
+        {
+            "raw_name": "Morgan_Bit_63",
+            "clean_name": "Morgan Circular Substructure (Bit 63)",
+            "mean_abs_shap": 0.0035196566376649815,
+            "relative_pct": 0.04724162199501086
+        },
+        {
+            "raw_name": "Morgan_Bit_504",
+            "clean_name": "Morgan Circular Substructure (Bit 504)",
+            "mean_abs_shap": 0.0035120345222985202,
+            "relative_pct": 0.04713931625044153
+        },
+        {
+            "raw_name": "Morgan_Bit_73",
+            "clean_name": "Morgan Circular Substructure (Bit 73)",
+            "mean_abs_shap": 0.0034060020281274786,
+            "relative_pct": 0.045716124296086645
+        },
+        {
+            "raw_name": "Morgan_Bit_262",
+            "clean_name": "Morgan Circular Substructure (Bit 262)",
+            "mean_abs_shap": 0.0033920309793428177,
+            "relative_pct": 0.04552860174104654
+        },
+        {
+            "raw_name": "Morgan_Bit_453",
+            "clean_name": "Morgan Circular Substructure (Bit 453)",
+            "mean_abs_shap": 0.003359742187352183,
+            "relative_pct": 0.04509521432206551
+        },
+        {
+            "raw_name": "Morgan_Bit_454",
+            "clean_name": "Morgan Circular Substructure (Bit 454)",
+            "mean_abs_shap": 0.0033527635392613,
+            "relative_pct": 0.04500154533980807
+        },
+        {
+            "raw_name": "Morgan_Bit_451",
+            "clean_name": "Morgan Circular Substructure (Bit 451)",
+            "mean_abs_shap": 0.00328193034156901,
+            "relative_pct": 0.04405080624944696
+        },
+        {
+            "raw_name": "Morgan_Bit_146",
+            "clean_name": "Morgan Circular Substructure (Bit 146)",
+            "mean_abs_shap": 0.003232809827419082,
+            "relative_pct": 0.043391499674811616
+        },
+        {
+            "raw_name": "Morgan_Bit_252",
+            "clean_name": "Morgan Circular Substructure (Bit 252)",
+            "mean_abs_shap": 0.0032108089415444642,
+            "relative_pct": 0.043096198842644755
+        },
+        {
+            "raw_name": "Morgan_Bit_316",
+            "clean_name": "Morgan Circular Substructure (Bit 316)",
+            "mean_abs_shap": 0.003158089072095442,
+            "relative_pct": 0.04238858091267834
+        },
+        {
+            "raw_name": "Morgan_Bit_473",
+            "clean_name": "Morgan Circular Substructure (Bit 473)",
+            "mean_abs_shap": 0.0031559082450959945,
+            "relative_pct": 0.04235930936282263
+        },
+        {
+            "raw_name": "Morgan_Bit_484",
+            "clean_name": "Morgan Circular Substructure (Bit 484)",
+            "mean_abs_shap": 0.003117049042429152,
+            "relative_pct": 0.04183773241586442
+        },
+        {
+            "raw_name": "Morgan_Bit_285",
+            "clean_name": "Morgan Circular Substructure (Bit 285)",
+            "mean_abs_shap": 0.003089661841966368,
+            "relative_pct": 0.041470135259392145
+        },
+        {
+            "raw_name": "Morgan_Bit_72",
+            "clean_name": "Morgan Circular Substructure (Bit 72)",
+            "mean_abs_shap": 0.0030796570383819478,
+            "relative_pct": 0.041335848538349075
+        },
+        {
+            "raw_name": "Morgan_Bit_225",
+            "clean_name": "Morgan Circular Substructure (Bit 225)",
+            "mean_abs_shap": 0.003058812383998527,
+            "relative_pct": 0.04105606690497602
+        },
+        {
+            "raw_name": "Mordred_nG12FAHRing",
+            "clean_name": "Mordred: nG12FAHRing",
+            "mean_abs_shap": 0.0030571827975249153,
+            "relative_pct": 0.0410341942292807
+        },
+        {
+            "raw_name": "Morgan_Bit_228",
+            "clean_name": "Morgan Circular Substructure (Bit 228)",
+            "mean_abs_shap": 0.0030455759906295814,
+            "relative_pct": 0.040878405059947914
+        },
+        {
+            "raw_name": "Morgan_Bit_432",
+            "clean_name": "Morgan Circular Substructure (Bit 432)",
+            "mean_abs_shap": 0.0030151609769768833,
+            "relative_pct": 0.04047016791471686
+        },
+        {
+            "raw_name": "Morgan_Bit_119",
+            "clean_name": "Morgan Circular Substructure (Bit 119)",
+            "mean_abs_shap": 0.0029828083290984048,
+            "relative_pct": 0.040035923407665534
+        },
+        {
+            "raw_name": "Morgan_Bit_297",
+            "clean_name": "Morgan Circular Substructure (Bit 297)",
+            "mean_abs_shap": 0.002935449319081231,
+            "relative_pct": 0.03940026013717858
+        },
+        {
+            "raw_name": "Morgan_Bit_271",
+            "clean_name": "Morgan Circular Substructure (Bit 271)",
+            "mean_abs_shap": 0.002935029010024704,
+            "relative_pct": 0.03939461865460978
+        },
+        {
+            "raw_name": "Morgan_Bit_160",
+            "clean_name": "Morgan Circular Substructure (Bit 160)",
+            "mean_abs_shap": 0.0029130457338769856,
+            "relative_pct": 0.03909955418415296
+        },
+        {
+            "raw_name": "Morgan_Bit_419",
+            "clean_name": "Morgan Circular Substructure (Bit 419)",
+            "mean_abs_shap": 0.002879572917978535,
+            "relative_pct": 0.03865027453031938
+        },
+        {
+            "raw_name": "Morgan_Bit_48",
+            "clean_name": "Morgan Circular Substructure (Bit 48)",
+            "mean_abs_shap": 0.002844619359853488,
+            "relative_pct": 0.03818112002170811
+        },
+        {
+            "raw_name": "Mordred_n10FaRing",
+            "clean_name": "Mordred: n10FaRing",
+            "mean_abs_shap": 0.002828522077032458,
+            "relative_pct": 0.03796505867582569
+        },
+        {
+            "raw_name": "Mordred_nI",
+            "clean_name": "Mordred: nI",
+            "mean_abs_shap": 0.0028051267933194134,
+            "relative_pct": 0.0376510419226543
+        },
+        {
+            "raw_name": "Morgan_Bit_342",
+            "clean_name": "Morgan Circular Substructure (Bit 342)",
+            "mean_abs_shap": 0.002776673937847082,
+            "relative_pct": 0.037269141305270696
+        },
+        {
+            "raw_name": "Morgan_Bit_124",
+            "clean_name": "Morgan Circular Substructure (Bit 124)",
+            "mean_abs_shap": 0.0027510623379627492,
+            "relative_pct": 0.03692537665860737
+        },
+        {
+            "raw_name": "Morgan_Bit_323",
+            "clean_name": "Morgan Circular Substructure (Bit 323)",
+            "mean_abs_shap": 0.002749634734063927,
+            "relative_pct": 0.036906215038401295
+        },
+        {
+            "raw_name": "Morgan_Bit_131",
+            "clean_name": "Morgan Circular Substructure (Bit 131)",
+            "mean_abs_shap": 0.00255865164467713,
+            "relative_pct": 0.034342797112999326
+        },
+        {
+            "raw_name": "Morgan_Bit_470",
+            "clean_name": "Morgan Circular Substructure (Bit 470)",
+            "mean_abs_shap": 0.0024914580905115225,
+            "relative_pct": 0.03344091013560972
+        },
+        {
+            "raw_name": "Morgan_Bit_8",
+            "clean_name": "Morgan Circular Substructure (Bit 8)",
+            "mean_abs_shap": 0.0024683013969753064,
+            "relative_pct": 0.033130095793385134
+        },
+        {
+            "raw_name": "Morgan_Bit_40",
+            "clean_name": "Morgan Circular Substructure (Bit 40)",
+            "mean_abs_shap": 0.002459301381454446,
+            "relative_pct": 0.03300929556343208
+        },
+        {
+            "raw_name": "Morgan_Bit_479",
+            "clean_name": "Morgan Circular Substructure (Bit 479)",
+            "mean_abs_shap": 0.002441140018769415,
+            "relative_pct": 0.032765529673970284
+        },
+        {
+            "raw_name": "Morgan_Bit_249",
+            "clean_name": "Morgan Circular Substructure (Bit 249)",
+            "mean_abs_shap": 0.0024189640041365965,
+            "relative_pct": 0.032467878224272495
+        },
+        {
+            "raw_name": "Morgan_Bit_224",
+            "clean_name": "Morgan Circular Substructure (Bit 224)",
+            "mean_abs_shap": 0.002387998572035342,
+            "relative_pct": 0.03205225323898696
+        },
+        {
+            "raw_name": "Morgan_Bit_52",
+            "clean_name": "Morgan Circular Substructure (Bit 52)",
+            "mean_abs_shap": 0.0023338811699411812,
+            "relative_pct": 0.03132587731193617
+        },
+        {
+            "raw_name": "Morgan_Bit_221",
+            "clean_name": "Morgan Circular Substructure (Bit 221)",
+            "mean_abs_shap": 0.00231200132078345,
+            "relative_pct": 0.031032201061771285
+        },
+        {
+            "raw_name": "Morgan_Bit_435",
+            "clean_name": "Morgan Circular Substructure (Bit 435)",
+            "mean_abs_shap": 0.0022787897395061684,
+            "relative_pct": 0.030586427757702966
+        },
+        {
+            "raw_name": "Morgan_Bit_171",
+            "clean_name": "Morgan Circular Substructure (Bit 171)",
+            "mean_abs_shap": 0.0022570239223555226,
+            "relative_pct": 0.030294282070751664
+        },
+        {
+            "raw_name": "Morgan_Bit_112",
+            "clean_name": "Morgan Circular Substructure (Bit 112)",
+            "mean_abs_shap": 0.002256654049137581,
+            "relative_pct": 0.030289317549337537
+        },
+        {
+            "raw_name": "Morgan_Bit_109",
+            "clean_name": "Morgan Circular Substructure (Bit 109)",
+            "mean_abs_shap": 0.002193337968006906,
+            "relative_pct": 0.02943947488600172
+        },
+        {
+            "raw_name": "Morgan_Bit_192",
+            "clean_name": "Morgan Circular Substructure (Bit 192)",
+            "mean_abs_shap": 0.002093723212556805,
+            "relative_pct": 0.02810242326234642
+        },
+        {
+            "raw_name": "Morgan_Bit_167",
+            "clean_name": "Morgan Circular Substructure (Bit 167)",
+            "mean_abs_shap": 0.002004973953209086,
+            "relative_pct": 0.02691121076804367
+        },
+        {
+            "raw_name": "Morgan_Bit_41",
+            "clean_name": "Morgan Circular Substructure (Bit 41)",
+            "mean_abs_shap": 0.001996704776443099,
+            "relative_pct": 0.026800220020023476
+        },
+        {
+            "raw_name": "Morgan_Bit_158",
+            "clean_name": "Morgan Circular Substructure (Bit 158)",
+            "mean_abs_shap": 0.001987608776632852,
+            "relative_pct": 0.026678131467377766
+        },
+        {
+            "raw_name": "Mordred_n11FAHRing",
+            "clean_name": "Mordred: n11FAHRing",
+            "mean_abs_shap": 0.0019651961739856278,
+            "relative_pct": 0.026377304480206948
+        },
+        {
+            "raw_name": "Morgan_Bit_373",
+            "clean_name": "Morgan Circular Substructure (Bit 373)",
+            "mean_abs_shap": 0.001953262755416445,
+            "relative_pct": 0.026217131455622482
+        },
+        {
+            "raw_name": "Morgan_Bit_35",
+            "clean_name": "Morgan Circular Substructure (Bit 35)",
+            "mean_abs_shap": 0.0019523897644729072,
+            "relative_pct": 0.026205413975082383
+        },
+        {
+            "raw_name": "Morgan_Bit_230",
+            "clean_name": "Morgan Circular Substructure (Bit 230)",
+            "mean_abs_shap": 0.0019126130089866555,
+            "relative_pct": 0.025671521428076396
+        },
+        {
+            "raw_name": "Mordred_n7FAHRing",
+            "clean_name": "Mordred: n7FAHRing",
+            "mean_abs_shap": 0.001909642825537971,
+            "relative_pct": 0.025631654958649518
+        },
+        {
+            "raw_name": "Mordred_n7FARing",
+            "clean_name": "Mordred: n7FARing",
+            "mean_abs_shap": 0.00186833419237004,
+            "relative_pct": 0.025077201205301398
+        },
+        {
+            "raw_name": "Morgan_Bit_416",
+            "clean_name": "Morgan Circular Substructure (Bit 416)",
+            "mean_abs_shap": 0.001868272629384797,
+            "relative_pct": 0.025076374893084855
+        },
+        {
+            "raw_name": "Morgan_Bit_205",
+            "clean_name": "Morgan Circular Substructure (Bit 205)",
+            "mean_abs_shap": 0.0018513268171666056,
+            "relative_pct": 0.024848924395032484
+        },
+        {
+            "raw_name": "Morgan_Bit_3",
+            "clean_name": "Morgan Circular Substructure (Bit 3)",
+            "mean_abs_shap": 0.0018276176095563801,
+            "relative_pct": 0.02453069408479785
+        },
+        {
+            "raw_name": "Morgan_Bit_194",
+            "clean_name": "Morgan Circular Substructure (Bit 194)",
+            "mean_abs_shap": 0.0018138412490504468,
+            "relative_pct": 0.024345784679566763
+        },
+        {
+            "raw_name": "Morgan_Bit_67",
+            "clean_name": "Morgan Circular Substructure (Bit 67)",
+            "mean_abs_shap": 0.0017991749311561953,
+            "relative_pct": 0.02414893006636263
+        },
+        {
+            "raw_name": "Mordred_n12FAHRing",
+            "clean_name": "Mordred: n12FAHRing",
+            "mean_abs_shap": 0.0017622364512142616,
+            "relative_pct": 0.023653133491261254
+        },
+        {
+            "raw_name": "Morgan_Bit_117",
+            "clean_name": "Morgan Circular Substructure (Bit 117)",
+            "mean_abs_shap": 0.001713141752040311,
+            "relative_pct": 0.02299417341103217
+        },
+        {
+            "raw_name": "Morgan_Bit_96",
+            "clean_name": "Morgan Circular Substructure (Bit 96)",
+            "mean_abs_shap": 0.0017102904022319645,
+            "relative_pct": 0.022955901953418956
+        },
+        {
+            "raw_name": "Morgan_Bit_120",
+            "clean_name": "Morgan Circular Substructure (Bit 120)",
+            "mean_abs_shap": 0.0017095037469873104,
+            "relative_pct": 0.022945343290022464
+        },
+        {
+            "raw_name": "Morgan_Bit_161",
+            "clean_name": "Morgan Circular Substructure (Bit 161)",
+            "mean_abs_shap": 0.001709477872119715,
+            "relative_pct": 0.022944995991737445
+        },
+        {
+            "raw_name": "Morgan_Bit_47",
+            "clean_name": "Morgan Circular Substructure (Bit 47)",
+            "mean_abs_shap": 0.0017049508708701913,
+            "relative_pct": 0.02288423356408688
+        },
+        {
+            "raw_name": "Morgan_Bit_491",
+            "clean_name": "Morgan Circular Substructure (Bit 491)",
+            "mean_abs_shap": 0.001650425237319311,
+            "relative_pct": 0.022152378262724856
+        },
+        {
+            "raw_name": "Morgan_Bit_341",
+            "clean_name": "Morgan Circular Substructure (Bit 341)",
+            "mean_abs_shap": 0.0015957160966590595,
+            "relative_pct": 0.02141805988772049
+        },
+        {
+            "raw_name": "Morgan_Bit_347",
+            "clean_name": "Morgan Circular Substructure (Bit 347)",
+            "mean_abs_shap": 0.0015677369350391862,
+            "relative_pct": 0.021042517295628248
+        },
+        {
+            "raw_name": "Morgan_Bit_258",
+            "clean_name": "Morgan Circular Substructure (Bit 258)",
+            "mean_abs_shap": 0.001557879437431623,
+            "relative_pct": 0.02091020774849521
+        },
+        {
+            "raw_name": "Morgan_Bit_126",
+            "clean_name": "Morgan Circular Substructure (Bit 126)",
+            "mean_abs_shap": 0.0015541915047500114,
+            "relative_pct": 0.02086070748763928
+        },
+        {
+            "raw_name": "Morgan_Bit_498",
+            "clean_name": "Morgan Circular Substructure (Bit 498)",
+            "mean_abs_shap": 0.001553545769258469,
+            "relative_pct": 0.020852040280823204
+        },
+        {
+            "raw_name": "Morgan_Bit_346",
+            "clean_name": "Morgan Circular Substructure (Bit 346)",
+            "mean_abs_shap": 0.0015490905518085005,
+            "relative_pct": 0.020792241351454736
+        },
+        {
+            "raw_name": "Morgan_Bit_184",
+            "clean_name": "Morgan Circular Substructure (Bit 184)",
+            "mean_abs_shap": 0.0015483118489268448,
+            "relative_pct": 0.02078178942646071
+        },
+        {
+            "raw_name": "Mordred_n6aHRing",
+            "clean_name": "Mordred: n6aHRing",
+            "mean_abs_shap": 0.0015373225624087125,
+            "relative_pct": 0.020634288754341486
+        },
+        {
+            "raw_name": "Morgan_Bit_371",
+            "clean_name": "Morgan Circular Substructure (Bit 371)",
+            "mean_abs_shap": 0.001536407724482755,
+            "relative_pct": 0.020622009594203454
+        },
+        {
+            "raw_name": "Morgan_Bit_123",
+            "clean_name": "Morgan Circular Substructure (Bit 123)",
+            "mean_abs_shap": 0.001515014907025965,
+            "relative_pct": 0.02033487039292829
+        },
+        {
+            "raw_name": "Morgan_Bit_82",
+            "clean_name": "Morgan Circular Substructure (Bit 82)",
+            "mean_abs_shap": 0.001506629930801911,
+            "relative_pct": 0.02022232535857042
+        },
+        {
+            "raw_name": "Morgan_Bit_122",
+            "clean_name": "Morgan Circular Substructure (Bit 122)",
+            "mean_abs_shap": 0.0015011931693205353,
+            "relative_pct": 0.020149351924732686
+        },
+        {
+            "raw_name": "Mordred_nG12FaHRing",
+            "clean_name": "Mordred: nG12FaHRing",
+            "mean_abs_shap": 0.0014980909546267547,
+            "relative_pct": 0.02010771330227655
+        },
+        {
+            "raw_name": "Morgan_Bit_190",
+            "clean_name": "Morgan Circular Substructure (Bit 190)",
+            "mean_abs_shap": 0.0014937938751937866,
+            "relative_pct": 0.02005003693689408
+        },
+        {
+            "raw_name": "Morgan_Bit_20",
+            "clean_name": "Morgan Circular Substructure (Bit 20)",
+            "mean_abs_shap": 0.0014797386578684316,
+            "relative_pct": 0.019861384652794384
+        },
+        {
+            "raw_name": "Morgan_Bit_211",
+            "clean_name": "Morgan Circular Substructure (Bit 211)",
+            "mean_abs_shap": 0.0014598484467937705,
+            "relative_pct": 0.019594413771903713
+        },
+        {
+            "raw_name": "Morgan_Bit_95",
+            "clean_name": "Morgan Circular Substructure (Bit 95)",
+            "mean_abs_shap": 0.0014551672983342929,
+            "relative_pct": 0.01953158234577577
+        },
+        {
+            "raw_name": "Morgan_Bit_106",
+            "clean_name": "Morgan Circular Substructure (Bit 106)",
+            "mean_abs_shap": 0.0014515869822773878,
+            "relative_pct": 0.019483526539430075
+        },
+        {
+            "raw_name": "Morgan_Bit_350",
+            "clean_name": "Morgan Circular Substructure (Bit 350)",
+            "mean_abs_shap": 0.0014219851188958103,
+            "relative_pct": 0.01908620367979221
+        },
+        {
+            "raw_name": "Morgan_Bit_254",
+            "clean_name": "Morgan Circular Substructure (Bit 254)",
+            "mean_abs_shap": 0.0014124910610450543,
+            "relative_pct": 0.018958772302712843
+        },
+        {
+            "raw_name": "Mordred_n11FHRing",
+            "clean_name": "Mordred: n11FHRing",
+            "mean_abs_shap": 0.001402350396089678,
+            "relative_pct": 0.018822662019830887
+        },
+        {
+            "raw_name": "Morgan_Bit_93",
+            "clean_name": "Morgan Circular Substructure (Bit 93)",
+            "mean_abs_shap": 0.0013961986770129873,
+            "relative_pct": 0.0187400922645512
+        },
+        {
+            "raw_name": "Morgan_Bit_220",
+            "clean_name": "Morgan Circular Substructure (Bit 220)",
+            "mean_abs_shap": 0.0013909201003548038,
+            "relative_pct": 0.01866924202294268
+        },
+        {
+            "raw_name": "Morgan_Bit_129",
+            "clean_name": "Morgan Circular Substructure (Bit 129)",
+            "mean_abs_shap": 0.001349565188413902,
+            "relative_pct": 0.01811416710550836
+        },
+        {
+            "raw_name": "Morgan_Bit_273",
+            "clean_name": "Morgan Circular Substructure (Bit 273)",
+            "mean_abs_shap": 0.0013440846083846378,
+            "relative_pct": 0.01804060552927811
+        },
+        {
+            "raw_name": "Morgan_Bit_14",
+            "clean_name": "Morgan Circular Substructure (Bit 14)",
+            "mean_abs_shap": 0.0013298229864652797,
+            "relative_pct": 0.01784918283635399
+        },
+        {
+            "raw_name": "Morgan_Bit_181",
+            "clean_name": "Morgan Circular Substructure (Bit 181)",
+            "mean_abs_shap": 0.0013163315600745343,
+            "relative_pct": 0.017668097880820393
+        },
+        {
+            "raw_name": "Morgan_Bit_467",
+            "clean_name": "Morgan Circular Substructure (Bit 467)",
+            "mean_abs_shap": 0.0013030203000330897,
+            "relative_pct": 0.01748943115849704
+        },
+        {
+            "raw_name": "Morgan_Bit_374",
+            "clean_name": "Morgan Circular Substructure (Bit 374)",
+            "mean_abs_shap": 0.0013003683807063442,
+            "relative_pct": 0.017453836501605032
+        },
+        {
+            "raw_name": "Morgan_Bit_263",
+            "clean_name": "Morgan Circular Substructure (Bit 263)",
+            "mean_abs_shap": 0.0012808961149152352,
+            "relative_pct": 0.01719247537619132
+        },
+        {
+            "raw_name": "Mordred_n12FRing",
+            "clean_name": "Mordred: n12FRing",
+            "mean_abs_shap": 0.0012651915832597403,
+            "relative_pct": 0.016981685624674604
+        },
+        {
+            "raw_name": "Morgan_Bit_287",
+            "clean_name": "Morgan Circular Substructure (Bit 287)",
+            "mean_abs_shap": 0.0012233390816353677,
+            "relative_pct": 0.016419931946737458
+        },
+        {
+            "raw_name": "Morgan_Bit_399",
+            "clean_name": "Morgan Circular Substructure (Bit 399)",
+            "mean_abs_shap": 0.0012024330822414835,
+            "relative_pct": 0.016139326926854318
+        },
+        {
+            "raw_name": "Morgan_Bit_87",
+            "clean_name": "Morgan Circular Substructure (Bit 87)",
+            "mean_abs_shap": 0.0011973601439862658,
+            "relative_pct": 0.016071236810082015
+        },
+        {
+            "raw_name": "Morgan_Bit_315",
+            "clean_name": "Morgan Circular Substructure (Bit 315)",
+            "mean_abs_shap": 0.0011889528958669332,
+            "relative_pct": 0.01595839283734288
+        },
+        {
+            "raw_name": "Morgan_Bit_62",
+            "clean_name": "Morgan Circular Substructure (Bit 62)",
+            "mean_abs_shap": 0.0011875149458360672,
+            "relative_pct": 0.0159390923490285
+        },
+        {
+            "raw_name": "Morgan_Bit_99",
+            "clean_name": "Morgan Circular Substructure (Bit 99)",
+            "mean_abs_shap": 0.001050361938705389,
+            "relative_pct": 0.014098193879271784
+        },
+        {
+            "raw_name": "Morgan_Bit_349",
+            "clean_name": "Morgan Circular Substructure (Bit 349)",
+            "mean_abs_shap": 0.0010367901910954375,
+            "relative_pct": 0.013916030834291816
+        },
+        {
+            "raw_name": "Morgan_Bit_410",
+            "clean_name": "Morgan Circular Substructure (Bit 410)",
+            "mean_abs_shap": 0.0010275182966903052,
+            "relative_pct": 0.013791581384883162
+        },
+        {
+            "raw_name": "Morgan_Bit_365",
+            "clean_name": "Morgan Circular Substructure (Bit 365)",
+            "mean_abs_shap": 0.0009364692064635509,
+            "relative_pct": 0.012569500043921577
+        },
+        {
+            "raw_name": "Morgan_Bit_188",
+            "clean_name": "Morgan Circular Substructure (Bit 188)",
+            "mean_abs_shap": 0.0009344500747839339,
+            "relative_pct": 0.0125423988049695
+        },
+        {
+            "raw_name": "Morgan_Bit_500",
+            "clean_name": "Morgan Circular Substructure (Bit 500)",
+            "mean_abs_shap": 0.0009239643666771595,
+            "relative_pct": 0.012401657275404022
+        },
+        {
+            "raw_name": "Morgan_Bit_405",
+            "clean_name": "Morgan Circular Substructure (Bit 405)",
+            "mean_abs_shap": 0.0009134350281816244,
+            "relative_pct": 0.012260330128960106
+        },
+        {
+            "raw_name": "Morgan_Bit_481",
+            "clean_name": "Morgan Circular Substructure (Bit 481)",
+            "mean_abs_shap": 0.0009067966219632694,
+            "relative_pct": 0.01217122794954271
+        },
+        {
+            "raw_name": "Morgan_Bit_388",
+            "clean_name": "Morgan Circular Substructure (Bit 388)",
+            "mean_abs_shap": 0.0008695299322287363,
+            "relative_pct": 0.011671026068880808
+        },
+        {
+            "raw_name": "Morgan_Bit_108",
+            "clean_name": "Morgan Circular Substructure (Bit 108)",
+            "mean_abs_shap": 0.0008675421521892497,
+            "relative_pct": 0.011644345638684939
+        },
+        {
+            "raw_name": "Morgan_Bit_148",
+            "clean_name": "Morgan Circular Substructure (Bit 148)",
+            "mean_abs_shap": 0.0008642935366287479,
+            "relative_pct": 0.01160074199091032
+        },
+        {
+            "raw_name": "Morgan_Bit_253",
+            "clean_name": "Morgan Circular Substructure (Bit 253)",
+            "mean_abs_shap": 0.000848776336615817,
+            "relative_pct": 0.011392466646779542
+        },
+        {
+            "raw_name": "Morgan_Bit_114",
+            "clean_name": "Morgan Circular Substructure (Bit 114)",
+            "mean_abs_shap": 0.0008449478671969325,
+            "relative_pct": 0.011341080070267807
+        },
+        {
+            "raw_name": "Morgan_Bit_197",
+            "clean_name": "Morgan Circular Substructure (Bit 197)",
+            "mean_abs_shap": 0.0008321472701782306,
+            "relative_pct": 0.011169267581743596
+        },
+        {
+            "raw_name": "Morgan_Bit_443",
+            "clean_name": "Morgan Circular Substructure (Bit 443)",
+            "mean_abs_shap": 0.0008232124301902954,
+            "relative_pct": 0.011049342152433545
+        },
+        {
+            "raw_name": "Morgan_Bit_9",
+            "clean_name": "Morgan Circular Substructure (Bit 9)",
+            "mean_abs_shap": 0.0008146897853147895,
+            "relative_pct": 0.010934949298512011
+        },
+        {
+            "raw_name": "Morgan_Bit_488",
+            "clean_name": "Morgan Circular Substructure (Bit 488)",
+            "mean_abs_shap": 0.0008010575971695774,
+            "relative_pct": 0.010751975007091295
+        },
+        {
+            "raw_name": "Morgan_Bit_291",
+            "clean_name": "Morgan Circular Substructure (Bit 291)",
+            "mean_abs_shap": 0.0007988707054127138,
+            "relative_pct": 0.010722622054699241
+        },
+        {
+            "raw_name": "Morgan_Bit_400",
+            "clean_name": "Morgan Circular Substructure (Bit 400)",
+            "mean_abs_shap": 0.0007948539909082434,
+            "relative_pct": 0.010668708810364145
+        },
+        {
+            "raw_name": "Morgan_Bit_176",
+            "clean_name": "Morgan Circular Substructure (Bit 176)",
+            "mean_abs_shap": 0.0007943833983327566,
+            "relative_pct": 0.010662392411108917
+        },
+        {
+            "raw_name": "Morgan_Bit_508",
+            "clean_name": "Morgan Circular Substructure (Bit 508)",
+            "mean_abs_shap": 0.0007620916378528044,
+            "relative_pct": 0.010228965148397464
+        },
+        {
+            "raw_name": "Morgan_Bit_257",
+            "clean_name": "Morgan Circular Substructure (Bit 257)",
+            "mean_abs_shap": 0.0007619015302439901,
+            "relative_pct": 0.010226413481368962
+        },
+        {
+            "raw_name": "Morgan_Bit_100",
+            "clean_name": "Morgan Circular Substructure (Bit 100)",
+            "mean_abs_shap": 0.0007498238094950238,
+            "relative_pct": 0.01006430360051351
+        },
+        {
+            "raw_name": "Morgan_Bit_195",
+            "clean_name": "Morgan Circular Substructure (Bit 195)",
+            "mean_abs_shap": 0.0006815227410081637,
+            "relative_pct": 0.009147551317128213
+        },
+        {
+            "raw_name": "Morgan_Bit_26",
+            "clean_name": "Morgan Circular Substructure (Bit 26)",
+            "mean_abs_shap": 0.000676928607441803,
+            "relative_pct": 0.00908588782444144
+        },
+        {
+            "raw_name": "Morgan_Bit_459",
+            "clean_name": "Morgan Circular Substructure (Bit 459)",
+            "mean_abs_shap": 0.0006696040358601785,
+            "relative_pct": 0.008987575779388074
+        },
+        {
+            "raw_name": "Morgan_Bit_417",
+            "clean_name": "Morgan Circular Substructure (Bit 417)",
+            "mean_abs_shap": 0.0006472338518875748,
+            "relative_pct": 0.008687318145196318
+        },
+        {
+            "raw_name": "Morgan_Bit_442",
+            "clean_name": "Morgan Circular Substructure (Bit 442)",
+            "mean_abs_shap": 0.0006440542819072683,
+            "relative_pct": 0.008644641242708473
+        },
+        {
+            "raw_name": "Mordred_n12ARing",
+            "clean_name": "Mordred: n12ARing",
+            "mean_abs_shap": 0.0005848154369833586,
+            "relative_pct": 0.007849524159590667
+        },
+        {
+            "raw_name": "Morgan_Bit_495",
+            "clean_name": "Morgan Circular Substructure (Bit 495)",
+            "mean_abs_shap": 0.0005705638287171565,
+            "relative_pct": 0.007658235872168529
+        },
+        {
+            "raw_name": "Morgan_Bit_351",
+            "clean_name": "Morgan Circular Substructure (Bit 351)",
+            "mean_abs_shap": 0.0005641559206914864,
+            "relative_pct": 0.0075722274912690965
+        },
+        {
+            "raw_name": "Mordred_nG12HRing",
+            "clean_name": "Mordred: nG12HRing",
+            "mean_abs_shap": 0.0005478952537132034,
+            "relative_pct": 0.007353973166527798
+        },
+        {
+            "raw_name": "Mordred_n12FARing",
+            "clean_name": "Mordred: n12FARing",
+            "mean_abs_shap": 0.0005366364791656893,
+            "relative_pct": 0.0072028553655443545
+        },
+        {
+            "raw_name": "Morgan_Bit_130",
+            "clean_name": "Morgan Circular Substructure (Bit 130)",
+            "mean_abs_shap": 0.0005349443764435414,
+            "relative_pct": 0.0071801435827184385
+        },
+        {
+            "raw_name": "Morgan_Bit_402",
+            "clean_name": "Morgan Circular Substructure (Bit 402)",
+            "mean_abs_shap": 0.0005005889360843148,
+            "relative_pct": 0.006719017145112451
+        },
+        {
+            "raw_name": "Mordred_nG12FHRing",
+            "clean_name": "Mordred: nG12FHRing",
+            "mean_abs_shap": 0.0004702833302047755,
+            "relative_pct": 0.0063122484955885055
+        },
+        {
+            "raw_name": "Morgan_Bit_223",
+            "clean_name": "Morgan Circular Substructure (Bit 223)",
+            "mean_abs_shap": 0.0004519786080677064,
+            "relative_pct": 0.006066558403359277
+        },
+        {
+            "raw_name": "Morgan_Bit_58",
+            "clean_name": "Morgan Circular Substructure (Bit 58)",
+            "mean_abs_shap": 0.00044069966262224935,
+            "relative_pct": 0.005915169864052748
+        },
+        {
+            "raw_name": "Morgan_Bit_396",
+            "clean_name": "Morgan Circular Substructure (Bit 396)",
+            "mean_abs_shap": 0.0004145651837153599,
+            "relative_pct": 0.005564387017696764
+        },
+        {
+            "raw_name": "Morgan_Bit_477",
+            "clean_name": "Morgan Circular Substructure (Bit 477)",
+            "mean_abs_shap": 0.0004124910760190209,
+            "relative_pct": 0.0055365478782992365
+        },
+        {
+            "raw_name": "Mordred_C2SP1",
+            "clean_name": "Mordred: C2SP1",
+            "mean_abs_shap": 0.00040352875756082045,
+            "relative_pct": 0.005416253626788923
+        },
+        {
+            "raw_name": "Morgan_Bit_137",
+            "clean_name": "Morgan Circular Substructure (Bit 137)",
+            "mean_abs_shap": 0.00038157908205305847,
+            "relative_pct": 0.005121640151669154
+        },
+        {
+            "raw_name": "Mordred_n12FHRing",
+            "clean_name": "Mordred: n12FHRing",
+            "mean_abs_shap": 0.00037790230791339075,
+            "relative_pct": 0.005072289663269681
+        },
+        {
+            "raw_name": "Morgan_Bit_55",
+            "clean_name": "Morgan Circular Substructure (Bit 55)",
+            "mean_abs_shap": 0.0003452254453652382,
+            "relative_pct": 0.004633693474095137
+        },
+        {
+            "raw_name": "Morgan_Bit_234",
+            "clean_name": "Morgan Circular Substructure (Bit 234)",
+            "mean_abs_shap": 0.0001960390102282039,
+            "relative_pct": 0.002631279630623561
+        },
+        {
+            "raw_name": "Mordred_n9FRing",
+            "clean_name": "Mordred: n9FRing",
+            "mean_abs_shap": 0.00017557506416659023,
+            "relative_pct": 0.0023566079498625624
+        },
+        {
+            "raw_name": "Morgan_Bit_104",
+            "clean_name": "Morgan Circular Substructure (Bit 104)",
+            "mean_abs_shap": 0.00014888091061918203,
+            "relative_pct": 0.0019983130247643965
+        },
+        {
+            "raw_name": "Mordred_nG12AHRing",
+            "clean_name": "Mordred: nG12AHRing",
+            "mean_abs_shap": 0.0001388771392124387,
+            "relative_pct": 0.0018640401578419587
+        },
+        {
+            "raw_name": "Mordred_nG12FARing",
+            "clean_name": "Mordred: nG12FARing",
+            "mean_abs_shap": 0.0001347186944938763,
+            "relative_pct": 0.001808224578737116
+        },
+        {
+            "raw_name": "Mordred_n6FRing",
+            "clean_name": "Mordred: n6FRing",
+            "mean_abs_shap": 1.4846840631092432e-05,
+            "relative_pct": 0.00019927762992800175
+        },
+        {
+            "raw_name": "Mordred_nSpiro",
+            "clean_name": "Mordred: nSpiro",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_nBridgehead",
+            "clean_name": "Mordred: nBridgehead",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_nB",
+            "clean_name": "Mordred: nB",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_nBr",
+            "clean_name": "Mordred: nBr",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n3Ring",
+            "clean_name": "Mordred: n3Ring",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n7Ring",
+            "clean_name": "Mordred: n7Ring",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n8Ring",
+            "clean_name": "Mordred: n8Ring",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n9Ring",
+            "clean_name": "Mordred: n9Ring",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n10Ring",
+            "clean_name": "Mordred: n10Ring",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n11Ring",
+            "clean_name": "Mordred: n11Ring",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n12Ring",
+            "clean_name": "Mordred: n12Ring",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_nG12Ring",
+            "clean_name": "Mordred: nG12Ring",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n3HRing",
+            "clean_name": "Mordred: n3HRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n7HRing",
+            "clean_name": "Mordred: n7HRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n8HRing",
+            "clean_name": "Mordred: n8HRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n9HRing",
+            "clean_name": "Mordred: n9HRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n10HRing",
+            "clean_name": "Mordred: n10HRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n11HRing",
+            "clean_name": "Mordred: n11HRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n12HRing",
+            "clean_name": "Mordred: n12HRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n3aRing",
+            "clean_name": "Mordred: n3aRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n4aRing",
+            "clean_name": "Mordred: n4aRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n7aRing",
+            "clean_name": "Mordred: n7aRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n8aRing",
+            "clean_name": "Mordred: n8aRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n9aRing",
+            "clean_name": "Mordred: n9aRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n10aRing",
+            "clean_name": "Mordred: n10aRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n11aRing",
+            "clean_name": "Mordred: n11aRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n12aRing",
+            "clean_name": "Mordred: n12aRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_nG12aRing",
+            "clean_name": "Mordred: nG12aRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n3aHRing",
+            "clean_name": "Mordred: n3aHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n4aHRing",
+            "clean_name": "Mordred: n4aHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n7aHRing",
+            "clean_name": "Mordred: n7aHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n8aHRing",
+            "clean_name": "Mordred: n8aHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n9aHRing",
+            "clean_name": "Mordred: n9aHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n10aHRing",
+            "clean_name": "Mordred: n10aHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n11aHRing",
+            "clean_name": "Mordred: n11aHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n12aHRing",
+            "clean_name": "Mordred: n12aHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_nG12aHRing",
+            "clean_name": "Mordred: nG12aHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n3ARing",
+            "clean_name": "Mordred: n3ARing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n8ARing",
+            "clean_name": "Mordred: n8ARing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n9ARing",
+            "clean_name": "Mordred: n9ARing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n10ARing",
+            "clean_name": "Mordred: n10ARing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n11ARing",
+            "clean_name": "Mordred: n11ARing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_nG12ARing",
+            "clean_name": "Mordred: nG12ARing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n3AHRing",
+            "clean_name": "Mordred: n3AHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n4AHRing",
+            "clean_name": "Mordred: n4AHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n7AHRing",
+            "clean_name": "Mordred: n7AHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n8AHRing",
+            "clean_name": "Mordred: n8AHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n9AHRing",
+            "clean_name": "Mordred: n9AHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n10AHRing",
+            "clean_name": "Mordred: n10AHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n11AHRing",
+            "clean_name": "Mordred: n11AHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n12AHRing",
+            "clean_name": "Mordred: n12AHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n4FRing",
+            "clean_name": "Mordred: n4FRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n5FRing",
+            "clean_name": "Mordred: n5FRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n7FRing",
+            "clean_name": "Mordred: n7FRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n11FRing",
+            "clean_name": "Mordred: n11FRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_nG12FRing",
+            "clean_name": "Mordred: nG12FRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n4FHRing",
+            "clean_name": "Mordred: n4FHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n5FHRing",
+            "clean_name": "Mordred: n5FHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n6FHRing",
+            "clean_name": "Mordred: n6FHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n8FHRing",
+            "clean_name": "Mordred: n8FHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n9FHRing",
+            "clean_name": "Mordred: n9FHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n10FHRing",
+            "clean_name": "Mordred: n10FHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n4FaRing",
+            "clean_name": "Mordred: n4FaRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n5FaRing",
+            "clean_name": "Mordred: n5FaRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n6FaRing",
+            "clean_name": "Mordred: n6FaRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n7FaRing",
+            "clean_name": "Mordred: n7FaRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n8FaRing",
+            "clean_name": "Mordred: n8FaRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n11FaRing",
+            "clean_name": "Mordred: n11FaRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n12FaRing",
+            "clean_name": "Mordred: n12FaRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_nG12FaRing",
+            "clean_name": "Mordred: nG12FaRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n4FaHRing",
+            "clean_name": "Mordred: n4FaHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n5FaHRing",
+            "clean_name": "Mordred: n5FaHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n6FaHRing",
+            "clean_name": "Mordred: n6FaHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n7FaHRing",
+            "clean_name": "Mordred: n7FaHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n8FaHRing",
+            "clean_name": "Mordred: n8FaHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n10FaHRing",
+            "clean_name": "Mordred: n10FaHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n11FaHRing",
+            "clean_name": "Mordred: n11FaHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n12FaHRing",
+            "clean_name": "Mordred: n12FaHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n4FARing",
+            "clean_name": "Mordred: n4FARing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n5FARing",
+            "clean_name": "Mordred: n5FARing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n6FARing",
+            "clean_name": "Mordred: n6FARing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n9FARing",
+            "clean_name": "Mordred: n9FARing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n11FARing",
+            "clean_name": "Mordred: n11FARing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n4FAHRing",
+            "clean_name": "Mordred: n4FAHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n5FAHRing",
+            "clean_name": "Mordred: n5FAHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n6FAHRing",
+            "clean_name": "Mordred: n6FAHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n8FAHRing",
+            "clean_name": "Mordred: n8FAHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n9FAHRing",
+            "clean_name": "Mordred: n9FAHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_n10FAHRing",
+            "clean_name": "Mordred: n10FAHRing",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Mordred_C1SP1",
+            "clean_name": "Mordred: C1SP1",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_1",
+            "clean_name": "Morgan Circular Substructure (Bit 1)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_2",
+            "clean_name": "Morgan Circular Substructure (Bit 2)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_4",
+            "clean_name": "Morgan Circular Substructure (Bit 4)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_6",
+            "clean_name": "Morgan Circular Substructure (Bit 6)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_7",
+            "clean_name": "Morgan Circular Substructure (Bit 7)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_11",
+            "clean_name": "Morgan Circular Substructure (Bit 11)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_12",
+            "clean_name": "Morgan Circular Substructure (Bit 12)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_13",
+            "clean_name": "Morgan Circular Substructure (Bit 13)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_16",
+            "clean_name": "Morgan Circular Substructure (Bit 16)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_17",
+            "clean_name": "Morgan Circular Substructure (Bit 17)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_18",
+            "clean_name": "Morgan Circular Substructure (Bit 18)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_19",
+            "clean_name": "Morgan Circular Substructure (Bit 19)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_21",
+            "clean_name": "Morgan Circular Substructure (Bit 21)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_22",
+            "clean_name": "Morgan Circular Substructure (Bit 22)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_23",
+            "clean_name": "Morgan Circular Substructure (Bit 23)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_24",
+            "clean_name": "Morgan Circular Substructure (Bit 24)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_25",
+            "clean_name": "Morgan Circular Substructure (Bit 25)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_27",
+            "clean_name": "Morgan Circular Substructure (Bit 27)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_28",
+            "clean_name": "Morgan Circular Substructure (Bit 28)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_29",
+            "clean_name": "Morgan Circular Substructure (Bit 29)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_30",
+            "clean_name": "Morgan Circular Substructure (Bit 30)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_31",
+            "clean_name": "Morgan Circular Substructure (Bit 31)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_32",
+            "clean_name": "Morgan Circular Substructure (Bit 32)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_33",
+            "clean_name": "Morgan Circular Substructure (Bit 33)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_34",
+            "clean_name": "Morgan Circular Substructure (Bit 34)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_36",
+            "clean_name": "Morgan Circular Substructure (Bit 36)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_37",
+            "clean_name": "Morgan Circular Substructure (Bit 37)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_39",
+            "clean_name": "Morgan Circular Substructure (Bit 39)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_43",
+            "clean_name": "Morgan Circular Substructure (Bit 43)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_44",
+            "clean_name": "Morgan Circular Substructure (Bit 44)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_45",
+            "clean_name": "Morgan Circular Substructure (Bit 45)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_46",
+            "clean_name": "Morgan Circular Substructure (Bit 46)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_49",
+            "clean_name": "Morgan Circular Substructure (Bit 49)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_51",
+            "clean_name": "Morgan Circular Substructure (Bit 51)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_54",
+            "clean_name": "Morgan Circular Substructure (Bit 54)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_56",
+            "clean_name": "Morgan Circular Substructure (Bit 56)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_60",
+            "clean_name": "Morgan Circular Substructure (Bit 60)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_61",
+            "clean_name": "Morgan Circular Substructure (Bit 61)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_64",
+            "clean_name": "Morgan Circular Substructure (Bit 64)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_65",
+            "clean_name": "Morgan Circular Substructure (Bit 65)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_68",
+            "clean_name": "Morgan Circular Substructure (Bit 68)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_70",
+            "clean_name": "Morgan Circular Substructure (Bit 70)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_76",
+            "clean_name": "Morgan Circular Substructure (Bit 76)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_77",
+            "clean_name": "Morgan Circular Substructure (Bit 77)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_80",
+            "clean_name": "Morgan Circular Substructure (Bit 80)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_81",
+            "clean_name": "Morgan Circular Substructure (Bit 81)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_83",
+            "clean_name": "Morgan Circular Substructure (Bit 83)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_85",
+            "clean_name": "Morgan Circular Substructure (Bit 85)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_86",
+            "clean_name": "Morgan Circular Substructure (Bit 86)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_89",
+            "clean_name": "Morgan Circular Substructure (Bit 89)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_91",
+            "clean_name": "Morgan Circular Substructure (Bit 91)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_92",
+            "clean_name": "Morgan Circular Substructure (Bit 92)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_97",
+            "clean_name": "Morgan Circular Substructure (Bit 97)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_98",
+            "clean_name": "Morgan Circular Substructure (Bit 98)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_101",
+            "clean_name": "Morgan Circular Substructure (Bit 101)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_102",
+            "clean_name": "Morgan Circular Substructure (Bit 102)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_103",
+            "clean_name": "Morgan Circular Substructure (Bit 103)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_105",
+            "clean_name": "Morgan Circular Substructure (Bit 105)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_107",
+            "clean_name": "Morgan Circular Substructure (Bit 107)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_110",
+            "clean_name": "Morgan Circular Substructure (Bit 110)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_113",
+            "clean_name": "Morgan Circular Substructure (Bit 113)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_115",
+            "clean_name": "Morgan Circular Substructure (Bit 115)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_118",
+            "clean_name": "Morgan Circular Substructure (Bit 118)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_121",
+            "clean_name": "Morgan Circular Substructure (Bit 121)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_125",
+            "clean_name": "Morgan Circular Substructure (Bit 125)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_127",
+            "clean_name": "Morgan Circular Substructure (Bit 127)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_128",
+            "clean_name": "Morgan Circular Substructure (Bit 128)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_132",
+            "clean_name": "Morgan Circular Substructure (Bit 132)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_133",
+            "clean_name": "Morgan Circular Substructure (Bit 133)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_134",
+            "clean_name": "Morgan Circular Substructure (Bit 134)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_135",
+            "clean_name": "Morgan Circular Substructure (Bit 135)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_138",
+            "clean_name": "Morgan Circular Substructure (Bit 138)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_140",
+            "clean_name": "Morgan Circular Substructure (Bit 140)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_141",
+            "clean_name": "Morgan Circular Substructure (Bit 141)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_142",
+            "clean_name": "Morgan Circular Substructure (Bit 142)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_144",
+            "clean_name": "Morgan Circular Substructure (Bit 144)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_149",
+            "clean_name": "Morgan Circular Substructure (Bit 149)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_150",
+            "clean_name": "Morgan Circular Substructure (Bit 150)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_151",
+            "clean_name": "Morgan Circular Substructure (Bit 151)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_152",
+            "clean_name": "Morgan Circular Substructure (Bit 152)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_153",
+            "clean_name": "Morgan Circular Substructure (Bit 153)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_154",
+            "clean_name": "Morgan Circular Substructure (Bit 154)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_155",
+            "clean_name": "Morgan Circular Substructure (Bit 155)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_156",
+            "clean_name": "Morgan Circular Substructure (Bit 156)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_157",
+            "clean_name": "Morgan Circular Substructure (Bit 157)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_159",
+            "clean_name": "Morgan Circular Substructure (Bit 159)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_162",
+            "clean_name": "Morgan Circular Substructure (Bit 162)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_164",
+            "clean_name": "Morgan Circular Substructure (Bit 164)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_165",
+            "clean_name": "Morgan Circular Substructure (Bit 165)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_166",
+            "clean_name": "Morgan Circular Substructure (Bit 166)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_168",
+            "clean_name": "Morgan Circular Substructure (Bit 168)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_169",
+            "clean_name": "Morgan Circular Substructure (Bit 169)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_170",
+            "clean_name": "Morgan Circular Substructure (Bit 170)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_172",
+            "clean_name": "Morgan Circular Substructure (Bit 172)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_173",
+            "clean_name": "Morgan Circular Substructure (Bit 173)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_174",
+            "clean_name": "Morgan Circular Substructure (Bit 174)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_175",
+            "clean_name": "Morgan Circular Substructure (Bit 175)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_177",
+            "clean_name": "Morgan Circular Substructure (Bit 177)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_178",
+            "clean_name": "Morgan Circular Substructure (Bit 178)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_180",
+            "clean_name": "Morgan Circular Substructure (Bit 180)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_182",
+            "clean_name": "Morgan Circular Substructure (Bit 182)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_185",
+            "clean_name": "Morgan Circular Substructure (Bit 185)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_189",
+            "clean_name": "Morgan Circular Substructure (Bit 189)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_193",
+            "clean_name": "Morgan Circular Substructure (Bit 193)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_196",
+            "clean_name": "Morgan Circular Substructure (Bit 196)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_198",
+            "clean_name": "Morgan Circular Substructure (Bit 198)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_199",
+            "clean_name": "Morgan Circular Substructure (Bit 199)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_200",
+            "clean_name": "Morgan Circular Substructure (Bit 200)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_201",
+            "clean_name": "Morgan Circular Substructure (Bit 201)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_203",
+            "clean_name": "Morgan Circular Substructure (Bit 203)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_204",
+            "clean_name": "Morgan Circular Substructure (Bit 204)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_206",
+            "clean_name": "Morgan Circular Substructure (Bit 206)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_207",
+            "clean_name": "Morgan Circular Substructure (Bit 207)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_209",
+            "clean_name": "Morgan Circular Substructure (Bit 209)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_210",
+            "clean_name": "Morgan Circular Substructure (Bit 210)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_212",
+            "clean_name": "Morgan Circular Substructure (Bit 212)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_213",
+            "clean_name": "Morgan Circular Substructure (Bit 213)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_215",
+            "clean_name": "Morgan Circular Substructure (Bit 215)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_216",
+            "clean_name": "Morgan Circular Substructure (Bit 216)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_217",
+            "clean_name": "Morgan Circular Substructure (Bit 217)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_222",
+            "clean_name": "Morgan Circular Substructure (Bit 222)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_226",
+            "clean_name": "Morgan Circular Substructure (Bit 226)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_227",
+            "clean_name": "Morgan Circular Substructure (Bit 227)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_229",
+            "clean_name": "Morgan Circular Substructure (Bit 229)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_231",
+            "clean_name": "Morgan Circular Substructure (Bit 231)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_232",
+            "clean_name": "Morgan Circular Substructure (Bit 232)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_235",
+            "clean_name": "Morgan Circular Substructure (Bit 235)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_236",
+            "clean_name": "Morgan Circular Substructure (Bit 236)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_238",
+            "clean_name": "Morgan Circular Substructure (Bit 238)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_240",
+            "clean_name": "Morgan Circular Substructure (Bit 240)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_242",
+            "clean_name": "Morgan Circular Substructure (Bit 242)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_243",
+            "clean_name": "Morgan Circular Substructure (Bit 243)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_244",
+            "clean_name": "Morgan Circular Substructure (Bit 244)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_246",
+            "clean_name": "Morgan Circular Substructure (Bit 246)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_247",
+            "clean_name": "Morgan Circular Substructure (Bit 247)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_248",
+            "clean_name": "Morgan Circular Substructure (Bit 248)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_250",
+            "clean_name": "Morgan Circular Substructure (Bit 250)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_255",
+            "clean_name": "Morgan Circular Substructure (Bit 255)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_256",
+            "clean_name": "Morgan Circular Substructure (Bit 256)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_259",
+            "clean_name": "Morgan Circular Substructure (Bit 259)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_261",
+            "clean_name": "Morgan Circular Substructure (Bit 261)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_264",
+            "clean_name": "Morgan Circular Substructure (Bit 264)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_265",
+            "clean_name": "Morgan Circular Substructure (Bit 265)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_266",
+            "clean_name": "Morgan Circular Substructure (Bit 266)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_268",
+            "clean_name": "Morgan Circular Substructure (Bit 268)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_270",
+            "clean_name": "Morgan Circular Substructure (Bit 270)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_272",
+            "clean_name": "Morgan Circular Substructure (Bit 272)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_274",
+            "clean_name": "Morgan Circular Substructure (Bit 274)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_275",
+            "clean_name": "Morgan Circular Substructure (Bit 275)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_276",
+            "clean_name": "Morgan Circular Substructure (Bit 276)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_277",
+            "clean_name": "Morgan Circular Substructure (Bit 277)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_278",
+            "clean_name": "Morgan Circular Substructure (Bit 278)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_279",
+            "clean_name": "Morgan Circular Substructure (Bit 279)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_281",
+            "clean_name": "Morgan Circular Substructure (Bit 281)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_282",
+            "clean_name": "Morgan Circular Substructure (Bit 282)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_283",
+            "clean_name": "Morgan Circular Substructure (Bit 283)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_284",
+            "clean_name": "Morgan Circular Substructure (Bit 284)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_286",
+            "clean_name": "Morgan Circular Substructure (Bit 286)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_288",
+            "clean_name": "Morgan Circular Substructure (Bit 288)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_292",
+            "clean_name": "Morgan Circular Substructure (Bit 292)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_293",
+            "clean_name": "Morgan Circular Substructure (Bit 293)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_295",
+            "clean_name": "Morgan Circular Substructure (Bit 295)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_296",
+            "clean_name": "Morgan Circular Substructure (Bit 296)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_298",
+            "clean_name": "Morgan Circular Substructure (Bit 298)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_299",
+            "clean_name": "Morgan Circular Substructure (Bit 299)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_300",
+            "clean_name": "Morgan Circular Substructure (Bit 300)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_301",
+            "clean_name": "Morgan Circular Substructure (Bit 301)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_303",
+            "clean_name": "Morgan Circular Substructure (Bit 303)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_305",
+            "clean_name": "Morgan Circular Substructure (Bit 305)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_306",
+            "clean_name": "Morgan Circular Substructure (Bit 306)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_308",
+            "clean_name": "Morgan Circular Substructure (Bit 308)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_309",
+            "clean_name": "Morgan Circular Substructure (Bit 309)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_311",
+            "clean_name": "Morgan Circular Substructure (Bit 311)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_312",
+            "clean_name": "Morgan Circular Substructure (Bit 312)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_320",
+            "clean_name": "Morgan Circular Substructure (Bit 320)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_321",
+            "clean_name": "Morgan Circular Substructure (Bit 321)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_322",
+            "clean_name": "Morgan Circular Substructure (Bit 322)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_324",
+            "clean_name": "Morgan Circular Substructure (Bit 324)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_327",
+            "clean_name": "Morgan Circular Substructure (Bit 327)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_331",
+            "clean_name": "Morgan Circular Substructure (Bit 331)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_332",
+            "clean_name": "Morgan Circular Substructure (Bit 332)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_333",
+            "clean_name": "Morgan Circular Substructure (Bit 333)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_334",
+            "clean_name": "Morgan Circular Substructure (Bit 334)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_335",
+            "clean_name": "Morgan Circular Substructure (Bit 335)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_336",
+            "clean_name": "Morgan Circular Substructure (Bit 336)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_339",
+            "clean_name": "Morgan Circular Substructure (Bit 339)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_343",
+            "clean_name": "Morgan Circular Substructure (Bit 343)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_344",
+            "clean_name": "Morgan Circular Substructure (Bit 344)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_345",
+            "clean_name": "Morgan Circular Substructure (Bit 345)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_348",
+            "clean_name": "Morgan Circular Substructure (Bit 348)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_352",
+            "clean_name": "Morgan Circular Substructure (Bit 352)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_353",
+            "clean_name": "Morgan Circular Substructure (Bit 353)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_354",
+            "clean_name": "Morgan Circular Substructure (Bit 354)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_355",
+            "clean_name": "Morgan Circular Substructure (Bit 355)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_357",
+            "clean_name": "Morgan Circular Substructure (Bit 357)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_358",
+            "clean_name": "Morgan Circular Substructure (Bit 358)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_360",
+            "clean_name": "Morgan Circular Substructure (Bit 360)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_362",
+            "clean_name": "Morgan Circular Substructure (Bit 362)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_363",
+            "clean_name": "Morgan Circular Substructure (Bit 363)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_364",
+            "clean_name": "Morgan Circular Substructure (Bit 364)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_366",
+            "clean_name": "Morgan Circular Substructure (Bit 366)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_367",
+            "clean_name": "Morgan Circular Substructure (Bit 367)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_368",
+            "clean_name": "Morgan Circular Substructure (Bit 368)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_372",
+            "clean_name": "Morgan Circular Substructure (Bit 372)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_376",
+            "clean_name": "Morgan Circular Substructure (Bit 376)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_377",
+            "clean_name": "Morgan Circular Substructure (Bit 377)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_379",
+            "clean_name": "Morgan Circular Substructure (Bit 379)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_380",
+            "clean_name": "Morgan Circular Substructure (Bit 380)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_381",
+            "clean_name": "Morgan Circular Substructure (Bit 381)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_382",
+            "clean_name": "Morgan Circular Substructure (Bit 382)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_384",
+            "clean_name": "Morgan Circular Substructure (Bit 384)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_385",
+            "clean_name": "Morgan Circular Substructure (Bit 385)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_387",
+            "clean_name": "Morgan Circular Substructure (Bit 387)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_391",
+            "clean_name": "Morgan Circular Substructure (Bit 391)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_394",
+            "clean_name": "Morgan Circular Substructure (Bit 394)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_395",
+            "clean_name": "Morgan Circular Substructure (Bit 395)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_398",
+            "clean_name": "Morgan Circular Substructure (Bit 398)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_401",
+            "clean_name": "Morgan Circular Substructure (Bit 401)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_406",
+            "clean_name": "Morgan Circular Substructure (Bit 406)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_407",
+            "clean_name": "Morgan Circular Substructure (Bit 407)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_408",
+            "clean_name": "Morgan Circular Substructure (Bit 408)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_409",
+            "clean_name": "Morgan Circular Substructure (Bit 409)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_411",
+            "clean_name": "Morgan Circular Substructure (Bit 411)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_413",
+            "clean_name": "Morgan Circular Substructure (Bit 413)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_414",
+            "clean_name": "Morgan Circular Substructure (Bit 414)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_418",
+            "clean_name": "Morgan Circular Substructure (Bit 418)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_421",
+            "clean_name": "Morgan Circular Substructure (Bit 421)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_422",
+            "clean_name": "Morgan Circular Substructure (Bit 422)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_423",
+            "clean_name": "Morgan Circular Substructure (Bit 423)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_425",
+            "clean_name": "Morgan Circular Substructure (Bit 425)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_427",
+            "clean_name": "Morgan Circular Substructure (Bit 427)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_428",
+            "clean_name": "Morgan Circular Substructure (Bit 428)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_430",
+            "clean_name": "Morgan Circular Substructure (Bit 430)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_431",
+            "clean_name": "Morgan Circular Substructure (Bit 431)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_433",
+            "clean_name": "Morgan Circular Substructure (Bit 433)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_436",
+            "clean_name": "Morgan Circular Substructure (Bit 436)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_437",
+            "clean_name": "Morgan Circular Substructure (Bit 437)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_438",
+            "clean_name": "Morgan Circular Substructure (Bit 438)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_439",
+            "clean_name": "Morgan Circular Substructure (Bit 439)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_440",
+            "clean_name": "Morgan Circular Substructure (Bit 440)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_444",
+            "clean_name": "Morgan Circular Substructure (Bit 444)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_445",
+            "clean_name": "Morgan Circular Substructure (Bit 445)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_446",
+            "clean_name": "Morgan Circular Substructure (Bit 446)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_447",
+            "clean_name": "Morgan Circular Substructure (Bit 447)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_448",
+            "clean_name": "Morgan Circular Substructure (Bit 448)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_449",
+            "clean_name": "Morgan Circular Substructure (Bit 449)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_450",
+            "clean_name": "Morgan Circular Substructure (Bit 450)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_455",
+            "clean_name": "Morgan Circular Substructure (Bit 455)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_456",
+            "clean_name": "Morgan Circular Substructure (Bit 456)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_457",
+            "clean_name": "Morgan Circular Substructure (Bit 457)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_458",
+            "clean_name": "Morgan Circular Substructure (Bit 458)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_460",
+            "clean_name": "Morgan Circular Substructure (Bit 460)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_461",
+            "clean_name": "Morgan Circular Substructure (Bit 461)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_463",
+            "clean_name": "Morgan Circular Substructure (Bit 463)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_464",
+            "clean_name": "Morgan Circular Substructure (Bit 464)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_465",
+            "clean_name": "Morgan Circular Substructure (Bit 465)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_466",
+            "clean_name": "Morgan Circular Substructure (Bit 466)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_469",
+            "clean_name": "Morgan Circular Substructure (Bit 469)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_471",
+            "clean_name": "Morgan Circular Substructure (Bit 471)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_472",
+            "clean_name": "Morgan Circular Substructure (Bit 472)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_474",
+            "clean_name": "Morgan Circular Substructure (Bit 474)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_475",
+            "clean_name": "Morgan Circular Substructure (Bit 475)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_476",
+            "clean_name": "Morgan Circular Substructure (Bit 476)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_478",
+            "clean_name": "Morgan Circular Substructure (Bit 478)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_480",
+            "clean_name": "Morgan Circular Substructure (Bit 480)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_482",
+            "clean_name": "Morgan Circular Substructure (Bit 482)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_483",
+            "clean_name": "Morgan Circular Substructure (Bit 483)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_485",
+            "clean_name": "Morgan Circular Substructure (Bit 485)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_487",
+            "clean_name": "Morgan Circular Substructure (Bit 487)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_489",
+            "clean_name": "Morgan Circular Substructure (Bit 489)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_493",
+            "clean_name": "Morgan Circular Substructure (Bit 493)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_494",
+            "clean_name": "Morgan Circular Substructure (Bit 494)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_496",
+            "clean_name": "Morgan Circular Substructure (Bit 496)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_497",
+            "clean_name": "Morgan Circular Substructure (Bit 497)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_499",
+            "clean_name": "Morgan Circular Substructure (Bit 499)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_501",
+            "clean_name": "Morgan Circular Substructure (Bit 501)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_503",
+            "clean_name": "Morgan Circular Substructure (Bit 503)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_506",
+            "clean_name": "Morgan Circular Substructure (Bit 506)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_507",
+            "clean_name": "Morgan Circular Substructure (Bit 507)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_509",
+            "clean_name": "Morgan Circular Substructure (Bit 509)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_510",
+            "clean_name": "Morgan Circular Substructure (Bit 510)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        },
+        {
+            "raw_name": "Morgan_Bit_511",
+            "clean_name": "Morgan Circular Substructure (Bit 511)",
+            "mean_abs_shap": 0.0,
+            "relative_pct": 0.0
+        }
+    ]
+}
