@@ -13,7 +13,6 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
-import plotly.figure_factory as ff
 
 
 def load_metadata(filepath: str) -> Optional[Dict[str, Any]]:
@@ -136,16 +135,19 @@ def render_performance_page():
         cm = test_metrics.get("confusion_matrix")
         if cm:
             z = np.array(cm)
-            x_labels = ["Pred: Low", "Pred: High"]
-            y_labels = ["Actual: Low", "Actual: High"]
+            x_labels = ["Predicted Low", "Predicted High"]
+            y_labels = ["Actual Low", "Actual High"]
 
-            fig_cm = ff.create_annotated_heatmap(
+            fig_cm = go.Figure(data=go.Heatmap(
                 z=z,
                 x=x_labels,
                 y=y_labels,
+                text=z.astype(str).tolist(),
+                texttemplate="%{text}",
+                textfont=dict(size=16),
                 colorscale="Blues",
                 showscale=False
-            )
+            ))
             fig_cm.update_layout(
                 paper_bgcolor="#0b1120",
                 plot_bgcolor="#0b1120",
