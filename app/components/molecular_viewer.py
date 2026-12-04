@@ -57,7 +57,7 @@ def build_cached_3d_assets(smiles: str) -> Tuple[bool, str, Optional[str], str]:
     return True, canonical_smiles, (mol_block if ok_3d else None), svg_2d
 
 
-def render_overview_3d_viewer(smiles: str, height: int = 340) -> None:
+def render_overview_3d_viewer(smiles: str, height: int = 415) -> None:
     """
     Renders the interactive 3Dmol.js conformer viewer with automatic 2D RDKit SVG fallback
     if 3Dmol.js is unreachable or conformer generation fails.
@@ -69,8 +69,8 @@ def render_overview_3d_viewer(smiles: str, height: int = 340) -> None:
         height=height,
         fallback_svg=fallback_svg,
     )
-    components.html(viewer_html, height=height + 12)
-    st.caption("Drag to rotate · Scroll to zoom · Transparent paper ground")
+    components.html(viewer_html, height=height + 4)
+    st.caption("Drag to rotate · Scroll to zoom")
 
 
 def render_svg_frame(svg_text: Optional[str], height: int = 310, max_width: str = "420px") -> None:

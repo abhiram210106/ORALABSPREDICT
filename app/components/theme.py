@@ -44,6 +44,7 @@ THEME_CSS = """
     --oap-accent: #0F5C5C;
     --oap-high: #2F6B4F;
     --oap-low: #B2412E;
+    --primary-color: #0F5C5C;
     --oap-serif: 'Source Serif 4', Georgia, Cambria, 'Times New Roman', serif;
     --oap-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --oap-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -56,6 +57,24 @@ html, body, .stApp, [class*="css"] {
     font-size: 16px;
     line-height: 1.55;
     font-variant-numeric: tabular-nums;
+    letter-spacing: normal;
+    accent-color: var(--oap-accent);
+}
+
+a, a:visited {
+    color: var(--oap-accent) !important;
+}
+
+[data-testid="stSpinner"] i,
+[data-testid="stSpinner"] svg,
+[data-testid="stSpinner"] > div > div {
+    border-top-color: var(--oap-accent) !important;
+    color: var(--oap-accent) !important;
+}
+
+[data-testid="InputInstructions"] {
+    color: var(--oap-muted) !important;
+    font-size: 12px !important;
 }
 
 /* Main container width & spacing scale (8px multiples), clearing top navbar */
@@ -68,21 +87,46 @@ html, body, .stApp, [class*="css"] {
     padding-right: 1.5rem !important;
 }
 
-/* Top header & navigation bar */
+/* Top header & navigation bar: subtle accent underline instead of heavy pill box */
 header[data-testid="stHeader"] {
     background-color: var(--oap-bg) !important;
     border-bottom: 1px solid var(--oap-border) !important;
 }
 
-[data-testid="stTopNavLink"] {
+[data-testid="stTopNavLinkContainer"] {
+    background: transparent !important;
+}
+
+[data-testid="stTopNavLink"],
+[data-testid="stTopNavLink"]:hover,
+[data-testid="stTopNavLink"]:focus,
+[data-testid="stTopNavLink"][aria-current="page"] {
     font-family: var(--oap-sans) !important;
     font-size: 0.92rem !important;
     font-weight: 500 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border-radius: 0 !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    box-shadow: none !important;
+    padding: 6px 4px !important;
+    margin: 0 10px !important;
     color: var(--oap-muted) !important;
 }
 
-[data-testid="stTopNavLink"][aria-current="page"],
-[data-testid="stTopNavLink"]:hover {
+[data-testid="stTopNavLink"]:hover,
+[data-testid="stTopNavLink"]:hover * {
+    color: var(--oap-accent) !important;
+}
+
+[data-testid="stTopNavLink"][aria-current="page"] {
+    color: var(--oap-accent) !important;
+    border-bottom: 2px solid var(--oap-accent) !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stTopNavLink"][aria-current="page"] * {
     color: var(--oap-accent) !important;
 }
 
@@ -223,13 +267,21 @@ hr, .oap-hr {
 
 .stButton > button[kind^="secondary"]:hover,
 [data-testid^="stBaseButton-secondary"]:hover,
-[data-testid="stFormSubmitButton"] > button[kind^="secondary"]:hover {
+[data-testid="stFormSubmitButton"] > button[kind^="secondary"]:hover,
+.stButton > button[kind^="secondary"]:focus,
+[data-testid^="stBaseButton-secondary"]:focus {
     background: #EFECE4 !important;
     border-color: var(--oap-accent) !important;
     color: var(--oap-accent) !important;
+    box-shadow: none !important;
 }
 
 /* Text input & select boxes */
+.stTextInput > div > div {
+    border-color: var(--oap-border) !important;
+    box-shadow: none !important;
+}
+
 .stTextInput > div > div > input {
     background-color: var(--oap-surface) !important;
     color: var(--oap-ink) !important;
@@ -238,6 +290,7 @@ hr, .oap-hr {
     font-family: var(--oap-mono) !important;
     font-size: 0.95rem !important;
     padding: 0.55rem 0.75rem !important;
+    box-shadow: none !important;
 }
 
 .stTextInput > div > div > input:focus {
@@ -249,6 +302,32 @@ hr, .oap-hr {
     background-color: var(--oap-surface) !important;
     border-color: var(--oap-border) !important;
     border-radius: 4px !important;
+    box-shadow: none !important;
+}
+
+/* Segmented control: teal active border/text, wrap cleanly at 800px */
+[data-baseweb="button-group"] {
+    flex-wrap: wrap !important;
+    width: 100% !important;
+}
+
+[data-baseweb="button-group"] button {
+    font-family: var(--oap-sans) !important;
+    font-size: 0.88rem !important;
+    color: var(--oap-ink) !important;
+    border-color: var(--oap-border) !important;
+}
+
+[data-baseweb="button-group"] button[aria-checked="true"],
+[data-baseweb="button-group"] button[aria-pressed="true"] {
+    color: var(--oap-accent) !important;
+    border-color: var(--oap-accent) !important;
+    background-color: #EBF2F1 !important;
+}
+
+.st-key-overview_3d_selector [data-baseweb="button-group"] button {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
 }
 
 /* Tabs */
@@ -324,7 +403,8 @@ hr, .oap-hr {
 }
 
 .oap-stat-cell .oap-label {
-    min-height: 2.35em;
+    min-height: 1.4em;
+    white-space: nowrap;
 }
 
 .oap-stat-cell:first-child {
@@ -337,12 +417,13 @@ hr, .oap-hr {
 }
 
 .oap-stat-val {
-    font-family: var(--oap-mono);
+    font-family: var(--oap-sans);
     font-variant-numeric: tabular-nums;
-    font-size: 1.35rem;
+    letter-spacing: normal;
+    font-size: 1.45rem;
     font-weight: 600;
     color: var(--oap-ink);
-    margin-top: 4px;
+    margin-top: 2px;
     line-height: 1.2;
 }
 
@@ -356,6 +437,21 @@ hr, .oap-hr {
     }
     .oap-stat-strip--eight .oap-stat-cell:nth-child(4n+1) {
         padding-left: 0;
+    }
+    .oap-stat-cell .oap-label {
+        white-space: normal;
+        min-height: 2.3em;
+    }
+    [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+    [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+        min-width: 155px !important;
+        flex: 1 1 45% !important;
+    }
+    .st-key-overview_3d_selector [data-baseweb="button-group"] button {
+        flex: 1 1 46% !important;
     }
 }
 
@@ -397,11 +493,12 @@ hr, .oap-hr {
 }
 
 .oap-step-num {
-    font-family: var(--oap-mono);
+    font-family: var(--oap-sans);
+    font-variant-numeric: tabular-nums;
     font-size: 12px;
     font-weight: 600;
     color: var(--oap-accent);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
 }
 
 .oap-step-title {
@@ -465,9 +562,10 @@ hr, .oap-hr {
 }
 
 .oap-prob-big {
-    font-family: var(--oap-mono);
+    font-family: var(--oap-sans);
     font-variant-numeric: tabular-nums;
-    font-size: 1.85rem;
+    letter-spacing: normal;
+    font-size: 2rem;
     font-weight: 600;
     color: var(--oap-ink);
     line-height: 1.1;
@@ -599,8 +697,9 @@ hr, .oap-hr {
 .oap-table th.num,
 .oap-table td.num {
     text-align: right;
-    font-family: var(--oap-mono);
+    font-family: var(--oap-sans);
     font-variant-numeric: tabular-nums;
+    letter-spacing: normal;
     white-space: nowrap;
 }
 
@@ -615,6 +714,14 @@ hr, .oap-hr {
     font-size: 0.84rem;
 }
 
+.oap-table td.bit-id {
+    font-family: var(--oap-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+    font-size: 0.84rem;
+}
+
 .oap-table td.best {
     font-weight: 700;
     color: var(--oap-ink);
@@ -625,16 +732,16 @@ hr, .oap-hr {
     font-weight: 600;
 }
 
-/* Equal-height side panel */
+/* Equal-height side panel beside Confusion Matrix */
 .oap-panel-box {
     background: var(--oap-surface);
     border: 1px solid var(--oap-border);
     border-radius: 4px;
-    padding: 18px 20px;
+    padding: 20px 22px;
     min-height: 360px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
 }
 
 /* Footer */
@@ -770,7 +877,9 @@ def render_scientific_table(
             align_cls = "num" if col.get("align") == "right" else "txt"
             classes = [align_cls]
             if fmt == "mono":
-                classes.append("mono")
+                classes = ["txt", "mono"] if align_cls == "txt" else ["bit-id"]
+            elif fmt in ("score4", "signed4", "pct2", "num_text"):
+                classes = ["num"]
 
             raw_val = row.get(key, "")
             is_best = False

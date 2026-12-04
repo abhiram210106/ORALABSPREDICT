@@ -117,10 +117,10 @@ def render_about_page() -> None:
     ]
     dataset_cols = [
         {"key": "dataset", "label": "Dataset", "width": "22%", "align": "left", "fmt": "text"},
-        {"key": "source", "label": "Source", "width": "24%", "align": "left", "fmt": "mono"},
-        {"key": "total", "label": "Total", "width": "10%", "align": "right", "fmt": "mono"},
-        {"key": "low", "label": "Low (0)", "width": "11%", "align": "right", "fmt": "mono"},
-        {"key": "high", "label": "High (1)", "width": "11%", "align": "right", "fmt": "mono"},
+        {"key": "source", "label": "Source", "width": "24%", "align": "left", "fmt": "text"},
+        {"key": "total", "label": "Total", "width": "10%", "align": "right", "fmt": "num_text"},
+        {"key": "low", "label": "Low (0)", "width": "11%", "align": "right", "fmt": "num_text"},
+        {"key": "high", "label": "High (1)", "width": "11%", "align": "right", "fmt": "num_text"},
         {"key": "definition", "label": "Target Label", "width": "22%", "align": "left", "fmt": "text"},
     ]
     render_scientific_table(dataset_rows, dataset_cols)

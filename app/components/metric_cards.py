@@ -19,39 +19,39 @@ def render_prediction_badge(prediction_data: Dict[str, Any], endpoint_name: str)
     """
     Renders a single prediction result card showing endpoint small-caps header,
     serif verdict word with semantic color + text label, large tabular probability,
-    solid single-color horizontal bar, and model/threshold metadata line.
+    short dataset-consistent definition line, single-color horizontal bar, and
+    model/threshold metadata footer.
     """
     is_high = prediction_data.get("prediction_class", 0) == 1
     short_label = html.escape(str(prediction_data.get("short_label", "Unknown")))
-    full_label = html.escape(str(prediction_data.get("label", "")))
     prob_high = float(prediction_data.get("probability_high", 0.5))
     prob_low = float(prediction_data.get("probability_low", 0.5))
     model_name = html.escape(str(prediction_data.get("model_name", "CatBoost")))
 
     accent_color = PALETTE["high"] if is_high else PALETTE["low"]
-    class_tag = "Class 1 &middot; High" if is_high else "Class 0 &middot; Low"
+    primary_pct = round((prob_high if is_high else prob_low) * 100.0, 1)
 
-    pct_high = round(prob_high * 100.0, 1)
-    pct_low = round(prob_low * 100.0, 1)
-    primary_pct = pct_high if is_high else pct_low
+    is_hia = "Intestinal" in endpoint_name or "HIA" in endpoint_name
+    if is_hia:
+        definition_line = "Absorbed fraction at least 30%" if is_high else "Absorbed fraction below 30%"
+    else:
+        definition_line = "Bioavailability at least 30%" if is_high else "Bioavailability below 30%"
 
     card_html = (
         f'<div class="oap-pred-card" style="border-top: 3px solid {accent_color};">'
         f'<div class="oap-pred-header">'
         f'<span class="oap-label">{html.escape(endpoint_name)}</span>'
-        f'<span class="oap-label" style="color: {accent_color};">{class_tag}</span>'
         f'</div>'
         f'<div class="oap-verdict-row">'
         f'<span class="oap-verdict-word" style="color: {accent_color};">{short_label}</span>'
         f'<span class="oap-prob-big">{primary_pct:.1f}%</span>'
         f'</div>'
-        f'<div class="oap-pred-sub">{full_label}</div>'
+        f'<div class="oap-pred-sub">{definition_line}</div>'
         f'<div class="oap-bar-track">'
-        f'<div class="oap-bar-fill" style="width: {pct_high:.1f}%; background: {accent_color};"></div>'
+        f'<div class="oap-bar-fill" style="width: {primary_pct:.1f}%; background: {accent_color};"></div>'
         f'</div>'
         f'<div class="oap-pred-meta">'
-        f'<span>Model: <strong style="color: {PALETTE["ink"]};">{model_name}</strong> &middot; Threshold: <span class="oap-num">0.50</span></span>'
-        f'<span class="oap-num">High {pct_high:.1f}% &middot; Low {pct_low:.1f}%</span>'
+        f'<span>Model: <strong style="color: {PALETTE["ink"]};">{model_name}</strong> &middot; Threshold: 0.50</span>'
         f'</div>'
         f'</div>'
     )

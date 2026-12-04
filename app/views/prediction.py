@@ -121,16 +121,18 @@ def render_prediction_page(
             )
 
     render_html_block('<div class="oap-label" style="margin: 6px 0 6px 0;">Examples</div>')
-    chip_cols = st.columns([0.9, 1.25, 0.9, 1.0, 0.85, 1.05, 1.25])
-    for col, (chip_name, chip_smiles) in zip(chip_cols, EXAMPLE_CHIPS):
-        with col:
-            st.button(
-                chip_name,
-                key=f"chip_{chip_name}",
-                on_click=_select_example_chip,
-                args=(chip_smiles,),
-                use_container_width=True,
-            )
+    for row_start in range(0, len(EXAMPLE_CHIPS), 4):
+        row_items = EXAMPLE_CHIPS[row_start : row_start + 4]
+        chip_cols = st.columns(4, gap="small")
+        for col, (chip_name, chip_smiles) in zip(chip_cols, row_items):
+            with col:
+                st.button(
+                    chip_name,
+                    key=f"chip_{chip_name}",
+                    on_click=_select_example_chip,
+                    args=(chip_smiles,),
+                    use_container_width=True,
+                )
 
     st.markdown("---")
 

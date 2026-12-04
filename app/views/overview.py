@@ -94,7 +94,7 @@ def render_overview_page() -> None:
             f'<div class="oap-stat-val">{feature_count}</div>'
             '</div>'
             '<div class="oap-stat-cell">'
-            '<div class="oap-label">Models Compared</div>'
+            '<div class="oap-label">Models</div>'
             f'<div class="oap-stat-val">{models_compared}</div>'
             '</div>'
             '<div class="oap-stat-cell">'
@@ -115,14 +115,25 @@ def render_overview_page() -> None:
         sample_map = {s[0]: s[1] for s in OVERVIEW_SAMPLES}
 
         if hasattr(st, "segmented_control"):
-            chosen_name = st.segmented_control(
-                "Sample structure",
-                options=sample_names,
-                default="Paracetamol",
-                key="overview_3d_selector",
-                label_visibility="collapsed",
-                width="stretch",
-            )
+            try:
+                chosen_name = st.segmented_control(
+                    "Sample structure",
+                    options=sample_names,
+                    default="Paracetamol",
+                    key="overview_3d_selector",
+                    label_visibility="collapsed",
+                    width="stretch",
+                    wrap=True,
+                )
+            except TypeError:
+                chosen_name = st.segmented_control(
+                    "Sample structure",
+                    options=sample_names,
+                    default="Paracetamol",
+                    key="overview_3d_selector",
+                    label_visibility="collapsed",
+                    width="stretch",
+                )
             if not chosen_name:
                 chosen_name = "Paracetamol"
         else:
@@ -135,7 +146,7 @@ def render_overview_page() -> None:
             )
 
         selected_smiles = sample_map.get(chosen_name, OVERVIEW_SAMPLES[1][1])
-        render_overview_3d_viewer(selected_smiles, height=340)
+        render_overview_3d_viewer(selected_smiles, height=420)
 
     render_html_block(
         '<div style="margin-top: 24px;">'

@@ -426,8 +426,17 @@ def get_3dmol_html(
                     showFallback2D();
                 }}
             }}
+            function load3DMolScript(srcUrl, onFail) {{
+                var s = document.createElement('script');
+                s.src = srcUrl;
+                s.onload = init3DMolViewer;
+                s.onerror = onFail;
+                document.body.appendChild(s);
+            }}
+            load3DMolScript('https://cdn.jsdelivr.net/npm/3dmol/build/3Dmol-min.js', function() {{
+                load3DMolScript('https://3Dmol.org/build/3Dmol-min.js', showFallback2D);
+            }});
         </script>
-        <script src="https://3Dmol.org/build/3Dmol-min.js" onload="init3DMolViewer()" onerror="showFallback2D()"></script>
     </div>
     </body>
     </html>

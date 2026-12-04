@@ -190,7 +190,7 @@ def render_performance_page() -> None:
             text=[f"{v:.4f}" for v in bal_vals],
             textposition="outside",
             cliponaxis=False,
-            textfont=dict(family="IBM Plex Mono, monospace", size=11, color=PALETTE["ink"]),
+            textfont=dict(family="IBM Plex Sans, sans-serif", size=11, color=PALETTE["ink"]),
             hovertemplate="<b>%{x}</b><br>Bal. Acc.: %{y:.4f}<extra></extra>",
         ))
         fig_comp.add_trace(go.Bar(
@@ -201,7 +201,7 @@ def render_performance_page() -> None:
             text=[f"{v:.4f}" for v in f1_vals],
             textposition="outside",
             cliponaxis=False,
-            textfont=dict(family="IBM Plex Mono, monospace", size=11, color=PALETTE["muted"]),
+            textfont=dict(family="IBM Plex Sans, sans-serif", size=11, color=PALETTE["muted"]),
             hovertemplate="<b>%{x}</b><br>F1-Score: %{y:.4f}<extra></extra>",
         ))
 
@@ -223,7 +223,7 @@ def render_performance_page() -> None:
                 gridcolor="#E6E2D8",
                 zeroline=True,
                 zerolinecolor=PALETTE["border"],
-                tickfont=dict(family="IBM Plex Mono, monospace", size=11, color=PALETTE["muted"]),
+                tickfont=dict(family="IBM Plex Sans, sans-serif", size=11, color=PALETTE["muted"]),
             ),
             legend=dict(
                 orientation="h",
@@ -278,7 +278,7 @@ def render_performance_page() -> None:
                         y=y_lbl,
                         text=f"<b>{cnt}</b><br><span style='font-size:12px'>{pct:.1f}%</span>",
                         showarrow=False,
-                        font=dict(family="IBM Plex Mono, monospace", size=16, color=text_color),
+                        font=dict(family="IBM Plex Sans, sans-serif", size=16, color=text_color),
                     ))
 
             style_plotly_figure(fig_cm, height=360, margin=dict(l=90, r=24, t=24, b=64))

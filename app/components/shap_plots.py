@@ -121,7 +121,7 @@ def build_local_shap_figure(explanation: Dict[str, Any], feature_names: Optional
         text=[f"{v:+.3f}" for v in vals],
         textposition="outside",
         cliponaxis=False,
-        textfont=dict(family="IBM Plex Mono, monospace", size=12, color=PALETTE["ink"]),
+        textfont=dict(family="IBM Plex Sans, sans-serif", size=12, color=PALETTE["ink"]),
         hovertemplate="<b>%{y}</b><br>SHAP: %{x:+.4f}<extra></extra>",
     ))
 
@@ -139,7 +139,7 @@ def build_local_shap_figure(explanation: Dict[str, Any], feature_names: Optional
             zeroline=True,
             zerolinecolor=PALETTE["ink"],
             zerolinewidth=1.5,
-            tickfont=dict(family="IBM Plex Mono, monospace", size=11, color=PALETTE["muted"]),
+            tickfont=dict(family="IBM Plex Sans, sans-serif", size=11, color=PALETTE["muted"]),
         ),
         yaxis=dict(
             showgrid=False,
@@ -185,7 +185,7 @@ def render_local_shap_tab(
 
         columns = [
             {"key": "feature", "label": "Feature", "width": "30%", "align": "left", "fmt": "text"},
-            {"key": "value", "label": "Value", "width": "12%", "align": "right", "fmt": "mono"},
+            {"key": "value", "label": "Value", "width": "12%", "align": "right", "fmt": "num_text"},
             {"key": "direction", "label": "Effect", "width": "12%", "align": "left", "fmt": "text"},
             {"key": "shap", "label": "SHAP", "width": "14%", "align": "right", "fmt": "signed4"},
             {"key": "context", "label": "Context", "width": "32%", "align": "left", "fmt": "text"},
@@ -289,7 +289,7 @@ def render_substructures_tab(
             variants = item.get("fragment_variants") or [item.get("fragment_smiles", "")]
             smarts_text = ", ".join(str(v) for v in variants if v)
             atoms_list = item.get("atoms", [])
-            atoms_str = f"[{', '.join(str(a) for a in atoms_list)}] ({len(atoms_list)})"
+            atoms_str = f"{len(atoms_list)}: [{', '.join(str(a) for a in atoms_list)}]"
             table_rows.append({
                 "fragment": motif,
                 "smarts": smarts_text,
@@ -299,9 +299,9 @@ def render_substructures_tab(
             })
 
         columns = [
-            {"key": "fragment", "label": "Fragment", "width": "34%", "align": "left", "fmt": "text"},
-            {"key": "smarts", "label": "SMILES / SMARTS", "width": "22%", "align": "left", "fmt": "mono"},
-            {"key": "atoms", "label": "Atoms", "width": "20%", "align": "left", "fmt": "mono"},
+            {"key": "fragment", "label": "Fragment", "width": "31%", "align": "left", "fmt": "text"},
+            {"key": "smarts", "label": "SMILES / SMARTS", "width": "21%", "align": "left", "fmt": "mono"},
+            {"key": "atoms", "label": "Atoms", "width": "24%", "align": "left", "fmt": "text"},
             {"key": "bit", "label": "Bit", "width": "11%", "align": "right", "fmt": "mono"},
             {"key": "shap", "label": "SHAP", "width": "13%", "align": "right", "fmt": "signed4"},
         ]

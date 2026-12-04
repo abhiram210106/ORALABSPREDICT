@@ -88,11 +88,11 @@ def _relevant_pharmacological_notes(top15_raw: set) -> List[Dict[str, str]]:
             ),
         })
 
-    if top15_raw & {"MolWt", "Mordred_C1SP3", "Mordred_apol", "Mordred_nAtom", "MolMR", "LabuteASA"}:
+    if top15_raw & {"MolWt", "Mordred_C1SP3", "Mordred_nAtom"}:
         notes.append({
             "title": "Molecular Size & Saturation (MolWt, C1SP3)",
             "body": (
-                "Overall molecular weight, surface area, and sp3 carbon connectivity reflect bulk steric size and saturation, "
+                "Overall molecular weight, atom count, and sp3 carbon connectivity reflect bulk steric size and saturation, "
                 "influencing both passive permeability and susceptibility to metabolic soft spots."
             ),
         })
@@ -158,7 +158,7 @@ def render_explainability_page() -> None:
         text=[f"{v:.4f}" for v in plot_df["mean_abs_shap"]],
         textposition="outside",
         cliponaxis=False,
-        textfont=dict(family="IBM Plex Mono, monospace", size=11.5, color=PALETTE["ink"]),
+        textfont=dict(family="IBM Plex Sans, sans-serif", size=11.5, color=PALETTE["ink"]),
         hovertemplate="<b>%{y}</b><br>Mean |SHAP|: %{x:.4f}<extra></extra>",
     ))
 
@@ -175,7 +175,7 @@ def render_explainability_page() -> None:
             showgrid=False,
             zeroline=True,
             zerolinecolor=PALETTE["border"],
-            tickfont=dict(family="IBM Plex Mono, monospace", size=11, color=PALETTE["muted"]),
+            tickfont=dict(family="IBM Plex Sans, sans-serif", size=11, color=PALETTE["muted"]),
         ),
         yaxis=dict(
             showgrid=False,
@@ -189,7 +189,7 @@ def render_explainability_page() -> None:
     # Aligned Top-15 Table + Full Table Expander using the single shared helper
     st.markdown(f"### Top Global Features Table (n={n_samples})")
     columns = [
-        {"key": "rank", "label": "Rank", "width": "10%", "align": "right", "fmt": "mono"},
+        {"key": "rank", "label": "Rank", "width": "10%", "align": "right", "fmt": "num_text"},
         {"key": "clean_name", "label": "Feature", "width": "52%", "align": "left", "fmt": "text"},
         {"key": "mean_abs_shap", "label": "Mean |SHAP|", "width": "20%", "align": "right", "fmt": "score4"},
         {"key": "relative_pct", "label": "Share (%)", "width": "18%", "align": "right", "fmt": "pct2"},
