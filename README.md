@@ -374,3 +374,7 @@ ORALABSPREDICT/
 - **Project**: OralAbsPredict — College Project School Specification
 - **Frameworks Used**: RDKit, Scikit-learn, Balanced Random Forest (`imbalanced-learn`), LightGBM, CatBoost, Mordred Community, SHAP, Streamlit, Plotly.
 - **Datasets**: Therapeutics Data Commons (TDC) benchmarks by Hou et al. (2007) and Ma et al. (2008).
+
+
+
+- **Live Application Link**: https://oralabspredict-crq44pa2vrfxhdz6xkhptf.streamlit.app/
